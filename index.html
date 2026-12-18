@@ -1,31 +1,35 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090b10">
-  <title>LOUP-GAROU — THE NIGHT</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg:#090b10;--panel:#121722;--panel2:#191f2b;--gold:#c8a96b;--gold2:#f0d59b;--text:#f1eee7;--muted:#a7a7ad;--red:#9f343d;--line:#34303a}
-    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% -15%,#30303b 0%,#11151e 38%,var(--bg) 75%);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:url("https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1800&q=80");background-size:cover;background-position:center;mix-blend-mode:screen}
-    header{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,5vw,70px);border-bottom:1px solid #ffffff17;background:#080a0dcc;backdrop-filter:blur(10px)}
-    .brand{font-family:Cinzel,serif;color:var(--gold2);font-weight:800;letter-spacing:3px;font-size:17px}.header-actions{display:flex;gap:10px;align-items:center}
-    button{border:1px solid var(--gold);background:linear-gradient(135deg,#c5a365,#8f6c3b);color:#100e0b;padding:12px 18px;border-radius:5px;font-weight:800;cursor:pointer;font-family:inherit;transition:.2s}
-    button:hover{filter:brightness(1.13);transform:translateY(-1px)}button.secondary{background:transparent;color:var(--gold2)}button:disabled{opacity:.55;cursor:not-allowed;transform:none}
-    main{position:relative;z-index:1;max-width:1050px;margin:auto;padding:65px 20px 50px;text-align:center}
-    .eyebrow{color:var(--gold);letter-spacing:5px;font-size:11px;font-weight:700}.hero h1{font:800 clamp(38px,8vw,76px)/1.1 Cinzel,serif;margin:17px 0;color:#f6e8c8;text-shadow:0 5px 30px #000}.hero p{color:#c1bec0;max-width:620px;margin:0 auto 28px;line-height:1.8}
-    .actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.section{margin:60px auto 0}.section h2{font:600 25px Cinzel,serif;color:var(--gold2);margin-bottom:22px}
-    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;text-align:left}.card{background:linear-gradient(145deg,#171d29ed,#0d1119ed);border:1px solid var(--line);padding:22px;border-radius:8px;box-shadow:0 12px 35px #0005}.card h3{font:600 17px Cinzel,serif;color:var(--gold2);margin:0 0 9px}.card p{font-size:13px;color:var(--muted);line-height:1.7;margin:0}
-    .account{margin:28px auto 0;max-width:520px;text-align:left;background:#10151feF;border:1px solid #8e754d66;border-radius:9px;padding:22px;box-shadow:0 18px 60px #0008}.account h2{font:600 22px Cinzel,serif;color:var(--gold2);text-align:center;margin:0 0 8px}.account .hint{text-align:center;color:var(--muted);font-size:13px;margin:0 0 18px}
-    label{display:block;color:#d9c9a8;font-size:12px;margin:13px 0 7px}input{width:100%;padding:13px 14px;background:#090d14;border:1px solid #46404a;border-radius:5px;color:white;font:inherit;outline:none}input:focus{border-color:var(--gold)}
-    .account-buttons{display:flex;gap:10px;margin-top:17px}.account-buttons button{flex:1}.message{min-height:20px;margin:13px 0 0;color:#e6c987;font-size:13px;line-height:1.5}.profilebar{display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#121722;border:1px solid var(--line);padding:13px 16px;border-radius:6px;margin-top:16px;font-size:13px}.profilebar strong{color:var(--gold2)}
-    footer{position:relative;z-index:1;text-align:center;padding:25px;color:#777780;font-size:11px;border-top:1px solid #ffffff12;letter-spacing:2px}
-    @media(max-width:600px){header{padding:15px}.brand{font-size:13px;letter-spacing:2px}header .header-actions button{padding:9px 11px;font-size:12px}main{padding-top:48px}.account{padding:17px}.account-buttons{flex-direction:column}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b10">
+<title>LOUP-GAROU — THE NIGHT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090b10;--panel:#121722;--panel2:#191f2b;--gold:#c8a96b;--gold2:#f0d59b;--text:#f1eee7;--muted:#a7a7ad;--red:#9f343d;--line:#34303a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#30303b 0%,#11151e 38%,var(--bg) 75%);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:url("https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1800&q=80");background-size:cover;background-position:center;mix-blend-mode:screen}
+header{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,5vw,70px);border-bottom:1px solid #ffffff17;background:#080a0dcc;backdrop-filter:blur(10px)}
+.brand{font-family:Cinzel,serif;color:var(--gold2);font-weight:800;letter-spacing:3px;font-size:17px}.header-actions{display:flex;gap:10px;align-items:center}
+button{border:1px solid var(--gold);background:linear-gradient(135deg,#c5a365,#8f6c3b);color:#100e0b;padding:12px 18px;border-radius:5px;font-weight:800;cursor:pointer;font-family:inherit;transition:.2s}
+button:hover{filter:brightness(1.13);transform:translateY(-1px)}button.secondary{background:transparent;color:var(--gold2)}button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+main{position:relative;z-index:1;max-width:1050px;margin:auto;padding:55px 20px 50px;text-align:center}
+.eyebrow{color:var(--gold);letter-spacing:5px;font-size:11px;font-weight:700}.hero h1{font:800 clamp(38px,8vw,76px)/1.1 Cinzel,serif;margin:17px 0;color:#f6e8c8;text-shadow:0 5px 30px #000}.hero p{color:#c1bec0;max-width:620px;margin:0 auto 28px;line-height:1.8}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.section{margin:45px auto 0}.section h2{font:600 25px Cinzel,serif;color:var(--gold2);margin-bottom:22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;text-align:left}.card{background:linear-gradient(145deg,#171d29ed,#0d1119ed);border:1px solid var(--line);padding:22px;border-radius:8px;box-shadow:0 12px 35px #0005}.card h3{font:600 17px Cinzel,serif;color:var(--gold2);margin:0 0 9px}.card p{font-size:13px;color:var(--muted);line-height:1.7;margin:0}
+.account,.game-panel{margin:28px auto 0;max-width:560px;text-align:left;background:#10151feF;border:1px solid #8e754d66;border-radius:9px;padding:22px;box-shadow:0 18px 60px #0008}
+.account h2,.game-panel h2{font:600 22px Cinzel,serif;color:var(--gold2);text-align:center;margin:0 0 8px}.hint{text-align:center;color:var(--muted);font-size:13px;margin:0 0 18px}
+label{display:block;color:#d9c9a8;font-size:12px;margin:13px 0 7px}input,select{width:100%;padding:13px 14px;background:#090d14;border:1px solid #46404a;border-radius:5px;color:white;font:inherit;outline:none}input:focus,select:focus{border-color:var(--gold)}
+.account-buttons,.panel-buttons{display:flex;gap:10px;margin-top:17px}.account-buttons button,.panel-buttons button{flex:1}.message{min-height:20px;margin:13px 0 0;color:#e6c987;font-size:13px;line-height:1.5}
+.profilebar{display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#121722;border:1px solid var(--line);padding:13px 16px;border-radius:6px;margin-top:16px;font-size:13px}.profilebar strong{color:var(--gold2)}
+.game-panel{display:none}.mode-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mode-option{background:#0b1018;border:1px solid #46404a;color:var(--text);padding:15px;border-radius:6px;text-align:left}.mode-option.selected{border-color:var(--gold);box-shadow:0 0 0 1px #c8a96b55}.mode-option strong{display:block;color:var(--gold2);font-family:Cinzel,serif;margin-bottom:6px}.mode-option span{font-size:12px;color:var(--muted);line-height:1.5}
+.room-code{font:700 27px Cinzel,serif;color:var(--gold2);letter-spacing:6px;text-align:center;padding:14px;background:#090d14;border:1px dashed #8e754d;border-radius:6px;margin:12px 0}
+.hidden{display:none!important}footer{position:relative;z-index:1;text-align:center;padding:25px;color:#777780;font-size:11px;border-top:1px solid #ffffff12;letter-spacing:2px}
+@media(max-width:600px){header{padding:15px}.brand{font-size:13px;letter-spacing:2px}header .header-actions button{padding:9px 11px;font-size:12px}main{padding-top:42px}.account,.game-panel{padding:17px}.account-buttons,.panel-buttons{flex-direction:column}.mode-options{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header>
@@ -35,7 +39,6 @@
     <button id="headerSignup" type="button">Créer un compte</button>
   </div>
 </header>
-
 <main>
   <section class="hero">
     <div class="eyebrow">LA NUIT TOMBE — À QUI FAIRE CONFIANCE ?</div>
@@ -51,24 +54,39 @@
     <h2 id="formTitle">Créer un compte</h2>
     <p class="hint" id="formHint">Inscris-toi pour rejoindre une partie.</p>
     <form id="authForm">
-      <div id="usernameWrap">
-        <label for="username">Nom de joueur</label>
-        <input id="username" type="text" maxlength="24" autocomplete="nickname" placeholder="Ton pseudonyme">
-      </div>
-      <label for="email">Adresse e-mail</label>
-      <input id="email" type="email" autocomplete="email" required placeholder="exemple@email.com">
-      <label for="password">Mot de passe</label>
-      <input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="6 caractères minimum">
-      <div class="account-buttons">
-        <button type="submit" id="submitBtn">Créer mon compte</button>
-        <button type="button" class="secondary" id="switchMode">J'ai déjà un compte</button>
-      </div>
+      <div id="usernameWrap"><label for="username">Nom de joueur</label><input id="username" type="text" maxlength="24" autocomplete="nickname" placeholder="Ton pseudonyme"></div>
+      <label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="email" required placeholder="exemple@email.com">
+      <label for="password">Mot de passe</label><input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="6 caractères minimum">
+      <div class="account-buttons"><button type="submit" id="submitBtn">Créer mon compte</button><button type="button" class="secondary" id="switchMode">J'ai déjà un compte</button></div>
     </form>
     <p class="message" id="message" role="status" aria-live="polite"></p>
-    <div class="profilebar" id="profilebar">
-      <span>Connecté : <strong id="profileName"></strong></span>
-      <button type="button" class="secondary" id="logoutBtn">Déconnexion</button>
+    <div class="profilebar" id="profilebar"><span>Connecté : <strong id="profileName"></strong></span><button type="button" class="secondary" id="logoutBtn">Déconnexion</button></div>
+  </section>
+
+  <section class="game-panel" id="gamePanel">
+    <h2>Les portes du village</h2>
+    <p class="hint">Crée une nouvelle salle ou rejoins une partie avec un code.</p>
+    <label>Choisis le mode de jeu</label>
+    <div class="mode-options">
+      <button type="button" class="mode-option selected" data-mode="automatic"><strong>Mode automatique</strong><span>Le créateur joue comme un participant. Le système orchestre la partie.</span></button>
+      <button type="button" class="mode-option" data-mode="moderator"><strong>Mode maître du jeu</strong><span>Le créateur dirige la partie sans être compté parmi les joueurs.</span></button>
     </div>
+    <label for="maxPlayers">Nombre maximum de joueurs</label>
+    <select id="maxPlayers">
+      <option value="5">5 joueurs</option><option value="6">6 joueurs</option><option value="7">7 joueurs</option><option value="8">8 joueurs</option><option value="9">9 joueurs</option><option value="10" selected>10 joueurs</option><option value="12">12 joueurs</option><option value="15">15 joueurs</option><option value="20">20 joueurs</option><option value="25">25 joueurs</option><option value="30">30 joueurs</option>
+    </select>
+    <div class="panel-buttons"><button type="button" id="createRoomBtn">Créer une salle</button></div>
+    <div class="section" style="margin-top:25px">
+      <label for="roomCodeInput">Ou rejoindre une salle existante</label>
+      <input id="roomCodeInput" type="text" maxlength="6" autocomplete="off" placeholder="Entre le code à 6 caractères">
+      <div class="panel-buttons"><button type="button" class="secondary" id="joinRoomBtn">Rejoindre la salle</button></div>
+    </div>
+    <div id="roomResult" class="hidden">
+      <p class="hint" id="roomResultText"></p>
+      <div class="room-code" id="roomCodeDisplay"></div>
+      <p class="hint">Partage ce code avec les autres joueurs.</p>
+    </div>
+    <p class="message" id="gameMessage" role="status" aria-live="polite"></p>
   </section>
 
   <section class="section">
@@ -79,128 +97,120 @@
       <article class="card"><h3>La nuit et le jour</h3><p>Les rôles agissent dans l'ombre, puis le village débat et vote à la lumière du jour.</p></article>
     </div>
   </section>
-  <p class="message" style="text-align:center;margin-top:24px">La connexion est prête. La création et la gestion des salles seront activées dans une prochaine étape.</p>
 </main>
 <footer>LOUP-GAROU — THE NIGHT · QUE LA NUIT COMMENCE</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  // Configuration du projet Supabase — la clé publishable est conçue pour être utilisée côté navigateur.
-  const SUPABASE_URL = "https://gsvykscsrevpsqegchal.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ILlwP2_Bbd7Hwxp8r_Wwjw_uEQj7zT6";
-  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const SUPABASE_URL = "https://gsvykscsrevpsqegchal.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ILlwP2_Bbd7Hwxp8r_Wwjw_uEQj7zT6";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-  const form = document.getElementById("authForm");
-  const message = document.getElementById("message");
-  const usernameWrap = document.getElementById("usernameWrap");
-  const formTitle = document.getElementById("formTitle");
-  const formHint = document.getElementById("formHint");
-  const submitBtn = document.getElementById("submitBtn");
-  const switchMode = document.getElementById("switchMode");
-  const profilebar = document.getElementById("profilebar");
-  let mode = "signup";
+const form = document.getElementById("authForm");
+const message = document.getElementById("message");
+const usernameWrap = document.getElementById("usernameWrap");
+const formTitle = document.getElementById("formTitle");
+const formHint = document.getElementById("formHint");
+const submitBtn = document.getElementById("submitBtn");
+const switchMode = document.getElementById("switchMode");
+const profilebar = document.getElementById("profilebar");
+const gamePanel = document.getElementById("gamePanel");
+const gameMessage = document.getElementById("gameMessage");
+let authMode = "signup";
+let selectedGameMode = "automatic";
 
-  function setMessage(text, isError = false) {
-    message.textContent = text;
-    message.style.color = isError ? "#ff9292" : "#e6c987";
-  }
-  function setMode(nextMode) {
-    mode = nextMode;
-    const signup = mode === "signup";
-    usernameWrap.style.display = signup ? "block" : "none";
-    document.getElementById("username").required = signup;
-    formTitle.textContent = signup ? "Créer un compte" : "Connexion";
-    formHint.textContent = signup ? "Inscris-toi pour rejoindre une partie." : "Connecte-toi pour retrouver ton compte.";
-    submitBtn.textContent = signup ? "Créer mon compte" : "Se connecter";
-    switchMode.textContent = signup ? "J'ai déjà un compte" : "Créer un compte";
-    document.getElementById("password").autocomplete = signup ? "new-password" : "current-password";
-    setMessage("");
-  }
-  switchMode.addEventListener("click", () => setMode(mode === "signup" ? "login" : "signup"));
-  document.getElementById("headerLogin").addEventListener("click", () => { setMode("login"); document.getElementById("account").scrollIntoView({behavior:"smooth"}); });
-  document.getElementById("goLogin").addEventListener("click", () => { setMode("login"); document.getElementById("account").scrollIntoView({behavior:"smooth"}); });
-  document.getElementById("headerSignup").addEventListener("click", () => { setMode("signup"); document.getElementById("account").scrollIntoView({behavior:"smooth"}); });
-  document.getElementById("goSignup").addEventListener("click", () => { setMode("signup"); document.getElementById("account").scrollIntoView({behavior:"smooth"}); });
+function setMessage(text, error=false, target=message){target.textContent=text;target.style.color=error?"#ff9292":"#e6c987";}
+function setAuthMode(next){
+  authMode=next;const signup=authMode==="signup";
+  usernameWrap.style.display=signup?"block":"none";
+  document.getElementById("username").required=signup;
+  formTitle.textContent=signup?"Créer un compte":"Connexion";
+  formHint.textContent=signup?"Inscris-toi pour rejoindre une partie.":"Connecte-toi pour retrouver ton compte.";
+  submitBtn.textContent=signup?"Créer mon compte":"Se connecter";
+  switchMode.textContent=signup?"J'ai déjà un compte":"Créer un compte";
+  document.getElementById("password").autocomplete=signup?"new-password":"current-password";
+  setMessage("");
+}
+switchMode.addEventListener("click",()=>setAuthMode(authMode==="signup"?"login":"signup"));
+function scrollAccount(){document.getElementById("account").scrollIntoView({behavior:"smooth"});}
+document.getElementById("headerLogin").addEventListener("click",()=>{setAuthMode("login");scrollAccount();});
+document.getElementById("goLogin").addEventListener("click",()=>{setAuthMode("login");scrollAccount();});
+document.getElementById("headerSignup").addEventListener("click",()=>{setAuthMode("signup");scrollAccount();});
+document.getElementById("goSignup").addEventListener("click",()=>{setAuthMode("signup");scrollAccount();});
 
-  async function ensureProfile(user, preferredUsername) {
-    const { data: existing, error: readError } = await supabaseClient
-      .from("profiles").select("id, username").eq("id", user.id).maybeSingle();
-    if (readError) throw readError;
-    if (existing) return existing.username;
-
-    const username = (preferredUsername || user.user_metadata?.username || user.email?.split("@")[0] || "Joueur").trim();
-    const { error: insertError } = await supabaseClient.from("profiles").insert({
-      id: user.id,
-      username: username
-    });
-    if (insertError) throw insertError;
-    return username;
-  }
-
-  function showSignedIn(user, username) {
-    profilebar.style.display = "flex";
-    document.getElementById("profileName").textContent = username || user.email || "Joueur";
-    form.style.display = "none";
-    formTitle.textContent = "Bienvenue dans The Night";
-    formHint.textContent = "Ton compte est connecté.";
-    setMessage("Connexion réussie. La prochaine étape sera la création des salles.");
-  }
-
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    submitBtn.disabled = true;
-    setMessage(mode === "signup" ? "Création du compte..." : "Connexion...");
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-    const username = document.getElementById("username").value.trim();
-
-    try {
-      if (mode === "signup") {
-        if (username.length < 3) throw new Error("Le nom de joueur doit contenir au moins 3 caractères.");
-        const { data, error } = await supabaseClient.auth.signUp({
-          email, password, options: { data: { username } }
-        });
-        if (error) throw error;
-        if (data.session && data.user) {
-          const savedName = await ensureProfile(data.user, username);
-          showSignedIn(data.user, savedName);
-        } else {
-          setMessage("Compte créé. Vérifie tes e-mails pour confirmer ton adresse, puis connecte-toi.");
-          setMode("login");
-        }
-      } else {
-        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-        const savedName = await ensureProfile(data.user);
-        showSignedIn(data.user, savedName);
-      }
-    } catch (error) {
-      setMessage(error.message || "Une erreur est survenue. Réessaie.", true);
-    } finally {
-      submitBtn.disabled = false;
+async function ensureProfile(user,preferredUsername){
+  const {data:existing,error:readError}=await supabaseClient.from("profiles").select("id,username").eq("id",user.id).maybeSingle();
+  if(readError)throw readError;if(existing)return existing.username;
+  const username=(preferredUsername||user.user_metadata?.username||user.email?.split("@")[0]||"Joueur").trim();
+  const {error:insertError}=await supabaseClient.from("profiles").insert({id:user.id,username});
+  if(insertError)throw insertError;return username;
+}
+function showSignedIn(user,username){
+  profilebar.style.display="flex";document.getElementById("profileName").textContent=username||user.email||"Joueur";
+  form.classList.add("hidden");gamePanel.style.display="block";
+  setMessage("Compte connecté.");setMessage("Bienvenue ! Tu peux créer ou rejoindre une salle.",false,gameMessage);
+}
+form.addEventListener("submit",async(event)=>{
+  event.preventDefault();submitBtn.disabled=true;setMessage(authMode==="signup"?"Création du compte...":"Connexion...");
+  const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value,username=document.getElementById("username").value.trim();
+  try{
+    if(authMode==="signup"){
+      if(username.length<3)throw new Error("Le nom de joueur doit contenir au moins 3 caractères.");
+      const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{username}}});if(error)throw error;
+      if(data.session&&data.user){const saved=await ensureProfile(data.user,username);showSignedIn(data.user,saved);}
+      else{setMessage("Compte créé. Vérifie tes e-mails, puis connecte-toi.");setAuthMode("login");}
+    }else{
+      const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;
+      const saved=await ensureProfile(data.user);showSignedIn(data.user,saved);
     }
-  });
+  }catch(error){setMessage(error.message||"Une erreur est survenue.",true);}finally{submitBtn.disabled=false;}
+});
 
-  document.getElementById("logoutBtn").addEventListener("click", async () => {
-    const { error } = await supabaseClient.auth.signOut();
-    if (error) return setMessage(error.message, true);
-    profilebar.style.display = "none";
-    form.style.display = "block";
-    setMode("login");
-    setMessage("Tu es déconnecté.");
+document.querySelectorAll(".mode-option").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    selectedGameMode=btn.dataset.mode;
+    document.querySelectorAll(".mode-option").forEach(b=>b.classList.toggle("selected",b===btn));
   });
-
-  async function restoreSession() {
-    const { data: { session } } = await supabaseClient.auth.getSession();
-    if (!session?.user) return;
-    try {
-      const name = await ensureProfile(session.user);
-      showSignedIn(session.user, name);
-    } catch (error) {
-      setMessage("Session active, mais le profil n'a pas pu être chargé : " + error.message, true);
-    }
-  }
-  restoreSession();
+});
+function showRoom(data,created){
+  document.getElementById("roomResult").classList.remove("hidden");
+  document.getElementById("roomResultText").textContent=created?"Salle créée avec succès !":"Tu as rejoint la salle !";
+  document.getElementById("roomCodeDisplay").textContent=data.room_code||document.getElementById("roomCodeInput").value.toUpperCase();
+  setMessage(created?"Ta salle est prête.":"Tu es maintenant dans la salle.",false,gameMessage);
+}
+document.getElementById("createRoomBtn").addEventListener("click",async()=>{
+  const btn=document.getElementById("createRoomBtn");btn.disabled=true;setMessage("Création de la salle...",false,gameMessage);
+  try{
+    const {data,error}=await supabaseClient.rpc("create_game",{p_game_mode:selectedGameMode,p_max_players:Number(document.getElementById("maxPlayers").value)});
+    if(error)throw error;
+    const result=Array.isArray(data)?data[0]:data;
+    if(!result?.success)throw new Error("La salle n'a pas pu être créée.");
+    showRoom(result,true);
+  }catch(error){setMessage(error.message||"Erreur pendant la création.",true,gameMessage);}
+  finally{btn.disabled=false;}
+});
+document.getElementById("joinRoomBtn").addEventListener("click",async()=>{
+  const btn=document.getElementById("joinRoomBtn"),code=document.getElementById("roomCodeInput").value.trim().toUpperCase();
+  if(code.length!==6){setMessage("Entre un code de salle de 6 caractères.",true,gameMessage);return;}
+  btn.disabled=true;setMessage("Connexion à la salle...",false,gameMessage);
+  try{
+    const {data,error}=await supabaseClient.rpc("join_game",{p_room_code:code});if(error)throw error;
+    const result=Array.isArray(data)?data[0]:data;
+    if(!result?.success)throw new Error("Impossible de rejoindre cette salle.");
+    showRoom(result,false);
+  }catch(error){setMessage(error.message||"Erreur pendant la participation.",true,gameMessage);}
+  finally{btn.disabled=false;}
+});
+document.getElementById("logoutBtn").addEventListener("click",async()=>{
+  const {error}=await supabaseClient.auth.signOut();if(error)return setMessage(error.message,true);
+  profilebar.style.display="none";gamePanel.style.display="none";form.classList.remove("hidden");setAuthMode("login");setMessage("Tu es déconnecté.");
+});
+async function restoreSession(){
+  const {data:{session}}=await supabaseClient.auth.getSession();if(!session?.user)return;
+  try{const name=await ensureProfile(session.user);showSignedIn(session.user,name);}
+  catch(error){setMessage("Session active, mais le profil n'a pas pu être chargé : "+error.message,true);}
+}
+restoreSession();
 </script>
 </body>
 </html>
