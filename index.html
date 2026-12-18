@@ -55,7 +55,7 @@ label{display:block;color:#d9c9a8;font-size:12px;margin:13px 0 7px}input,select{
 <div id="roomResult" class="hidden"><p class="hint" id="roomResultText"></p><div class="room-code" id="roomCodeDisplay"></div></div>
 <section id="lobby" class="lobby hidden"><h2>Salon d'attente</h2><p class="hint" id="lobbyMeta">Chargement...</p><div id="lobbyPlayers"></div><p class="message" id="lobbyMessage" role="status"></p>
 <div class="row"><button type="button" class="secondary" id="copyRoomCodeBtn">Copier le code</button><button type="button" class="secondary" id="leaveRoomBtn">Quitter la salle</button></div>
-<p class="hint" style="margin-top:14px">Le lancement et les règles de la partie seront ajoutés dans les prochaines étapes.</p></section>
+<p class="hint" style="margin-top:14px">La salle reste enregistrée même si son créateur se déconnecte ou ferme la page. Reconnecte-toi pour la retrouver.</p></section>
 </section>
 </main>
 <footer>LOUP-GAROU — THE NIGHT · QUE LA NUIT COMMENCE</footer>
@@ -82,7 +82,7 @@ $("joinRoomBtn").onclick=async()=>{const b=$("joinRoomBtn"),code=$("roomCodeInpu
 $("copyRoomCodeBtn").onclick=async()=>{if(!activeRoomCode)return;try{await navigator.clipboard.writeText(activeRoomCode);msg("Code copié !",false,$("lobbyMessage"));}catch(e){msg("Code à partager : "+activeRoomCode,false,$("lobbyMessage"));}};
 $("leaveRoomBtn").onclick=async()=>{if(!activeRoomCode)return;const b=$("leaveRoomBtn");b.disabled=true;try{const {data,error}=await sb.rpc("leave_game",{p_room_code:activeRoomCode});if(error)throw error;if(!data?.success)throw Error("La sortie n'a pas été confirmée.");stopLobbyUpdates();activeRoomCode=null;$("lobby").classList.add("hidden");$("roomResult").classList.add("hidden");msg("Tu as quitté la salle.",false,$("gameMessage"));}catch(err){msg(err.message||"Impossible de quitter la salle.",true,$("lobbyMessage"));}finally{b.disabled=false;}};
 $("logoutBtn").onclick=async()=>{stopLobbyUpdates();const {error}=await sb.auth.signOut();if(error){msg(error.message,true);return;}activeRoomCode=null;$("profilebar").style.display="none";$("gamePanel").style.display="none";$("authForm").classList.remove("hidden");setAuthMode("login");msg("Tu es déconnecté.");};
-async function restore(){const {data:{session}}=await sb.auth.getSession();if(!session?.user)return;try{signedIn(session.user,await ensureProfile(session.user));}catch(err){msg("Erreur de profil : "+err.message,true);}}
+async function restore(){const {data:{session}}=await sb.auth.getSession();if(!session?.user)return;try{signedIn(session.user,await ensureProfile(session.user));const {data,error}=await sb.rpc("get_my_active_room");if(error)throw error;const room=Array.isArray(data)?data[0]:data;if(room?.success&&room.room_code){await enterRoom(room,false,room.room_code);msg("Salle retrouvée. Tu peux reprendre la partie.",false,$("gameMessage"));}}catch(err){msg("Erreur de restauration : "+err.message,true,$("gameMessage"));}}
 restore();
 </script>
 </body>
