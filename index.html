@@ -2,215 +2,88 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090b10">
 <title>LOUP-GAROU — THE NIGHT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#090b10;--panel:#121722;--panel2:#191f2b;--gold:#c8a96b;--gold2:#f0d59b;--text:#f1eee7;--muted:#a7a7ad;--red:#9f343d;--line:#34303a}
+:root{--bg:#090b10;--gold:#c8a96b;--gold2:#f0d59b;--text:#f1eee7;--muted:#a7a7ad;--line:#34303a}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#30303b 0%,#11151e 38%,var(--bg) 75%);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:url("https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1800&q=80");background-size:cover;background-position:center;mix-blend-mode:screen}
 header{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,5vw,70px);border-bottom:1px solid #ffffff17;background:#080a0dcc;backdrop-filter:blur(10px)}
-.brand{font-family:Cinzel,serif;color:var(--gold2);font-weight:800;letter-spacing:3px;font-size:17px}.header-actions{display:flex;gap:10px;align-items:center}
-button{border:1px solid var(--gold);background:linear-gradient(135deg,#c5a365,#8f6c3b);color:#100e0b;padding:12px 18px;border-radius:5px;font-weight:800;cursor:pointer;font-family:inherit;transition:.2s}
-button:hover{filter:brightness(1.13);transform:translateY(-1px)}button.secondary{background:transparent;color:var(--gold2)}button:disabled{opacity:.55;cursor:not-allowed;transform:none}
-main{position:relative;z-index:1;max-width:1050px;margin:auto;padding:55px 20px 50px;text-align:center}
-.eyebrow{color:var(--gold);letter-spacing:5px;font-size:11px;font-weight:700}.hero h1{font:800 clamp(38px,8vw,76px)/1.1 Cinzel,serif;margin:17px 0;color:#f6e8c8;text-shadow:0 5px 30px #000}.hero p{color:#c1bec0;max-width:620px;margin:0 auto 28px;line-height:1.8}
-.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.section{margin:45px auto 0}.section h2{font:600 25px Cinzel,serif;color:var(--gold2);margin-bottom:22px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;text-align:left}.card{background:linear-gradient(145deg,#171d29ed,#0d1119ed);border:1px solid var(--line);padding:22px;border-radius:8px;box-shadow:0 12px 35px #0005}.card h3{font:600 17px Cinzel,serif;color:var(--gold2);margin:0 0 9px}.card p{font-size:13px;color:var(--muted);line-height:1.7;margin:0}
-.account,.game-panel{margin:28px auto 0;max-width:560px;text-align:left;background:#10151feF;border:1px solid #8e754d66;border-radius:9px;padding:22px;box-shadow:0 18px 60px #0008}
-.account h2,.game-panel h2{font:600 22px Cinzel,serif;color:var(--gold2);text-align:center;margin:0 0 8px}.hint{text-align:center;color:var(--muted);font-size:13px;margin:0 0 18px}
-label{display:block;color:#d9c9a8;font-size:12px;margin:13px 0 7px}input,select{width:100%;padding:13px 14px;background:#090d14;border:1px solid #46404a;border-radius:5px;color:white;font:inherit;outline:none}input:focus,select:focus{border-color:var(--gold)}
-.account-buttons,.panel-buttons{display:flex;gap:10px;margin-top:17px}.account-buttons button,.panel-buttons button{flex:1}.message{min-height:20px;margin:13px 0 0;color:#e6c987;font-size:13px;line-height:1.5}
+.brand{font-family:Cinzel,serif;color:var(--gold2);font-weight:800;letter-spacing:3px;font-size:17px}
+button{border:1px solid var(--gold);background:linear-gradient(135deg,#c5a365,#8f6c3b);color:#100e0b;padding:12px 18px;border-radius:5px;font-weight:800;cursor:pointer;font-family:inherit}button.secondary{background:transparent;color:var(--gold2)}button:disabled{opacity:.55;cursor:wait}
+main{position:relative;z-index:1;max-width:1050px;margin:auto;padding:50px 20px;text-align:center}.eyebrow{color:var(--gold);letter-spacing:5px;font-size:11px;font-weight:700}
+.hero h1{font:800 clamp(38px,8vw,76px)/1.1 Cinzel,serif;margin:17px 0;color:#f6e8c8;text-shadow:0 5px 30px #000}.hero p{color:#c1bec0;max-width:620px;margin:0 auto 28px;line-height:1.8}
+.account,.game-panel{margin:28px auto 0;max-width:600px;text-align:left;background:#10151fee;border:1px solid #8e754d66;border-radius:9px;padding:22px;box-shadow:0 18px 60px #0008}
+h2{font:600 22px Cinzel,serif;color:var(--gold2);text-align:center;margin:0 0 8px}.hint{text-align:center;color:var(--muted);font-size:13px;margin:0 0 18px}
+label{display:block;color:#d9c9a8;font-size:12px;margin:13px 0 7px}input,select{width:100%;padding:13px 14px;background:#090d14;border:1px solid #46404a;border-radius:5px;color:white;font:inherit}
+.row{display:flex;gap:10px;margin-top:16px}.row>*{flex:1}.message{min-height:20px;margin:13px 0 0;color:#e6c987;font-size:13px;line-height:1.5}
 .profilebar{display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#121722;border:1px solid var(--line);padding:13px 16px;border-radius:6px;margin-top:16px;font-size:13px}.profilebar strong{color:var(--gold2)}
 .game-panel{display:none}.mode-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mode-option{background:#0b1018;border:1px solid #46404a;color:var(--text);padding:15px;border-radius:6px;text-align:left}.mode-option.selected{border-color:var(--gold);box-shadow:0 0 0 1px #c8a96b55}.mode-option strong{display:block;color:var(--gold2);font-family:Cinzel,serif;margin-bottom:6px}.mode-option span{font-size:12px;color:var(--muted);line-height:1.5}
 .room-code{font:700 27px Cinzel,serif;color:var(--gold2);letter-spacing:6px;text-align:center;padding:14px;background:#090d14;border:1px dashed #8e754d;border-radius:6px;margin:12px 0}
+.lobby{margin-top:22px;padding:18px;background:#0b1018;border:1px solid #8e754d66;border-radius:8px}.player-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 13px;background:#151b26;border:1px solid #34303a;border-radius:5px;font-size:13px;margin:8px 0}.player-status{color:#9bd6a5;font-size:11px}
 .hidden{display:none!important}footer{position:relative;z-index:1;text-align:center;padding:25px;color:#777780;font-size:11px;border-top:1px solid #ffffff12;letter-spacing:2px}
-@media(max-width:600px){header{padding:15px}.brand{font-size:13px;letter-spacing:2px}header .header-actions button{padding:9px 11px;font-size:12px}main{padding-top:42px}.account,.game-panel{padding:17px}.account-buttons,.panel-buttons{flex-direction:column}.mode-options{grid-template-columns:1fr}}
+@media(max-width:600px){header{padding:15px}.brand{font-size:13px}.account,.game-panel{padding:17px}.row{flex-direction:column}.mode-options{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">THE NIGHT</div>
-  <div class="header-actions">
-    <button class="secondary" id="headerLogin" type="button">Connexion</button>
-    <button id="headerSignup" type="button">Créer un compte</button>
-  </div>
-</header>
+<header><div class="brand">THE NIGHT</div><div><button class="secondary" id="topLogin" type="button">Connexion</button></div></header>
 <main>
-  <section class="hero">
-    <div class="eyebrow">LA NUIT TOMBE — À QUI FAIRE CONFIANCE ?</div>
-    <h1>LOUP-GAROU<br>THE NIGHT</h1>
-    <p>Entrez dans un village plongé dans l'obscurité. Formez votre équipe, découvrez les secrets et survivez jusqu'à l'aube.</p>
-    <div class="actions">
-      <button type="button" id="goSignup">Rejoindre l'aventure</button>
-      <button type="button" class="secondary" id="goLogin">J'ai déjà un compte</button>
-    </div>
-  </section>
-
-  <section class="account" id="account">
-    <h2 id="formTitle">Créer un compte</h2>
-    <p class="hint" id="formHint">Inscris-toi pour rejoindre une partie.</p>
-    <form id="authForm">
-      <div id="usernameWrap"><label for="username">Nom de joueur</label><input id="username" type="text" maxlength="24" autocomplete="nickname" placeholder="Ton pseudonyme"></div>
-      <label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="email" required placeholder="exemple@email.com">
-      <label for="password">Mot de passe</label><input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="6 caractères minimum">
-      <div class="account-buttons"><button type="submit" id="submitBtn">Créer mon compte</button><button type="button" class="secondary" id="switchMode">J'ai déjà un compte</button></div>
-    </form>
-    <p class="message" id="message" role="status" aria-live="polite"></p>
-    <div class="profilebar" id="profilebar"><span>Connecté : <strong id="profileName"></strong></span><button type="button" class="secondary" id="logoutBtn">Déconnexion</button></div>
-  </section>
-
-  <section class="game-panel" id="gamePanel">
-    <h2>Les portes du village</h2>
-    <p class="hint">Crée une nouvelle salle ou rejoins une partie avec un code.</p>
-    <label>Choisis le mode de jeu</label>
-    <div class="mode-options">
-      <button type="button" class="mode-option selected" data-mode="automatic"><strong>Mode automatique</strong><span>Le créateur joue comme un participant. Le système orchestre la partie.</span></button>
-      <button type="button" class="mode-option" data-mode="moderator"><strong>Mode maître du jeu</strong><span>Le créateur dirige la partie sans être compté parmi les joueurs.</span></button>
-    </div>
-    <label for="maxPlayers">Nombre maximum de joueurs</label>
-    <select id="maxPlayers">
-      <option value="5">5 joueurs</option><option value="6">6 joueurs</option><option value="7">7 joueurs</option><option value="8">8 joueurs</option><option value="9">9 joueurs</option><option value="10" selected>10 joueurs</option><option value="12">12 joueurs</option><option value="15">15 joueurs</option><option value="20">20 joueurs</option><option value="25">25 joueurs</option><option value="30">30 joueurs</option>
-    </select>
-    <div class="panel-buttons"><button type="button" id="createRoomBtn">Créer une salle</button></div>
-    <div class="section" style="margin-top:25px">
-      <label for="roomCodeInput">Ou rejoindre une salle existante</label>
-      <input id="roomCodeInput" type="text" maxlength="6" autocomplete="off" placeholder="Entre le code à 6 caractères">
-      <div class="panel-buttons"><button type="button" class="secondary" id="joinRoomBtn">Rejoindre la salle</button></div>
-    </div>
-    <div id="roomResult" class="hidden">
-      <p class="hint" id="roomResultText"></p>
-      <div class="room-code" id="roomCodeDisplay"></div>
-      <p class="hint">Partage ce code avec les autres joueurs.</p>
-    </div>
-    <p class="message" id="gameMessage" role="status" aria-live="polite"></p>
-  </section>
-
-  <section class="section">
-    <h2>Choisis ton destin</h2>
-    <div class="cards">
-      <article class="card"><h3>Mode automatique</h3><p>Le système orchestre la partie. Le créateur joue comme un participant normal.</p></article>
-      <article class="card"><h3>Mode maître du jeu</h3><p>Le créateur devient maître du jeu et guide la partie sans être compté parmi les joueurs.</p></article>
-      <article class="card"><h3>La nuit et le jour</h3><p>Les rôles agissent dans l'ombre, puis le village débat et vote à la lumière du jour.</p></article>
-    </div>
-  </section>
+<section class="hero"><div class="eyebrow">LA NUIT TOMBE — À QUI FAIRE CONFIANCE ?</div><h1>LOUP-GAROU<br>THE NIGHT</h1><p>Entrez dans un village plongé dans l'obscurité. Formez votre équipe, découvrez les secrets et survivez jusqu'à l'aube.</p></section>
+<section class="account" id="account">
+<h2 id="formTitle">Créer un compte</h2><p class="hint" id="formHint">Inscris-toi pour rejoindre une partie.</p>
+<form id="authForm">
+<div id="usernameWrap"><label for="username">Nom de joueur</label><input id="username" maxlength="24" autocomplete="nickname" placeholder="Ton pseudonyme"></div>
+<label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="email" required placeholder="exemple@email.com">
+<label for="password">Mot de passe</label><input id="password" type="password" minlength="6" required placeholder="6 caractères minimum">
+<div class="row"><button type="submit" id="submitBtn">Créer mon compte</button><button type="button" class="secondary" id="switchMode">J'ai déjà un compte</button></div>
+</form><p class="message" id="message" role="status"></p>
+<div class="profilebar" id="profilebar"><span>Connecté : <strong id="profileName"></strong></span><button class="secondary" id="logoutBtn" type="button">Déconnexion</button></div>
+</section>
+<section class="game-panel" id="gamePanel">
+<h2>Les portes du village</h2><p class="hint">Crée une salle ou rejoins une partie avec un code.</p>
+<label>Mode de jeu</label><div class="mode-options">
+<button type="button" class="mode-option selected" data-mode="automatic"><strong>Mode automatique</strong><span>Le créateur joue comme participant.</span></button>
+<button type="button" class="mode-option" data-mode="moderator"><strong>Mode maître du jeu</strong><span>Le créateur dirige sans être joueur.</span></button></div>
+<label for="maxPlayers">Nombre maximum de joueurs</label><select id="maxPlayers"><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option selected>10</option><option>12</option><option>15</option><option>20</option><option>25</option><option>30</option></select>
+<div class="row"><button id="createRoomBtn" type="button">Créer une salle</button></div>
+<label for="roomCodeInput">Rejoindre une salle existante</label><input id="roomCodeInput" maxlength="6" placeholder="Code à 6 caractères" autocomplete="off">
+<div class="row"><button id="joinRoomBtn" type="button" class="secondary">Rejoindre la salle</button></div>
+<p class="message" id="gameMessage" role="status"></p>
+<div id="roomResult" class="hidden"><p class="hint" id="roomResultText"></p><div class="room-code" id="roomCodeDisplay"></div></div>
+<section id="lobby" class="lobby hidden"><h2>Salon d'attente</h2><p class="hint" id="lobbyMeta">Chargement...</p><div id="lobbyPlayers"></div><p class="message" id="lobbyMessage" role="status"></p>
+<div class="row"><button type="button" class="secondary" id="copyRoomCodeBtn">Copier le code</button><button type="button" class="secondary" id="leaveRoomBtn">Quitter la salle</button></div>
+<p class="hint" style="margin-top:14px">Le lancement et les règles de la partie seront ajoutés dans les prochaines étapes.</p></section>
+</section>
 </main>
 <footer>LOUP-GAROU — THE NIGHT · QUE LA NUIT COMMENCE</footer>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = "https://gsvykscsrevpsqegchal.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ILlwP2_Bbd7Hwxp8r_Wwjw_uEQj7zT6";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-
-const form = document.getElementById("authForm");
-const message = document.getElementById("message");
-const usernameWrap = document.getElementById("usernameWrap");
-const formTitle = document.getElementById("formTitle");
-const formHint = document.getElementById("formHint");
-const submitBtn = document.getElementById("submitBtn");
-const switchMode = document.getElementById("switchMode");
-const profilebar = document.getElementById("profilebar");
-const gamePanel = document.getElementById("gamePanel");
-const gameMessage = document.getElementById("gameMessage");
-let authMode = "signup";
-let selectedGameMode = "automatic";
-
-function setMessage(text, error=false, target=message){target.textContent=text;target.style.color=error?"#ff9292":"#e6c987";}
-function setAuthMode(next){
-  authMode=next;const signup=authMode==="signup";
-  usernameWrap.style.display=signup?"block":"none";
-  document.getElementById("username").required=signup;
-  formTitle.textContent=signup?"Créer un compte":"Connexion";
-  formHint.textContent=signup?"Inscris-toi pour rejoindre une partie.":"Connecte-toi pour retrouver ton compte.";
-  submitBtn.textContent=signup?"Créer mon compte":"Se connecter";
-  switchMode.textContent=signup?"J'ai déjà un compte":"Créer un compte";
-  document.getElementById("password").autocomplete=signup?"new-password":"current-password";
-  setMessage("");
-}
-switchMode.addEventListener("click",()=>setAuthMode(authMode==="signup"?"login":"signup"));
-function scrollAccount(){document.getElementById("account").scrollIntoView({behavior:"smooth"});}
-document.getElementById("headerLogin").addEventListener("click",()=>{setAuthMode("login");scrollAccount();});
-document.getElementById("goLogin").addEventListener("click",()=>{setAuthMode("login");scrollAccount();});
-document.getElementById("headerSignup").addEventListener("click",()=>{setAuthMode("signup");scrollAccount();});
-document.getElementById("goSignup").addEventListener("click",()=>{setAuthMode("signup");scrollAccount();});
-
-async function ensureProfile(user,preferredUsername){
-  const {data:existing,error:readError}=await supabaseClient.from("profiles").select("id,username").eq("id",user.id).maybeSingle();
-  if(readError)throw readError;if(existing)return existing.username;
-  const username=(preferredUsername||user.user_metadata?.username||user.email?.split("@")[0]||"Joueur").trim();
-  const {error:insertError}=await supabaseClient.from("profiles").insert({id:user.id,username});
-  if(insertError)throw insertError;return username;
-}
-function showSignedIn(user,username){
-  profilebar.style.display="flex";document.getElementById("profileName").textContent=username||user.email||"Joueur";
-  form.classList.add("hidden");gamePanel.style.display="block";
-  setMessage("Compte connecté.");setMessage("Bienvenue ! Tu peux créer ou rejoindre une salle.",false,gameMessage);
-}
-form.addEventListener("submit",async(event)=>{
-  event.preventDefault();submitBtn.disabled=true;setMessage(authMode==="signup"?"Création du compte...":"Connexion...");
-  const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value,username=document.getElementById("username").value.trim();
-  try{
-    if(authMode==="signup"){
-      if(username.length<3)throw new Error("Le nom de joueur doit contenir au moins 3 caractères.");
-      const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{username}}});if(error)throw error;
-      if(data.session&&data.user){const saved=await ensureProfile(data.user,username);showSignedIn(data.user,saved);}
-      else{setMessage("Compte créé. Vérifie tes e-mails, puis connecte-toi.");setAuthMode("login");}
-    }else{
-      const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;
-      const saved=await ensureProfile(data.user);showSignedIn(data.user,saved);
-    }
-  }catch(error){setMessage(error.message||"Une erreur est survenue.",true);}finally{submitBtn.disabled=false;}
-});
-
-document.querySelectorAll(".mode-option").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-    selectedGameMode=btn.dataset.mode;
-    document.querySelectorAll(".mode-option").forEach(b=>b.classList.toggle("selected",b===btn));
-  });
-});
-function showRoom(data,created){
-  document.getElementById("roomResult").classList.remove("hidden");
-  document.getElementById("roomResultText").textContent=created?"Salle créée avec succès !":"Tu as rejoint la salle !";
-  document.getElementById("roomCodeDisplay").textContent=data.room_code||document.getElementById("roomCodeInput").value.toUpperCase();
-  setMessage(created?"Ta salle est prête.":"Tu es maintenant dans la salle.",false,gameMessage);
-}
-document.getElementById("createRoomBtn").addEventListener("click",async()=>{
-  const btn=document.getElementById("createRoomBtn");btn.disabled=true;setMessage("Création de la salle...",false,gameMessage);
-  try{
-    const {data,error}=await supabaseClient.rpc("create_game",{p_game_mode:selectedGameMode,p_max_players:Number(document.getElementById("maxPlayers").value)});
-    if(error)throw error;
-    const result=Array.isArray(data)?data[0]:data;
-    if(!result?.success)throw new Error("La salle n'a pas pu être créée.");
-    showRoom(result,true);
-  }catch(error){setMessage(error.message||"Erreur pendant la création.",true,gameMessage);}
-  finally{btn.disabled=false;}
-});
-document.getElementById("joinRoomBtn").addEventListener("click",async()=>{
-  const btn=document.getElementById("joinRoomBtn"),code=document.getElementById("roomCodeInput").value.trim().toUpperCase();
-  if(code.length!==6){setMessage("Entre un code de salle de 6 caractères.",true,gameMessage);return;}
-  btn.disabled=true;setMessage("Connexion à la salle...",false,gameMessage);
-  try{
-    const {data,error}=await supabaseClient.rpc("join_game",{p_room_code:code});if(error)throw error;
-    const result=Array.isArray(data)?data[0]:data;
-    if(!result?.success)throw new Error("Impossible de rejoindre cette salle.");
-    showRoom(result,false);
-  }catch(error){setMessage(error.message||"Erreur pendant la participation.",true,gameMessage);}
-  finally{btn.disabled=false;}
-});
-document.getElementById("logoutBtn").addEventListener("click",async()=>{
-  const {error}=await supabaseClient.auth.signOut();if(error)return setMessage(error.message,true);
-  profilebar.style.display="none";gamePanel.style.display="none";form.classList.remove("hidden");setAuthMode("login");setMessage("Tu es déconnecté.");
-});
-async function restoreSession(){
-  const {data:{session}}=await supabaseClient.auth.getSession();if(!session?.user)return;
-  try{const name=await ensureProfile(session.user);showSignedIn(session.user,name);}
-  catch(error){setMessage("Session active, mais le profil n'a pas pu être chargé : "+error.message,true);}
-}
-restoreSession();
+const SUPABASE_URL="https://gsvykscsrevpsqegchal.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_ILlwP2_Bbd7Hwxp8r_Wwjw_uEQj7zT6";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+let authMode="signup",selectedGameMode="automatic",activeRoomCode=null,activeChannel=null,pollTimer=null;
+function msg(text,error=false,target=$("message")){target.textContent=text;target.style.color=error?"#ff9292":"#e6c987";}
+function setAuthMode(mode){authMode=mode;const signup=mode==="signup";$("usernameWrap").style.display=signup?"block":"none";$("username").required=signup;$("formTitle").textContent=signup?"Créer un compte":"Connexion";$("formHint").textContent=signup?"Inscris-toi pour rejoindre une partie.":"Connecte-toi pour retrouver ton compte.";$("submitBtn").textContent=signup?"Créer mon compte":"Se connecter";$("switchMode").textContent=signup?"J'ai déjà un compte":"Créer un compte";msg("");}
+$("switchMode").onclick=()=>setAuthMode(authMode==="signup"?"login":"signup");
+$("topLogin").onclick=()=>{setAuthMode("login");$("account").scrollIntoView({behavior:"smooth"});};
+async function ensureProfile(user,preferred){const {data,error}=await sb.from("profiles").select("id,username").eq("id",user.id).maybeSingle();if(error)throw error;if(data)return data.username;const username=(preferred||user.user_metadata?.username||user.email?.split("@")[0]||"Joueur").trim();const {error:insertError}=await sb.from("profiles").insert({id:user.id,username});if(insertError)throw insertError;return username;}
+function signedIn(user,name){$("profilebar").style.display="flex";$("profileName").textContent=name||user.email||"Joueur";$("authForm").classList.add("hidden");$("gamePanel").style.display="block";msg("Bienvenue ! Tu peux créer ou rejoindre une salle.",false,$("gameMessage"));}
+$("authForm").addEventListener("submit",async e=>{e.preventDefault();$("submitBtn").disabled=true;msg(authMode==="signup"?"Création du compte...":"Connexion...");try{const email=$("email").value.trim(),password=$("password").value,username=$("username").value.trim();if(authMode==="signup"){if(username.length<3)throw Error("Le nom doit contenir au moins 3 caractères.");const {data,error}=await sb.auth.signUp({email,password,options:{data:{username}}});if(error)throw error;if(data.session&&data.user){signedIn(data.user,await ensureProfile(data.user,username));}else{msg("Compte créé. Vérifie tes e-mails, puis connecte-toi.");setAuthMode("login");}}else{const {data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;signedIn(data.user,await ensureProfile(data.user));}}catch(err){msg(err.message||"Erreur de connexion.",true);}finally{$("submitBtn").disabled=false;}});
+document.querySelectorAll(".mode-option").forEach(b=>b.onclick=()=>{selectedGameMode=b.dataset.mode;document.querySelectorAll(".mode-option").forEach(x=>x.classList.toggle("selected",x===b));});
+function stopLobbyUpdates(){if(pollTimer){clearInterval(pollTimer);pollTimer=null;}if(activeChannel){sb.removeChannel(activeChannel);activeChannel=null;}}
+async function loadLobby(){if(!activeRoomCode)return;try{const {data,error}=await sb.rpc("get_game_lobby",{p_room_code:activeRoomCode});if(error)throw error;const lobby=Array.isArray(data)?data[0]:data;if(!lobby?.success)throw Error("Réponse du salon invalide.");$("lobbyMeta").textContent=(lobby.game_mode==="moderator"?"Mode maître du jeu":"Mode automatique")+" · "+lobby.player_count+"/"+lobby.max_players+" joueurs";const list=$("lobbyPlayers");list.replaceChildren();(lobby.players||[]).forEach((p,i)=>{const row=document.createElement("div");row.className="player-row";const n=document.createElement("span");n.textContent=p.username||"Joueur "+(i+1);const st=document.createElement("span");st.className="player-status";st.textContent=p.is_alive===false?"Éliminé":"Dans la salle";row.append(n,st);list.append(row);});msg("Liste des joueurs actualisée.",false,$("lobbyMessage"));}catch(err){msg(err.message||"Impossible de charger le lobby.",true,$("lobbyMessage"));}}
+async function enterRoom(data,created,fallbackCode){activeRoomCode=data.room_code||fallbackCode;$("roomResult").classList.remove("hidden");$("lobby").classList.remove("hidden");$("roomResultText").textContent=created?"Salle créée avec succès !":"Tu as rejoint la salle !";$("roomCodeDisplay").textContent=activeRoomCode;await loadLobby();stopLobbyUpdates();activeChannel=sb.channel("room-"+activeRoomCode).on("postgres_changes",{event:"*",schema:"public",table:"game_players"},loadLobby).on("postgres_changes",{event:"*",schema:"public",table:"games"},loadLobby).subscribe();pollTimer=setInterval(loadLobby,5000);}
+$("createRoomBtn").onclick=async()=>{const b=$("createRoomBtn");b.disabled=true;msg("Création de la salle...",false,$("gameMessage"));try{const {data,error}=await sb.rpc("create_game",{p_game_mode:selectedGameMode,p_max_players:Number($("maxPlayers").value)});if(error)throw error;const result=Array.isArray(data)?data[0]:data;if(!result?.success)throw Error("La salle n'a pas pu être créée.");await enterRoom(result,true,result.room_code);}catch(err){msg(err.message||"Erreur de création.",true,$("gameMessage"));}finally{b.disabled=false;}};
+$("joinRoomBtn").onclick=async()=>{const b=$("joinRoomBtn"),code=$("roomCodeInput").value.trim().toUpperCase();if(code.length!==6){msg("Entre un code de 6 caractères.",true,$("gameMessage"));return;}b.disabled=true;msg("Connexion à la salle...",false,$("gameMessage"));try{const {data,error}=await sb.rpc("join_game",{p_room_code:code});if(error)throw error;const result=Array.isArray(data)?data[0]:data;if(!result?.success)throw Error("Impossible de rejoindre cette salle.");await enterRoom(result,false,code);}catch(err){msg(err.message||"Erreur pour rejoindre la salle.",true,$("gameMessage"));}finally{b.disabled=false;}};
+$("copyRoomCodeBtn").onclick=async()=>{if(!activeRoomCode)return;try{await navigator.clipboard.writeText(activeRoomCode);msg("Code copié !",false,$("lobbyMessage"));}catch(e){msg("Code à partager : "+activeRoomCode,false,$("lobbyMessage"));}};
+$("leaveRoomBtn").onclick=async()=>{if(!activeRoomCode)return;const b=$("leaveRoomBtn");b.disabled=true;try{const {data,error}=await sb.rpc("leave_game",{p_room_code:activeRoomCode});if(error)throw error;if(!data?.success)throw Error("La sortie n'a pas été confirmée.");stopLobbyUpdates();activeRoomCode=null;$("lobby").classList.add("hidden");$("roomResult").classList.add("hidden");msg("Tu as quitté la salle.",false,$("gameMessage"));}catch(err){msg(err.message||"Impossible de quitter la salle.",true,$("lobbyMessage"));}finally{b.disabled=false;}};
+$("logoutBtn").onclick=async()=>{stopLobbyUpdates();const {error}=await sb.auth.signOut();if(error){msg(error.message,true);return;}activeRoomCode=null;$("profilebar").style.display="none";$("gamePanel").style.display="none";$("authForm").classList.remove("hidden");setAuthMode("login");msg("Tu es déconnecté.");};
+async function restore(){const {data:{session}}=await sb.auth.getSession();if(!session?.user)return;try{signedIn(session.user,await ensureProfile(session.user));}catch(err){msg("Erreur de profil : "+err.message,true);}}
+restore();
 </script>
 </body>
 </html>
