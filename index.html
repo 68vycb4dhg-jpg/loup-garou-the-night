@@ -1,0 +1,609 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090d">
+<title>LOUP-GAROU | THE NIGHT</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #09090d;
+  --panel: #121219;
+  --red: #a52b35;
+  --gold: #c3a66a;
+  --text: #eee9df;
+  --muted: #89858a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+header {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  background: rgba(9,9,13,.94);
+  border-bottom: 1px solid #27242a;
+  position: relative;
+  z-index: 10;
+}
+
+.logo {
+  font-family: 'Cinzel', serif;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: var(--red);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #aaa5a6;
+  font-size: 13px;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.login-btn {
+  background: transparent;
+  border: 1px solid #62513b;
+  color: var(--gold);
+  padding: 10px 20px;
+  border-radius: 3px;
+}
+
+.hero {
+  min-height: 660px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 20px;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(to bottom, rgba(9,9,13,.30), #09090d 100%),
+    linear-gradient(to top, rgba(9,9,13,.45), transparent),
+    url("https://images.unsplash.com/photo-1511497584788-876760111969?w=1800")
+    center/cover no-repeat;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, transparent 10%, rgba(0,0,0,.55) 100%);
+}
+
+.hero-content {
+  position: relative;
+  max-width: 800px;
+  animation: appear 1.2s ease;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 11px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(42px, 8vw, 86px);
+  line-height: 1.12;
+  letter-spacing: 3px;
+  text-shadow: 0 5px 30px #000;
+}
+
+h1 span {
+  color: #b23a43;
+}
+
+.subtitle {
+  color: #c0b9b4;
+  font-family: 'Cinzel', serif;
+  font-size: 15px;
+  letter-spacing: 4px;
+  margin: 24px 0 40px;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.primary-btn, .secondary-btn {
+  padding: 16px 32px;
+  border-radius: 3px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.primary-btn {
+  background: #8e222d;
+  border: 1px solid #b33b46;
+  color: white;
+}
+
+.primary-btn:hover {
+  background: #b12e3a;
+  transform: translateY(-3px);
+}
+
+.secondary-btn {
+  background: rgba(10,10,15,.7);
+  border: 1px solid #80705b;
+  color: var(--gold);
+}
+
+.secondary-btn:hover {
+  background: #29222a;
+  transform: translateY(-3px);
+}
+
+.divider {
+  width: 90px;
+  height: 1px;
+  background: var(--gold);
+  margin: 35px auto;
+}
+
+.description {
+  color: #aaa3a1;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 520px;
+  margin: auto;
+}
+
+section {
+  padding: 75px 7%;
+}
+
+.section-title {
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 45px;
+}
+
+.roles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.role {
+  background: var(--panel);
+  border: 1px solid #29252c;
+  padding: 27px 18px;
+  text-align: center;
+  transition: .3s;
+}
+
+.role:hover {
+  border-color: var(--gold);
+  transform: translateY(-5px);
+}
+
+.role-icon {
+  font-size: 38px;
+  margin-bottom: 17px;
+}
+
+.role h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.role p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.rules {
+  background: #101016;
+  text-align: center;
+  border-top: 1px solid #28232a;
+  border-bottom: 1px solid #28232a;
+}
+
+.rules p {
+  max-width: 650px;
+  margin: auto;
+  color: #aaa3a1;
+  line-height: 2;
+  font-size: 14px;
+}
+
+footer {
+  padding: 30px 15px;
+  text-align: center;
+  color: #66616a;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  background: rgba(0,0,0,.85);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background: #15141b;
+  border: 1px solid #65513a;
+  padding: 32px 25px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  position: relative;
+  animation: appear .3s ease;
+}
+
+.modal-content h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 22px;
+  margin-bottom: 25px;
+}
+
+.close {
+  position: absolute;
+  right: 15px;
+  top: 12px;
+  background: none;
+  color: white;
+  border: none;
+  font-size: 24px;
+}
+
+.modal input, .modal select {
+  width: 100%;
+  padding: 14px;
+  background: #09090d;
+  color: white;
+  border: 1px solid #39323a;
+  margin-bottom: 15px;
+  border-radius: 3px;
+  outline: none;
+}
+
+.modal input:focus {
+  border-color: var(--gold);
+}
+
+.modal .primary-btn {
+  width: 100%;
+}
+
+#result {
+  color: var(--gold);
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:750px) {
+  header {
+    padding: 0 5%;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  nav a {
+    display: none;
+  }
+
+  .logo {
+    font-size: 15px;
+  }
+
+  .hero {
+    min-height: 610px;
+  }
+
+  .roles {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  section {
+    padding: 60px 5%;
+  }
+
+  .primary-btn, .secondary-btn {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🐺 THE <span>NIGHT</span></div>
+
+  <nav>
+    <a href="#home">Accueil</a>
+    <a href="#roles">Rôles</a>
+    <a href="#rules">Règles</a>
+    <button class="login-btn" onclick="openModal('login')">
+      Connexion
+    </button>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+
+    <div class="eyebrow">UNE NUIT. UN VILLAGE. UN SECRET.</div>
+
+    <h1>LOUP-GAROU<br><span>THE NIGHT</span></h1>
+
+    <div class="subtitle">TRUST NO ONE</div>
+
+    <div class="hero-buttons">
+      <button class="primary-btn" onclick="openModal('create')">
+        ✦ CRÉER UNE PARTIE
+      </button>
+
+      <button class="secondary-btn" onclick="openModal('join')">
+        REJOINDRE UNE PARTIE
+      </button>
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="description">
+      Dans ce village, personne n'est innocent.
+      Les loups se cachent parmi les habitants.
+      Saurez-vous survivre jusqu'à l'aube ?
+    </p>
+
+  </div>
+</section>
+
+<section id="roles">
+  <h2 class="section-title">LES RÔLES</h2>
+  <p class="section-subtitle">
+    Chaque personnage possède un destin différent.
+  </p>
+
+  <div class="roles">
+
+    <div class="role">
+      <div class="role-icon">🐺</div>
+      <h3>Loup-Garou</h3>
+      <p>Chasse les villageois pendant la nuit.</p>
+    </div>
+
+    <div class="role">
+      <div class="role-icon">🏘️</div>
+      <h3>Villageois</h3>
+      <p>Découvre les loups et protège le village.</p>
+    </div>
+
+    <div class="role">
+      <div class="role-icon">🔮</div>
+      <h3>Voyante</h3>
+      <p>Découvre secrètement l'identité d'un joueur.</p>
+    </div>
+
+    <div class="role">
+      <div class="role-icon">🧙</div>
+      <h3>Sorcière</h3>
+      <p>Possède une potion de vie et une potion de mort.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="rules" id="rules">
+  <h2 class="section-title">LES RÈGLES</h2>
+
+  <div class="divider"></div>
+
+  <p>
+    Le village est plongé dans l'obscurité.
+    Pendant la nuit, les loups choisissent leurs victimes.
+    À l'aube, les survivants se réunissent pour débattre
+    et voter contre un suspect.
+
+    <br><br>
+
+    Les villageois doivent éliminer tous les loups.
+    Les loups doivent prendre le contrôle du village.
+
+    <br><br>
+
+    Méfiez-vous de tout le monde.
+    Même de vos amis.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  🐺 LOUP-GAROU — THE NIGHT<br><br>
+  THE NIGHT IS NEVER SAFE.
+</footer>
+
+<!-- MODALS -->
+
+<div class="modal" id="create">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal('create')">×</button>
+
+    <h2>CRÉER UNE PARTIE</h2>
+
+    <input id="hostName" placeholder="Ton pseudo">
+
+    <select id="gameMode">
+      <option value="automatic">Mode automatique</option>
+      <option value="moderator">Mode maître du jeu</option>
+    </select>
+
+    <select id="maxPlayers">
+      <option value="10">10 joueurs</option>
+      <option value="15">15 joueurs</option>
+      <option value="20">20 joueurs</option>
+      <option value="25">25 joueurs</option>
+      <option value="30">30 joueurs</option>
+    </select>
+
+    <button class="primary-btn" onclick="createGame()">
+      CRÉER
+    </button>
+
+    <div id="createResult"></div>
+  </div>
+</div>
+
+<div class="modal" id="join">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal('join')">×</button>
+
+    <h2>REJOINDRE</h2>
+
+    <input id="playerName" placeholder="Ton pseudo">
+
+    <input id="roomCode" placeholder="Code de la partie">
+
+    <button class="primary-btn" onclick="joinGame()">
+      REJOINDRE
+    </button>
+
+    <div id="joinResult"></div>
+  </div>
+</div>
+
+<div class="modal" id="login">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal('login')">×</button>
+
+    <h2>CONNEXION</h2>
+
+    <input type="email" placeholder="Adresse e-mail">
+
+    <input type="password" placeholder="Mot de passe">
+
+    <button class="primary-btn" onclick="alert('La connexion sera activée avec Supabase à la prochaine étape.')">
+      SE CONNECTER
+    </button>
+
+    <div id="loginResult"></div>
+  </div>
+</div>
+
+<script>
+function openModal(id) {
+  document.getElementById(id).classList.add('active');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('active');
+}
+
+function createGame() {
+  const name = document.getElementById('hostName').value.trim();
+
+  if (!name) {
+    document.getElementById('createResult').innerText =
+      "Entre ton pseudo pour continuer.";
+    return;
+  }
+
+  const code = Math.random().toString(36)
+    .substring(2, 8).toUpperCase();
+
+  document.getElementById('createResult').innerHTML =
+    "Salle de démonstration créée !<br>Code : <strong>" +
+    code + "</strong><br>Le multijoueur sera activé avec Supabase.";
+}
+
+function joinGame() {
+  const name = document.getElementById('playerName').value.trim();
+  const code = document.getElementById('roomCode').value.trim();
+
+  if (!name || !code) {
+    document.getElementById('joinResult').innerText =
+      "Remplis ton pseudo et le code.";
+    return;
+  }
+
+  document.getElementById('joinResult').innerText =
+    "Cette version est une démonstration. La connexion aux salles sera activée avec Supabase.";
+}
+
+</script>
+
+</body>
+</html>
