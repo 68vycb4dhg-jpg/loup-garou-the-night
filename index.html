@@ -455,6 +455,10 @@ footer {
       <option>5</option>
       <option>8</option>
       <option>10</option>
+      <option>11</option>
+      <option>12</option>
+      <option>13</option>
+      <option>14</option>
       <option selected>15</option>
       <option>20</option>
       <option>25</option>
@@ -715,18 +719,6 @@ let isHost=false;
 let gamePlayers=[];
 let gameMode="automatic";
 
-const redWolfWords=[
-  "LUNE","OMBRE","CORBEAU","FORET","MYSTERE",
-  "CENDRE","MINUIT","RIVIERE","SECRET","TEMPETE",
-  "CHATEAU","MASQUE","SILENCE","ECLIPSE","FLAMME",
-  "FANTOME","ETOILE","NEIGE","ORAGE"
-];
-
-function generateRedWolfWord(){
-  const index=Math.floor(Math.random()*redWolfWords.length);
-  return redWolfWords[index];
-}
-
 function showScreen(id){
   ['authScreen','homeScreen','lobbyScreen','gameScreen'].forEach(x=>
     document.getElementById(x).classList.add('hidden')
@@ -907,28 +899,17 @@ async function saveRedWordFromGame(){
   document.getElementById('redWolfWordGame').value='';
 }
 
-/* DÉMARRAGE */
+/* DÉMARRAGE CORRIGÉ */
 
 async function startGame(){
   if(!isHost)return alert('Seul l’hôte peut lancer la partie.');
 
   /*
-    En mode automatique, le mot est préparé automatiquement.
+    La distribution automatique des rôles est effectuée par start_game().
+    En mode automatique, le mot du Loup rouge est généré par SQL
+    après l'élection du maire, uniquement si le Loup rouge est présent.
     En mode modérateur, le mot sera choisi pendant la première nuit.
   */
-
-  if(gameMode==='automatic'){
-    const word=generateRedWolfWord();
-
-    const {error:wordError}=await db.rpc('set_red_wolf_word',{
-      p_room_code:currentRoom,
-      p_word:word
-    });
-
-    if(wordError){
-      return alert('Impossible de préparer le mot secret : '+wordError.message);
-    }
-  }
 
   const {error}=await db.rpc('start_game',{
     p_room_code:currentRoom
