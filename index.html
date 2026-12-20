@@ -3,361 +3,518 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LOUP-GAROU — THE NIGHT</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-    --gold: #d6ad55;
-    --gold-light: #f3d58c;
-    --dark: #090909;
-    --panel: #151515;
-    --text: #eee8dc;
+  --gold:#d6ad55;
+  --gold2:#f1d18b;
+  --bg:#080808;
+  --panel:#151515;
+  --muted:#a99e8b;
 }
-
-* {
-    box-sizing: border-box;
-}
-
+* {box-sizing:border-box}
 body {
-    margin: 0;
-    min-height: 100vh;
-    background:
-        radial-gradient(ellipse at top, #292012 0%, #101010 45%, #050505 100%);
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
+  margin:0;
+  min-height:100vh;
+  background:radial-gradient(ellipse at top,#302416,#101010 48%,#050505);
+  color:#eee8dc;
+  font-family:Inter,sans-serif;
 }
-
-header {
-    text-align: center;
-    padding: 32px 15px 20px;
-}
-
+header {text-align:center;padding:28px 12px 18px}
 .logo {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(22px, 5vw, 34px);
-    color: var(--gold-light);
-    letter-spacing: 3px;
-    text-shadow: 0 0 18px #b88a3444;
+  font-family:Cinzel,serif;
+  color:var(--gold2);
+  font-size:clamp(23px,6vw,36px);
+  letter-spacing:3px;
+  text-shadow:0 0 20px #d6ad5544;
 }
-
-.subtitle {
-    color: #a99b7d;
-    font-size: 11px;
-    letter-spacing: 4px;
-    margin-top: 9px;
-}
-
-.container {
-    width: min(92%, 520px);
-    margin: 25px auto;
-}
-
+.subtitle {font-size:10px;letter-spacing:5px;color:var(--muted);margin-top:8px}
+main {width:min(94%,600px);margin:15px auto 35px}
 .panel {
-    background: linear-gradient(145deg, #191919, #101010);
-    border: 1px solid #69532c;
-    border-radius: 15px;
-    padding: 23px 19px;
-    margin-bottom: 22px;
-    box-shadow: 0 8px 25px #0008;
+  background:linear-gradient(145deg,#1a1a1a,#101010);
+  border:1px solid #66502c;
+  border-radius:15px;
+  padding:22px 18px;
+  margin-bottom:20px;
+  box-shadow:0 8px 28px #0008;
 }
-
 h2 {
-    font-family: 'Cinzel', serif;
-    font-size: 19px;
-    color: var(--gold-light);
-    text-align: center;
-    margin: 0 0 22px;
+  font-family:Cinzel,serif;
+  font-size:19px;
+  color:var(--gold2);
+  text-align:center;
+  margin:0 0 20px;
 }
-
-p {
-    color: #bcb4a6;
-    font-size: 13px;
-    line-height: 1.7;
-    text-align: center;
+h3 {font-family:Cinzel,serif;color:var(--gold);font-size:15px}
+p {font-size:12px;line-height:1.7;color:#c4bba9;text-align:center}
+label {display:block;font-size:11px;color:var(--gold2);margin-bottom:6px}
+input,select,textarea {
+  width:100%;padding:11px;margin-bottom:15px;
+  background:#090909;border:1px solid #66502c;
+  border-radius:8px;color:white;font:13px Inter;
 }
-
 button {
-    background: linear-gradient(135deg, #c59a43, #8e6828);
-    color: #100d07;
-    border: 1px solid #e2bd70;
-    border-radius: 8px;
-    padding: 9px 13px;
-    min-height: 35px;
-    font-family: 'Inter', sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .4px;
-    cursor: pointer;
-    transition: .2s ease;
+  padding:8px 12px;min-height:34px;
+  border-radius:8px;border:1px solid #e2bd70;
+  background:linear-gradient(135deg,#d6ad55,#98702e);
+  color:#100d07;font:600 11px Inter;
+  cursor:pointer;transition:.2s;
 }
-
-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px #d6ad5533;
-}
-
-button:active {
-    transform: scale(.97);
-}
-
-button.secondary {
-    background: #202020;
-    color: var(--gold-light);
-    border-color: #69532c;
-}
-
+button:hover {transform:translateY(-2px);box-shadow:0 5px 15px #d6ad5533}
+button.secondary {background:#202020;color:var(--gold2);border-color:#66502c}
+button.danger {background:#401c1c;color:#f2caca;border-color:#8b4545}
 .actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
-    margin-top: 20px;
+  display:flex;flex-wrap:wrap;justify-content:center;
+  align-items:center;gap:15px;margin-top:18px;
 }
-
-input, select {
-    width: 100%;
-    background: #090909;
-    border: 1px solid #69532c;
-    border-radius: 8px;
-    padding: 11px;
-    color: white;
-    font-family: 'Inter', sans-serif;
-    font-size: 13px;
-    margin: 7px 0 16px;
-    outline: none;
+.hidden {display:none!important}
+.info {
+  padding:12px;border:1px solid #594727;
+  border-radius:9px;background:#0d0d0d;
+  margin:12px 0;font-size:12px;text-align:center;
 }
-
-label {
-    font-size: 11px;
-    color: var(--gold-light);
-    font-weight: 600;
+.players-list {display:grid;gap:9px;margin-top:15px}
+.player-line {
+  background:#101010;border:1px solid #443722;
+  padding:10px;border-radius:8px;font-size:12px;
+  display:flex;justify-content:space-between;
 }
-
 .player-circle {
-    position: relative;
-    width: min(100%, 340px);
-    aspect-ratio: 1;
-    margin: 25px auto;
-    border: 1px solid #73582d66;
-    border-radius: 50%;
-    background: radial-gradient(circle, #292012 0%, #111 58%, #090909 75%);
+  position:relative;width:min(100%,360px);
+  aspect-ratio:1;margin:25px auto;
+  border:1px solid #73582d66;border-radius:50%;
+  background:radial-gradient(circle,#292012,#111 60%,#080808 78%);
 }
-
 .center {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-family: 'Cinzel', serif;
-    color: var(--gold-light);
-    text-align: center;
-    font-size: 13px;
+  position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  color:var(--gold2);font:13px Cinzel;
+  text-align:center;
 }
-
 .player {
-    position: absolute;
-    transform: translate(-50%, -50%);
-    width: 55px;
-    text-align: center;
-    font-size: 9px;
-    color: #eee;
+  position:absolute;transform:translate(-50%,-50%);
+  width:58px;text-align:center;font-size:9px;
 }
-
 .avatar {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: #292015;
-    border: 1px solid var(--gold);
-    display: grid;
-    place-items: center;
-    margin: auto auto 4px;
-    color: var(--gold-light);
-    font-size: 14px;
+  width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--gold);background:#292015;
+  display:grid;place-items:center;margin:auto auto 4px;
+  color:var(--gold2);font-size:14px;
 }
-
-.player.dead {
-    opacity: .35;
-    filter: grayscale(1);
+.dead {opacity:.35;filter:grayscale(1)}
+.role-box {
+  text-align:center;padding:15px;
+  background:#0c0c0c;border:1px solid #66502c;
+  border-radius:10px;margin:15px 0;
 }
-
-.hidden {
-    display: none;
-}
-
-footer {
-    text-align: center;
-    color: #71654e;
-    font-size: 10px;
-    padding: 25px;
-}
-
-@media(max-width: 450px) {
-    .panel {
-        padding: 19px 14px;
-    }
-
-    .actions {
-        gap: 13px;
-    }
-
-    button {
-        padding: 8px 10px;
-        font-size: 10px;
-    }
+.role-box strong {font-family:Cinzel;color:var(--gold2)}
+footer {text-align:center;color:#71654e;font-size:10px;padding:20px}
+@media(max-width:450px) {
+  .panel {padding:18px 13px}
+  .actions {gap:14px}
+  button {font-size:10px;padding:8px 10px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
-    <div class="logo">LOUP-GAROU</div>
-    <div class="subtitle">THE NIGHT</div>
+  <div class="logo">LOUP-GAROU</div>
+  <div class="subtitle">THE NIGHT</div>
 </header>
 
-<main class="container">
+<main>
 
-    <!-- ACCUEIL -->
-    <section class="panel" id="home">
-        <h2>Bienvenue</h2>
-        <p>Entrez dans un village où personne n'est digne de confiance.</p>
+<!-- CONNEXION -->
+<section id="authScreen" class="panel">
+  <h2 id="authTitle">Connexion</h2>
 
-        <label>Votre pseudonyme</label>
-        <input id="username" placeholder="Votre nom">
+  <div id="registerNameBox" class="hidden">
+    <label>Pseudonyme</label>
+    <input id="registerName" placeholder="Votre pseudonyme">
+  </div>
 
-        <label>Code du salon</label>
-        <input id="roomCode" placeholder="Code du salon">
+  <label>Adresse e-mail</label>
+  <input id="email" type="email" placeholder="exemple@email.com">
 
-        <div class="actions">
-            <button onclick="createRoom()">Créer un salon</button>
-            <button class="secondary" onclick="joinRoom()">Rejoindre</button>
-        </div>
-    </section>
+  <label>Mot de passe</label>
+  <input id="password" type="password" placeholder="Votre mot de passe">
 
-    <!-- SALLE D'ATTENTE -->
-    <section class="panel hidden" id="lobby">
-        <h2>Salle d'attente</h2>
-        <p>Code du salon : <strong id="displayCode">----</strong></p>
-        <p id="playerCount">1 joueur connecté</p>
-        <div id="lobbyPlayers"></div>
+  <div class="actions">
+    <button id="authButton" onclick="authenticate()">Se connecter</button>
+    <button class="secondary" onclick="toggleAuth()">Créer un compte</button>
+  </div>
+  <p id="authMessage"></p>
+</section>
 
-        <div class="actions">
-            <button onclick="startGame()">Commencer</button>
-            <button class="secondary" onclick="leaveRoom()">Quitter</button>
-        </div>
-    </section>
+<!-- ACCUEIL -->
+<section id="homeScreen" class="hidden">
+  <div class="panel">
+    <h2>Accueil</h2>
+    <p>Bienvenue dans le village. Préparez-vous à découvrir votre destin.</p>
+    <div class="info">Joueur : <strong id="welcomeName"></strong></div>
 
-    <!-- JEU -->
-    <section class="panel hidden" id="game">
-        <h2>Le village</h2>
-        <p id="phase">Jour 1 — Discussion</p>
+    <h3>Créer un salon</h3>
+    <label>Nombre maximum de joueurs</label>
+    <select id="maxPlayers">
+      <option>5</option><option>8</option><option>10</option>
+      <option selected>15</option><option>20</option>
+      <option>25</option><option>30</option>
+    </select>
 
-        <div class="player-circle" id="circle">
-            <div class="center">THE NIGHT</div>
-        </div>
+    <label>Distribution des rôles</label>
+    <select id="distribution">
+      <option value="automatic">Automatique</option>
+      <option value="moderator">Manuelle par le modérateur</option>
+    </select>
 
-        <p id="myRole">Votre rôle : en attente</p>
+    <div class="actions">
+      <button onclick="createRoom()">Créer le salon</button>
+    </div>
+  </div>
 
-        <div class="actions">
-            <button onclick="showMessage('Discussion')">Discussion</button>
-            <button onclick="showMessage('Vote')">Voter</button>
-            <button onclick="showMessage('Pouvoir')">Pouvoir</button>
-            <button class="secondary" onclick="leaveRoom()">Quitter</button>
-        </div>
-    </section>
+  <div class="panel">
+    <h3>Rejoindre un salon</h3>
+    <label>Code du salon</label>
+    <input id="joinCode" placeholder="Entrez le code">
+    <div class="actions">
+      <button onclick="joinRoom()">Rejoindre</button>
+      <button class="secondary" onclick="logout()">Déconnexion</button>
+    </div>
+  </div>
+</section>
+
+<!-- SALLE D'ATTENTE -->
+<section id="lobbyScreen" class="hidden">
+  <div class="panel">
+    <h2>Salle d'attente</h2>
+    <div class="info">Code : <strong id="roomCodeDisplay">----</strong></div>
+    <p id="lobbyCount">Chargement des joueurs...</p>
+    <div id="lobbyPlayers" class="players-list"></div>
+
+    <div id="hostSettings" class="hidden">
+      <h3>Paramètres du modérateur</h3>
+      <label>Mot secret du Loup-garou rouge</label>
+      <input id="redWolfWord" placeholder="Mot secret">
+      <div class="actions">
+        <button onclick="saveRedWord()">Enregistrer le mot</button>
+        <button class="secondary" onclick="startGame()">Lancer la partie</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="secondary" onclick="refreshLobby()">Actualiser</button>
+      <button class="danger" onclick="leaveRoom()">Quitter le salon</button>
+    </div>
+  </div>
+</section>
+
+<!-- JEU -->
+<section id="gameScreen" class="hidden">
+  <div class="panel">
+    <h2>La partie commence</h2>
+    <div class="info" id="gameStatus">Phase : attente</div>
+    <div class="role-box">
+      <p>Votre rôle secret</p>
+      <strong id="myRole">Non attribué</strong>
+    </div>
+
+    <div class="player-circle" id="playerCircle">
+      <div class="center">THE NIGHT</div>
+    </div>
+
+    <h3>Actions de jeu</h3>
+    <div class="actions">
+      <button onclick="gameAction('open_elimination_vote')">Vote d'élimination</button>
+      <button onclick="gameAction('start_next_speaker')">Prochain joueur</button>
+      <button onclick="gameAction('finish_my_speaking_turn')">Terminer mon discours</button>
+      <button onclick="gameAction('close_elimination_vote')">Fermer le vote</button>
+    </div>
+
+    <h3>Pouvoirs nocturnes</h3>
+    <label>Identifiant du joueur ciblé</label>
+    <input id="targetPlayer" placeholder="ID du joueur">
+    <div class="actions">
+      <button onclick="gameAction('wolf_kill')">Attaque des loups</button>
+      <button onclick="gameAction('white_wolf_kill')">Pouvoir du loup blanc</button>
+      <button onclick="gameAction('wolf_infect')">Infecter</button>
+      <button onclick="gameAction('seer_check')">Voyante</button>
+      <button onclick="gameAction('witch_kill')">Potion de mort</button>
+      <button onclick="gameAction('garant_protect')">Protection</button>
+      <button onclick="gameAction('pyro_oil')">Huiler</button>
+      <button onclick="gameAction('black_wolf_mute')">Muter</button>
+      <button onclick="gameAction('cheater_reveal')">Révélation</button>
+      <button onclick="gameAction('raven_mark')">Marquer</button>
+    </div>
+
+    <h3>Actions de la sorcière</h3>
+    <div class="actions">
+      <button onclick="gameAction('witch_revive_all')">Ressusciter</button>
+      <button onclick="gameAction('witch_skip_revive')">Passer</button>
+    </div>
+
+    <h3>Pyromane</h3>
+    <div class="actions">
+      <button onclick="gameAction('pyro_ignite')">Déclencher l'incendie</button>
+    </div>
+
+    <h3>Microphone</h3>
+    <div class="info">La connexion vocale LiveKit nécessite encore un serveur de jetons.</div>
+    <button class="secondary" disabled>Microphone non configuré</button>
+
+    <div class="actions">
+      <button class="danger" onclick="leaveRoom()">Quitter la partie</button>
+    </div>
+  </div>
+</section>
 
 </main>
-
-<footer>LOUP-GAROU — THE NIGHT · 2026</footer>
+<footer>LOUP-GAROU — THE NIGHT</footer>
 
 <script>
-let players = [];
-let room = '';
+const SUPABASE_URL = "https://gsvykscsrevpsqegchal.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ILlwP2_Bbd7Hwxp8r_Wwjw_uEQj7zT6";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-function show(id) {
-    ['home', 'lobby', 'game'].forEach(x =>
-        document.getElementById(x).classList.add('hidden')
-    );
-    document.getElementById(id).classList.remove('hidden');
+let currentUser = null;
+let currentRoom = null;
+let isRegister = false;
+let isHost = false;
+let gamePlayers = [];
+
+function showScreen(id) {
+  ['authScreen','homeScreen','lobbyScreen','gameScreen'].forEach(x =>
+    document.getElementById(x).classList.add('hidden')
+  );
+  document.getElementById(id).classList.remove('hidden');
 }
 
-function createRoom() {
-    const name = document.getElementById('username').value.trim();
-    if (!name) return alert('Entrez un pseudonyme.');
-
-    room = Math.random().toString(36).substring(2, 7).toUpperCase();
-    players = [name];
-    openLobby();
+function message(text) {
+  document.getElementById('authMessage').textContent = text;
 }
 
-function joinRoom() {
-    const name = document.getElementById('username').value.trim();
-    const code = document.getElementById('roomCode').value.trim().toUpperCase();
-
-    if (!name || !code) return alert('Remplissez les champs.');
-    room = code;
-    players = [name];
-    openLobby();
+function toggleAuth() {
+  isRegister = !isRegister;
+  document.getElementById('registerNameBox').classList.toggle('hidden',!isRegister);
+  document.getElementById('authTitle').textContent = isRegister ? 'Inscription' : 'Connexion';
+  document.getElementById('authButton').textContent = isRegister ? 'Créer mon compte' : 'Se connecter';
 }
 
-function openLobby() {
-    document.getElementById('displayCode').textContent = room;
-    document.getElementById('lobbyPlayers').innerHTML =
-        players.map(p => `<p>${escapeHTML(p)}</p>`).join('');
-    document.getElementById('playerCount').textContent =
-        players.length + ' joueur(s) connecté(s)';
-    show('lobby');
+async function authenticate() {
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const name = document.getElementById('registerName').value.trim();
+
+  if (!email || !password) return message('Remplissez tous les champs.');
+
+  let result;
+  if (isRegister) {
+    if (!name) return message('Entrez un pseudonyme.');
+    result = await db.auth.signUp({
+      email,password,
+      options:{data:{username:name}}
+    });
+  } else {
+    result = await db.auth.signInWithPassword({email,password});
+  }
+
+  if (result.error) return message(result.error.message);
+
+  if (isRegister && !result.data.session) {
+    return message('Vérifiez votre adresse e-mail pour confirmer votre compte.');
+  }
+
+  currentUser = result.data.user;
+  await enterHome();
 }
 
-function startGame() {
-    show('game');
+async function enterHome() {
+  if (!currentUser) return;
+  const name = currentUser.user_metadata?.username || currentUser.email;
+  document.getElementById('welcomeName').textContent = name;
+  showScreen('homeScreen');
+  await restoreRoom();
+}
+
+async function restoreRoom() {
+  const {data,error} = await db.rpc('get_my_active_room');
+  if (!error && data) {
+    const room = Array.isArray(data) ? data[0] : data;
+    if (room?.room_code) {
+      currentRoom = room.room_code;
+      await refreshLobby();
+    }
+  }
+}
+
+async function createRoom() {
+  const max = Number(document.getElementById('maxPlayers').value);
+  const mode = document.getElementById('distribution').value;
+  const {data,error} = await db.rpc('create_game',{
+    p_game_mode:mode,
+    p_max_players:max
+  });
+  if (error) return alert(error.message);
+
+  const result = Array.isArray(data) ? data[0] : data;
+  currentRoom = result?.room_code || result?.game?.room_code;
+  if (!currentRoom) return alert('Salon créé, mais code introuvable dans la réponse.');
+  await refreshLobby();
+}
+
+async function joinRoom() {
+  const code = document.getElementById('joinCode').value.trim().toUpperCase();
+  if (!code) return alert('Entrez un code.');
+  const {error} = await db.rpc('join_game',{p_room_code:code});
+  if (error) return alert(error.message);
+  currentRoom = code;
+  await refreshLobby();
+}
+
+async function refreshLobby() {
+  if (!currentRoom) return;
+  const {data,error} = await db.rpc('get_game_lobby',{p_room_code:currentRoom});
+  if (error) return alert(error.message);
+
+  const lobby = Array.isArray(data) ? data[0] : data;
+  document.getElementById('roomCodeDisplay').textContent = currentRoom;
+
+  const players = lobby?.players || lobby?.game_players || [];
+  gamePlayers = players;
+  document.getElementById('lobbyCount').textContent =
+    players.length + ' joueur(s) connecté(s)';
+
+  document.getElementById('lobbyPlayers').innerHTML = '';
+  players.forEach(p => {
+    const line = document.createElement('div');
+    line.className = 'player-line';
+    line.textContent = p.username || p.display_name || 'Joueur';
+    document.getElementById('lobbyPlayers').appendChild(line);
+  });
+
+  isHost = lobby?.is_host === true;
+  document.getElementById('hostSettings').classList.toggle('hidden',!isHost);
+  showScreen('lobbyScreen');
+}
+
+async function saveRedWord() {
+  const word = document.getElementById('redWolfWord').value.trim();
+  const {error} = await db.rpc('set_red_wolf_word',{
+    p_room_code:currentRoom,
+    p_word:word
+  });
+  if (error) return alert(error.message);
+  alert('Mot enregistré.');
+}
+
+async function startGame() {
+  const {error} = await db.rpc('start_game',{p_room_code:currentRoom});
+  if (error) return alert(error.message);
+  await loadGame();
+}
+
+async function loadGame() {
+  const {data,error} = await db.rpc('get_game_secrets',{p_room_code:currentRoom});
+  if (error) console.warn(error.message);
+
+  const {data:roleData,error:roleError} = await db.rpc('get_my_role',{p_room_code:currentRoom});
+  if (!roleError) {
     document.getElementById('myRole').textContent =
-        'Votre rôle : attribution de démonstration';
-    renderCircle();
+      roleData?.role || roleData?.my_role || 'Secret';
+  }
+
+  await refreshGamePlayers();
+  showScreen('gameScreen');
+}
+
+async function refreshGamePlayers() {
+  const {data,error} = await db.rpc('get_game_lobby',{p_room_code:currentRoom});
+  if (error) return;
+  const lobby = Array.isArray(data) ? data[0] : data;
+  gamePlayers = lobby?.players || lobby?.game_players || [];
+  renderCircle();
 }
 
 function renderCircle() {
-    const circle = document.getElementById('circle');
-    circle.querySelectorAll('.player').forEach(p => p.remove());
+  const circle = document.getElementById('playerCircle');
+  circle.querySelectorAll('.player').forEach(x=>x.remove());
 
-    const demoPlayers = players.length ? players : ['Joueur 1'];
-    demoPlayers.forEach((name, i) => {
-        const angle = (2 * Math.PI * i / demoPlayers.length) - Math.PI / 2;
-        const x = 50 + 40 * Math.cos(angle);
-        const y = 50 + 40 * Math.sin(angle);
+  const count = gamePlayers.length;
+  gamePlayers.forEach((p,i)=>{
+    const angle = 2*Math.PI*i/count-Math.PI/2;
+    const x = 50+41*Math.cos(angle);
+    const y = 50+41*Math.sin(angle);
+    const el = document.createElement('div');
+    el.className = 'player'+(p.is_alive===false?' dead':'');
+    el.style.left=x+'%';
+    el.style.top=y+'%';
 
-        const el = document.createElement('div');
-        el.className = 'player';
-        el.style.left = x + '%';
-        el.style.top = y + '%';
-        el.innerHTML =
-            '<div class="avatar">♟</div><span></span>';
-        el.querySelector('span').textContent = name;
-        circle.appendChild(el);
-    });
+    const avatar = document.createElement('div');
+    avatar.className='avatar';
+    avatar.textContent='♟';
+    const name=document.createElement('span');
+    name.textContent=p.username||p.display_name||'Joueur';
+    el.append(avatar,name);
+    circle.appendChild(el);
+  });
 }
 
-function leaveRoom() {
-    players = [];
-    room = '';
-    show('home');
+async function gameAction(action) {
+  const target = document.getElementById('targetPlayer').value.trim();
+  const targetActions = [
+    'wolf_kill','white_wolf_kill','wolf_infect','seer_check',
+    'witch_kill','garant_protect','pyro_oil',
+    'black_wolf_mute','cheater_reveal','raven_mark'
+  ];
+
+  const args={p_room_code:currentRoom};
+  if (targetActions.includes(action)) {
+    if (!target) return alert('Entrez l’identifiant du joueur ciblé.');
+    args.p_target_player_id=target;
+  }
+
+  const {error} = await db.rpc(action,args);
+  if (error) return alert(error.message);
+  alert('Action envoyée.');
+  await refreshGamePlayers();
 }
 
-function showMessage(action) {
-    alert(action + ' — interface de démonstration.');
+async function leaveRoom() {
+  if (currentRoom) {
+    const {error} = await db.rpc('leave_game',{p_room_code:currentRoom});
+    if (error) alert(error.message);
+  }
+  currentRoom=null;
+  showScreen('homeScreen');
 }
 
-function escapeHTML(value) {
-    return value.replace(/[&<>"']/g, c => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;',
-        '"': '&quot;', "'": '&#39;'
-    })[c]);
+async function logout() {
+  await db.auth.signOut();
+  currentUser=null;
+  currentRoom=null;
+  showScreen('authScreen');
 }
+
+db.auth.onAuthStateChange((_event,session)=>{
+  currentUser=session?.user||null;
+  if (currentUser) {
+    setTimeout(()=>enterHome(),0);
+  } else {
+    showScreen('authScreen');
+  }
+});
+
+(async()=>{
+  const {data}=await db.auth.getSession();
+  currentUser=data.session?.user||null;
+  if (currentUser) await enterHome();
+  else showScreen('authScreen');
+})();
 </script>
-
 </body>
 </html>
