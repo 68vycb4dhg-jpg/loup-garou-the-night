@@ -163,7 +163,6 @@ p {font-size:12px;line-height:1.7;color:#c4bba9}
 .tab-content {display:none}
 .tab-content.active {display:block}
 
-/* FOND DE L'ÉCRAN DE JEU */
 .game-background {
   position:relative;
   overflow:hidden;
@@ -275,8 +274,6 @@ p {font-size:12px;line-height:1.7;color:#c4bba9}
   line-height:1.6;
   margin:10px 0;
 }
-
-/* GUIDE DU JEU */
 .guide-intro {
   text-align:center;
   color:var(--muted);
@@ -301,7 +298,6 @@ p {font-size:12px;line-height:1.7;color:#c4bba9}
 .guide-content {padding:0 13px 12px}
 .guide-content p {margin:7px 0}
 .guide-role {color:var(--gold-light);font-weight:700}
-
 #redWolfSettings {
   border:1px solid var(--gold);
   border-radius:10px;
@@ -309,7 +305,6 @@ p {font-size:12px;line-height:1.7;color:#c4bba9}
   padding:13px;
   margin-top:14px;
 }
-
 footer {
   text-align:center;
   color:#71654e;
@@ -336,7 +331,6 @@ footer {
 
 <main>
 
-<!-- CONNEXION -->
 <section id="authScreen" class="panel">
   <h2 id="authTitle">Connexion</h2>
   <div id="registerNameBox" class="hidden">
@@ -354,29 +348,19 @@ footer {
   <p id="authMessage"></p>
 </section>
 
-<!-- ACCUEIL -->
 <section id="homeScreen" class="hidden">
-
   <div class="panel">
     <h2>Le village vous attend</h2>
     <div class="info">Bienvenue, <strong id="welcomeName"></strong></div>
 
     <h3>Guide du jeu</h3>
-    <p class="guide-intro">
-      Découvrez les règles, les rôles et les secrets de THE NIGHT.
-    </p>
+    <p class="guide-intro">Découvrez les règles, les rôles et les secrets de THE NIGHT.</p>
 
     <details class="guide-section">
       <summary>Présentation du jeu</summary>
       <div class="guide-content">
-        <p>
-          LOUP-GAROU — THE NIGHT est un jeu de déduction et de stratégie.
-          Les joueurs reçoivent des rôles secrets et appartiennent à différents camps.
-        </p>
-        <p>
-          Pendant la nuit, certains rôles utilisent leurs pouvoirs.
-          Pendant la journée, les joueurs discutent et votent pour éliminer un suspect.
-        </p>
+        <p>LOUP-GAROU — THE NIGHT est un jeu de déduction et de stratégie. Les joueurs reçoivent des rôles secrets et appartiennent à différents camps.</p>
+        <p>Pendant la nuit, certains rôles utilisent leurs pouvoirs. Pendant la journée, les joueurs discutent et votent pour éliminer un suspect.</p>
       </div>
     </details>
 
@@ -384,16 +368,17 @@ footer {
       <summary>Les rôles et leurs pouvoirs</summary>
       <div class="guide-content">
         <p><span class="guide-role">Loup-garou :</span> participe à l'attaque collective des loups.</p>
+        <p><span class="guide-role">Loup noir :</span> attaque avec les loups et peut utiliser le mutisme.</p>
+        <p><span class="guide-role">Loup rouge :</span> attaque avec les loups et possède un mot secret.</p>
         <p><span class="guide-role">Loup blanc :</span> peut éliminer un loup à partir de la deuxième nuit.</p>
         <p><span class="guide-role">Loup infecteur :</span> peut infecter un villageois une fois par partie.</p>
-        <p><span class="guide-role">Loup-garou rouge :</span> utilise un mot secret selon les règles de la partie.</p>
         <p><span class="guide-role">Voyante :</span> découvre le rôle d'un joueur.</p>
-        <p><span class="guide-role">Sorcière :</span> dispose d'une potion de mort et de capacités de résurrection.</p>
+        <p><span class="guide-role">Sorcière :</span> dispose d'une potion et d'une capacité de résurrection.</p>
         <p><span class="guide-role">Garant :</span> protège un joueur pendant la nuit.</p>
+        <p><span class="guide-role">Chasseur :</span> peut tirer après son élimination par vote.</p>
         <p><span class="guide-role">Pyromane :</span> huile des joueurs puis peut déclencher un incendie.</p>
-        <p><span class="guide-role">Loup noir :</span> peut empêcher un joueur de parler pendant une journée.</p>
-        <p><span class="guide-role">Tricheur :</span> possède une capacité spéciale de révélation.</p>
-        <p><span class="guide-role">Corbeau :</span> peut marquer un joueur.</p>
+        <p><span class="guide-role">Corbeau :</span> possède un pouvoir spécial de marquage.</p>
+        <p><span class="guide-role">Tricheur :</span> possède une capacité spéciale.</p>
         <p><span class="guide-role">Villageois :</span> participe aux discussions et aux votes.</p>
       </div>
     </details>
@@ -401,68 +386,36 @@ footer {
     <details class="guide-section">
       <summary>Le maire</summary>
       <div class="guide-content">
-        <p>
-          Au début de la partie, les candidats se présentent chacun pendant
-          40 secondes avec leur microphone.
-        </p>
-        <p>
-          Le maire possède un vote double. S'il est éliminé, il désigne
-          son successeur avant de quitter la partie.
-        </p>
+        <p>Au début de la partie, les candidats se présentent chacun pendant 40 secondes avec leur microphone.</p>
+        <p>Le maire possède un vote double. S'il est éliminé, il désigne son successeur avant de quitter la partie.</p>
       </div>
     </details>
 
     <details class="guide-section">
       <summary>Règles spéciales</summary>
       <div class="guide-content">
-        <p>
-          Un villageois infecté conserve son rôle et ses capacités,
-          mais rejoint également le camp des loups-garous.
-        </p>
-        <p>
-          Le Loup blanc peut éliminer un loup au maximum par nuit,
-          à partir de la deuxième nuit.
-        </p>
-        <p>
-          Le Pyromane peut huiler un joueur par nuit et déclencher
-          un incendie éliminant simultanément les joueurs huilés.
-        </p>
-        <p>
-          Le Loup-garou rouge utilise un mot secret. En mode automatique,
-          le mot est généré automatiquement. En mode modérateur,
-          l'hôte le choisit pendant la première nuit.
-        </p>
+        <p>Un villageois infecté conserve son rôle et ses capacités, mais rejoint également le camp des loups-garous.</p>
+        <p>Le Loup blanc peut éliminer un loup au maximum par nuit, à partir de la deuxième nuit.</p>
+        <p>Le Pyromane peut huiler un joueur par nuit et déclencher un incendie éliminant simultanément les joueurs huilés.</p>
+        <p>Le Loup-garou rouge utilise un mot secret. En mode automatique, le mot est généré automatiquement. En mode modérateur, l'hôte le choisit pendant la première nuit.</p>
       </div>
     </details>
 
     <details class="guide-section">
       <summary>Conditions de victoire</summary>
       <div class="guide-content">
-        <p>
-          Les conditions de victoire dépendent des camps et des règles
-          spéciales de la partie.
-        </p>
-        <p>
-          Si tous les villageois sont éliminés et qu'il ne reste que
-          des loups-garous et le Loup blanc, le camp des loups-garous gagne.
-        </p>
+        <p>Les conditions de victoire dépendent des camps et des règles spéciales de la partie.</p>
+        <p>Si tous les villageois sont éliminés et qu'il ne reste que des loups-garous et le Loup blanc, le camp des loups-garous gagne.</p>
       </div>
     </details>
 
     <h3>Créer un salon</h3>
     <label>Nombre maximum de joueurs</label>
     <select id="maxPlayers">
-      <option>5</option>
-      <option>8</option>
-      <option>10</option>
-      <option>11</option>
-      <option>12</option>
-      <option>13</option>
-      <option>14</option>
-      <option selected>15</option>
-      <option>20</option>
-      <option>25</option>
-      <option>30</option>
+      <option>5</option><option>8</option><option>10</option>
+      <option>11</option><option>12</option><option>13</option>
+      <option>14</option><option selected>15</option>
+      <option>20</option><option>25</option><option>30</option>
     </select>
 
     <label>Distribution des rôles</label>
@@ -487,22 +440,18 @@ footer {
   </div>
 </section>
 
-<!-- SALLE D'ATTENTE -->
 <section id="lobbyScreen" class="hidden">
   <div class="panel">
     <h2>Salle d'attente</h2>
     <div class="info">Code du salon : <strong id="roomCodeDisplay">----</strong></div>
     <div class="info" id="lobbyCount">Chargement...</div>
     <div class="info" id="lobbyHost">Chargement de l'hôte...</div>
-
     <h3>Joueurs connectés</h3>
     <div id="lobbyPlayers" class="players-list"></div>
 
     <div id="hostSettings" class="hidden">
       <h3>Paramètres du modérateur</h3>
-      <div class="notice">
-        Le mot secret du Loup-garou rouge sera configuré pendant la première nuit.
-      </div>
+      <div class="notice">Le mot secret du Loup-garou rouge sera configuré pendant la première nuit.</div>
       <div class="actions">
         <button class="secondary" onclick="startGame()">Lancer la partie</button>
       </div>
@@ -515,7 +464,6 @@ footer {
   </div>
 </section>
 
-<!-- PARTIE -->
 <section id="gameScreen" class="hidden">
   <div class="game-background">
     <div class="game-content">
@@ -525,18 +473,9 @@ footer {
       </div>
 
       <div class="status-grid">
-        <div class="status-card">
-          <small>PHASE</small>
-          <strong id="phaseStatus">Attente</strong>
-        </div>
-        <div class="status-card">
-          <small>JOUR</small>
-          <strong id="dayStatus">1</strong>
-        </div>
-        <div class="status-card">
-          <small>JOUEURS</small>
-          <strong id="aliveStatus">—</strong>
-        </div>
+        <div class="status-card"><small>PHASE</small><strong id="phaseStatus">Attente</strong></div>
+        <div class="status-card"><small>JOUR</small><strong id="dayStatus">1</strong></div>
+        <div class="status-card"><small>JOUEURS</small><strong id="aliveStatus">—</strong></div>
       </div>
 
       <div class="role-box">
@@ -545,15 +484,10 @@ footer {
       </div>
 
       <div class="player-circle" id="playerCircle">
-        <div class="center">
-          THE NIGHT
-          <small>QUE LA NUIT COMMENCE</small>
-        </div>
+        <div class="center">THE NIGHT<small>QUE LA NUIT COMMENCE</small></div>
       </div>
 
-      <div class="notice" id="gameNotice">
-        Bienvenue dans la partie. Consultez les onglets pour accéder aux différentes fonctions.
-      </div>
+      <div class="notice" id="gameNotice">Bienvenue dans la partie. Consultez les onglets pour accéder aux différentes fonctions.</div>
     </div>
   </div>
 
@@ -572,9 +506,7 @@ footer {
       <p>Retrouvez ici les informations principales de la partie.</p>
       <div class="info" id="roomInfo">Salon : —</div>
       <div class="info" id="playerInfo">Joueurs : —</div>
-      <div class="actions">
-        <button class="secondary" onclick="refreshGame()">Actualiser la partie</button>
-      </div>
+      <div class="actions"><button class="secondary" onclick="refreshGame()">Actualiser la partie</button></div>
     </div>
 
     <div id="tab-players" class="tab-content">
@@ -583,82 +515,20 @@ footer {
     </div>
 
     <div id="tab-powers" class="tab-content">
-      <h3>Pouvoirs nocturnes</h3>
-      <label>Identifiant du joueur ciblé</label>
-      <input id="targetPlayer" placeholder="ID du joueur">
-
-      <div class="section-grid">
-        <div class="action-card">
-          <h3>Loups-garous</h3>
-          <p>Action collective du camp des loups.</p>
-          <button onclick="gameAction('wolf_kill')">Attaquer</button>
-        </div>
-        <div class="action-card">
-          <h3>Loup blanc</h3>
-          <p>Action personnelle à partir de la deuxième nuit.</p>
-          <button onclick="gameAction('white_wolf_kill')">Attaquer un loup</button>
-        </div>
-        <div class="action-card">
-          <h3>Loup infecteur</h3>
-          <p>Infecter un villageois une fois par partie.</p>
-          <button onclick="gameAction('wolf_infect')">Infecter</button>
-        </div>
-        <div class="action-card">
-          <h3>Voyante</h3>
-          <p>Découvrir le rôle d'un joueur.</p>
-          <button onclick="gameAction('seer_check')">Examiner</button>
-        </div>
-        <div class="action-card">
-          <h3>Sorcière</h3>
-          <p>Utiliser la potion de mort.</p>
-          <button onclick="gameAction('witch_kill')">Potion de mort</button>
-        </div>
-        <div class="action-card">
-          <h3>Garant</h3>
-          <p>Protéger un joueur pendant la nuit.</p>
-          <button onclick="gameAction('garant_protect')">Protéger</button>
-        </div>
-        <div class="action-card">
-          <h3>Pyromane</h3>
-          <p>Huiler un joueur.</p>
-          <button onclick="gameAction('pyro_oil')">Huiler</button>
-        </div>
-        <div class="action-card">
-          <h3>Loup noir</h3>
-          <p>Empêcher un joueur de parler pendant une journée.</p>
-          <button onclick="gameAction('black_wolf_mute')">Muter</button>
-        </div>
-        <div class="action-card">
-          <h3>Tricheur</h3>
-          <p>Révéler une information selon son pouvoir.</p>
-          <button onclick="gameAction('cheater_reveal')">Révéler</button>
-        </div>
-        <div class="action-card">
-          <h3>Corbeau</h3>
-          <p>Marquer un joueur.</p>
-          <button onclick="gameAction('raven_mark')">Marquer</button>
-        </div>
-      </div>
-
-      <h3>Actions spéciales</h3>
-      <div class="actions">
-        <button onclick="gameAction('witch_revive_all')">Ressusciter</button>
-        <button class="secondary" onclick="gameAction('witch_skip_revive')">Passer la résurrection</button>
-        <button class="danger" onclick="gameAction('pyro_ignite')">Déclencher l'incendie</button>
-      </div>
+      <h3>Mes pouvoirs</h3>
+      <div id="powersStatus" class="notice">Chargement de vos pouvoirs...</div>
+      <div id="myPowers" class="section-grid"></div>
     </div>
 
     <div id="tab-votes" class="tab-content">
       <h3>Votes et discussions</h3>
       <label>Identifiant du joueur ciblé</label>
       <input id="voteTarget" placeholder="ID du joueur à éliminer">
-
       <div class="actions">
         <button onclick="castVote()">Voter</button>
         <button class="secondary" onclick="gameAction('open_elimination_vote')">Ouvrir le vote</button>
         <button class="secondary" onclick="gameAction('close_elimination_vote')">Fermer le vote</button>
       </div>
-
       <h3>Ordre de parole</h3>
       <div class="actions">
         <button onclick="gameAction('start_next_speaker')">Prochain joueur</button>
@@ -668,28 +538,20 @@ footer {
 
     <div id="tab-micro" class="tab-content">
       <h3>Communication vocale</h3>
-      <div class="notice">
-        Le microphone nécessite encore l'intégration du serveur de jetons LiveKit.
-        Cette interface ne transmet pas encore la voix.
-      </div>
+      <div class="notice">Le microphone nécessite encore l'intégration du serveur de jetons LiveKit. Cette interface ne transmet pas encore la voix.</div>
       <button class="secondary" disabled>Microphone non configuré</button>
     </div>
 
     <div id="tab-moderator" class="tab-content">
       <h3>Commandes du modérateur</h3>
-      <div class="notice">
-        Les commandes sont réservées au modérateur.
-        Les autorisations doivent également être vérifiées par Supabase.
-      </div>
+      <div class="notice">Les commandes sont réservées au modérateur. Les autorisations doivent également être vérifiées par Supabase.</div>
 
       <div id="redWolfSettings" class="hidden">
         <h3>Mot secret du Loup-garou rouge</h3>
         <p>Choisissez le mot secret pendant la première nuit.</p>
         <label>Nouveau mot secret</label>
         <input id="redWolfWordGame" placeholder="Choisissez le mot">
-        <div class="actions">
-          <button onclick="saveRedWordFromGame()">Enregistrer le mot</button>
-        </div>
+        <div class="actions"><button onclick="saveRedWordFromGame()">Enregistrer le mot</button></div>
       </div>
 
       <div class="actions">
@@ -699,9 +561,7 @@ footer {
     </div>
   </div>
 
-  <div class="actions">
-    <button class="danger" onclick="leaveRoom()">Quitter la partie</button>
-  </div>
+  <div class="actions"><button class="danger" onclick="leaveRoom()">Quitter la partie</button></div>
 </section>
 </main>
 
@@ -718,6 +578,11 @@ let isRegister=false;
 let isHost=false;
 let gamePlayers=[];
 let gameMode="automatic";
+let myRoleKey=null;
+let myRoleData=null;
+let isLoadingGame=false;
+let lobbySyncTimer=null;
+let gameSyncTimer=null;
 
 function showScreen(id){
   ['authScreen','homeScreen','lobbyScreen','gameScreen'].forEach(x=>
@@ -756,9 +621,7 @@ async function authenticate(){
   if(isRegister){
     if(!name)return message('Entrez un pseudonyme.');
     result=await db.auth.signUp({
-      email,
-      password,
-      options:{data:{username:name}}
+      email,password,options:{data:{username:name}}
     });
   }else{
     result=await db.auth.signInWithPassword({email,password});
@@ -776,21 +639,17 @@ async function authenticate(){
 
 async function enterHome(){
   if(!currentUser)return;
-
   document.getElementById('welcomeName').textContent=
     currentUser.user_metadata?.username||currentUser.email;
-
   showScreen('homeScreen');
   await restoreRoom();
 }
 
 async function restoreRoom(){
   const {data,error}=await db.rpc('get_my_active_room');
-
   if(error||!data)return;
 
   const room=Array.isArray(data)?data[0]:data;
-
   if(room?.room_code){
     currentRoom=room.room_code;
     await refreshLobby();
@@ -809,7 +668,6 @@ async function createRoom(){
   if(error)return alert(error.message);
 
   const result=Array.isArray(data)?data[0]:data;
-
   currentRoom=result?.room_code||result?.game?.room_code;
 
   if(!currentRoom)return alert('Salon créé, mais code introuvable.');
@@ -820,15 +678,17 @@ async function createRoom(){
 
 async function joinRoom(){
   const code=document.getElementById('joinCode').value.trim().toUpperCase();
-
   if(!code)return alert('Entrez un code.');
 
   const {error}=await db.rpc('join_game',{p_room_code:code});
-
   if(error)return alert(error.message);
 
   currentRoom=code;
   await refreshLobby();
+}
+
+function getLobbyStatus(lobby){
+  return String(lobby?.status||lobby?.game?.status||'').toLowerCase();
 }
 
 async function refreshLobby(){
@@ -838,11 +698,21 @@ async function refreshLobby(){
     p_room_code:currentRoom
   });
 
-  if(error)return alert(error.message);
+  if(error){
+    console.error('Erreur salon:',error.message);
+    return;
+  }
 
   const lobby=Array.isArray(data)?data[0]:data;
+  if(!lobby)return;
 
   gameMode=lobby?.game_mode||lobby?.game?.game_mode||gameMode;
+
+  // Si la partie a commencé, chaque joueur rejoint automatiquement le jeu.
+  if(getLobbyStatus(lobby)==='playing'){
+    if(!isLoadingGame)await loadGame();
+    return;
+  }
 
   document.getElementById('roomCodeDisplay').textContent=currentRoom;
 
@@ -852,11 +722,8 @@ async function refreshLobby(){
   const host=lobby?.host||{};
   const hostName=host.username||host.display_name||'Hôte';
 
-  const isGameMaster=
-    host.game_master===true||gameMode==='moderator';
-
   document.getElementById('lobbyHost').textContent=
-    (isGameMaster?'Maître du jeu : ':'Hôte et joueur : ')+hostName;
+    'Hôte : '+hostName;
 
   document.getElementById('lobbyCount').textContent=
     players.length+' joueur(s) dans la partie';
@@ -864,7 +731,7 @@ async function refreshLobby(){
   const list=document.getElementById('lobbyPlayers');
   list.innerHTML='';
 
-  players.filter(p=>p.user_id!==host.user_id).forEach(p=>{
+  players.forEach(p=>{
     const line=document.createElement('div');
     line.className='player-line';
     line.textContent=p.username||p.display_name||'Joueur';
@@ -879,13 +746,10 @@ async function refreshLobby(){
   showScreen('lobbyScreen');
 }
 
-/* ENREGISTREMENT DU MOT SECRET EN MODE MODÉRATEUR */
-
 async function saveRedWordFromGame(){
   if(!isHost)return alert('Seul le modérateur peut choisir le mot.');
 
   const word=document.getElementById('redWolfWordGame').value.trim();
-
   if(!word)return alert('Entrez un mot.');
 
   const {error}=await db.rpc('set_red_wolf_word',{
@@ -899,17 +763,8 @@ async function saveRedWordFromGame(){
   document.getElementById('redWolfWordGame').value='';
 }
 
-/* DÉMARRAGE CORRIGÉ */
-
 async function startGame(){
   if(!isHost)return alert('Seul l’hôte peut lancer la partie.');
-
-  /*
-    La distribution automatique des rôles est effectuée par start_game().
-    En mode automatique, le mot du Loup rouge est généré par SQL
-    après l'élection du maire, uniquement si le Loup rouge est présent.
-    En mode modérateur, le mot sera choisi pendant la première nuit.
-  */
 
   const {error}=await db.rpc('start_game',{
     p_room_code:currentRoom
@@ -917,37 +772,268 @@ async function startGame(){
 
   if(error)return alert(error.message);
 
+  // L'hôte rejoint également l'écran de jeu.
   await loadGame();
 }
 
-async function loadGame(){
-  const {data:roleData,error:roleError}=await db.rpc('get_my_role',{
-    p_room_code:currentRoom
-  });
-
-  if(!roleError){
-    document.getElementById('myRole').textContent=
-      roleData?.role||roleData?.my_role||'Secret';
-  }
-
-  await refreshGame();
-  showScreen('gameScreen');
+function normalizeRole(role){
+  return String(role||'')
+    .toLowerCase()
+    .trim()
+    .replace(/[\s-]+/g,'_')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g,'');
 }
 
-/* DÉTECTION DE LA PREMIÈRE NUIT */
+const roleNames={
+  werewolf:'Loup-garou',
+  wolf:'Loup-garou',
+  black_werewolf:'Loup-garou noir',
+  red_werewolf:'Loup-garou rouge',
+  white_werewolf:'Loup-garou blanc',
+  infecting_werewolf:'Loup infecteur',
+  seer:'Voyante',
+  witch:'Sorcière',
+  garant:'Garant',
+  hunter:'Chasseur',
+  pyromaniac:'Pyromane',
+  raven:'Corbeau',
+  cheater:'Tricheur',
+  villager:'Villageois'
+};
 
-function isFirstNight(lobby){
-  const phase=String(
-    lobby?.phase||lobby?.game?.phase||''
+// Les cartes affichées sont exclusivement celles du rôle personnel.
+// Les noms RPC ci-dessous reprennent les actions déjà présentes dans l'interface.
+const rolePowerMap={
+  werewolf:[
+    {title:'Attaque collective',description:'Participer à l’attaque commune des loups.',action:'wolf_kill',target:true}
+  ],
+  wolf:[
+    {title:'Attaque collective',description:'Participer à l’attaque commune des loups.',action:'wolf_kill',target:true}
+  ],
+  black_werewolf:[
+    {title:'Attaque collective',description:'Participer à l’attaque commune des loups.',action:'wolf_kill',target:true},
+    {title:'Mutisme',description:'Empêcher un joueur de parler pendant une journée.',action:'black_wolf_mute',target:true}
+  ],
+  red_werewolf:[
+    {title:'Attaque collective',description:'Participer à l’attaque commune des loups.',action:'wolf_kill',target:true},
+    {title:'Mot secret',description:'Consulter votre information secrète liée au mot rouge.',info:true}
+  ],
+  white_werewolf:[
+    {title:'Attaque collective',description:'Participer à l’attaque commune des loups.',action:'wolf_kill',target:true},
+    {title:'Éliminer un loup',description:'Pouvoir personnel disponible à partir de la deuxième nuit.',action:'white_wolf_kill',target:true,secondNight:true}
+  ],
+  infecting_werewolf:[
+    {title:'Attaque collective',description:'Participer à l’attaque commune des loups.',action:'wolf_kill',target:true},
+    {title:'Infecter',description:'Infecter un villageois une fois par partie.',action:'wolf_infect',target:true}
+  ],
+  seer:[
+    {title:'Découvrir un rôle',description:'Découvrir le rôle d’un joueur.',action:'seer_check',target:true}
+  ],
+  witch:[
+    {title:'Potion de mort',description:'Utiliser votre potion pendant la nuit.',action:'witch_kill',target:true},
+    {title:'Résurrection',description:'Décider de ressusciter les victimes admissibles.',action:'witch_revive_all',dayOnly:true},
+    {title:'Passer la résurrection',description:'Renoncer à la résurrection.',action:'witch_skip_revive',dayOnly:true}
+  ],
+  garant:[
+    {title:'Protéger',description:'Protéger un joueur pendant la nuit.',action:'garant_protect',target:true}
+  ],
+  hunter:[
+    {title:'Tir du chasseur',description:'Votre tir est disponible uniquement après une élimination par vote. La validation est effectuée par le serveur.',info:true}
+  ],
+  pyromaniac:[
+    {title:'Huiler',description:'Huiler un joueur pendant la nuit.',action:'pyro_oil',target:true},
+    {title:'Déclencher l’incendie',description:'Éliminer simultanément les joueurs huilés.',action:'pyro_ignite'}
+  ],
+  raven:[
+    {title:'Pouvoir du Corbeau',description:'Marquer un joueur.',action:'raven_mark',target:true}
+  ],
+  cheater:[
+    {title:'Pouvoir du Tricheur',description:'Utiliser votre capacité spéciale.',action:'cheater_reveal'}
+  ],
+  villager:[]
+};
+
+function getCurrentPhase(){
+  return String(
+    document.getElementById('phaseStatus').textContent||''
   ).toLowerCase();
+}
 
-  const day=Number(
-    lobby?.day_number||lobby?.game?.day_number||1
+function isNightPhase(){
+  const phase=getCurrentPhase();
+  return phase.includes('night')||phase.includes('nuit');
+}
+
+function isDayPhase(){
+  const phase=getCurrentPhase();
+  return phase.includes('day')||phase.includes('jour')||
+    phase.includes('vote')||phase.includes('maire');
+}
+
+function isFirstNight(){
+  const day=Number(document.getElementById('dayStatus').textContent||1);
+  return isNightPhase()&&day===1;
+}
+
+function isSecondNightOrLater(){
+  const day=Number(document.getElementById('dayStatus').textContent||1);
+  return isNightPhase()&&day>=2;
+}
+
+function getMyPlayer(){
+  return gamePlayers.find(p=>
+    p.user_id===currentUser?.id ||
+    p.player_id===currentUser?.id
   );
+}
 
-  const isNight=phase.includes('night')||phase.includes('nuit');
+function isMyPlayerAlive(){
+  const player=getMyPlayer();
+  return !!player && player.is_alive!==false;
+}
 
-  return isNight&&day===1;
+function renderMyPowers(){
+  const container=document.getElementById('myPowers');
+  const status=document.getElementById('powersStatus');
+
+  container.innerHTML='';
+
+  if(!myRoleKey){
+    status.textContent='Votre rôle n’est pas encore disponible.';
+    return;
+  }
+
+  if(!isMyPlayerAlive()){
+    status.textContent='Vous êtes éliminé. Vos pouvoirs ne sont plus accessibles.';
+    return;
+  }
+
+  const powers=rolePowerMap[myRoleKey]||[];
+
+  if(!powers.length){
+    status.textContent='Vous êtes villageois. Vous ne possédez aucun pouvoir spécial.';
+    return;
+  }
+
+  let visibleCount=0;
+
+  powers.forEach(power=>{
+    if(power.secondNight&&!isSecondNightOrLater())return;
+    if(power.dayOnly&&!isDayPhase())return;
+
+    // Le mot rouge est une information secrète, pas une action inventée.
+    if(power.info){
+      const card=document.createElement('div');
+      card.className='action-card';
+
+      const title=document.createElement('h3');
+      title.textContent=power.title;
+
+      const description=document.createElement('p');
+      description.textContent=power.description;
+
+      card.append(title,description);
+      container.appendChild(card);
+      visibleCount++;
+      return;
+    }
+
+    const card=document.createElement('div');
+    card.className='action-card';
+
+    const title=document.createElement('h3');
+    title.textContent=power.title;
+
+    const description=document.createElement('p');
+    description.textContent=power.description;
+
+    const button=document.createElement('button');
+    button.textContent=power.title;
+    button.onclick=()=>executePower(power);
+
+    card.append(title,description,button);
+    container.appendChild(card);
+    visibleCount++;
+  });
+
+  if(!visibleCount){
+    status.textContent='Aucun pouvoir disponible pendant cette phase.';
+  }else{
+    status.textContent='Seuls les pouvoirs de votre rôle sont affichés.';
+  }
+}
+
+async function executePower(power){
+  if(!isMyPlayerAlive()){
+    return alert('Vous ne pouvez pas utiliser vos pouvoirs après votre élimination.');
+  }
+
+  if(power.secondNight&&!isSecondNightOrLater()){
+    return alert('Ce pouvoir est disponible à partir de la deuxième nuit.');
+  }
+
+  if(power.target){
+    const target=document.getElementById('targetPlayer').value.trim();
+    if(!target)return alert('Entrez l’identifiant du joueur ciblé.');
+
+    return sendRoleAction(power.action,{
+      p_room_code:currentRoom,
+      p_target_player_id:target
+    });
+  }
+
+  return sendRoleAction(power.action,{
+    p_room_code:currentRoom
+  });
+}
+
+async function sendRoleAction(action,args){
+  const {error,data}=await db.rpc(action,args);
+
+  if(error)return alert(error.message);
+
+  alert('Action envoyée.');
+  await refreshGame();
+}
+
+async function loadGame(){
+  if(isLoadingGame)return;
+  isLoadingGame=true;
+
+  try{
+    const {data:roleData,error:roleError}=await db.rpc('get_my_role',{
+      p_room_code:currentRoom
+    });
+
+    if(roleError){
+      alert('Impossible de récupérer votre rôle : '+roleError.message);
+      return;
+    }
+
+    if(roleData?.success===false){
+      alert(roleData.message||'Rôle indisponible.');
+      return;
+    }
+
+    myRoleData=roleData;
+    myRoleKey=normalizeRole(roleData?.role||roleData?.my_role);
+
+    document.getElementById('myRole').textContent=
+      roleNames[myRoleKey]||roleData?.role||roleData?.my_role||'Secret';
+
+    await refreshGame();
+    showScreen('gameScreen');
+    startGameSync();
+  }finally{
+    isLoadingGame=false;
+  }
+}
+
+function isFirstNightLobby(lobby){
+  const phase=String(lobby?.phase||lobby?.game?.phase||'').toLowerCase();
+  const day=Number(lobby?.day_number||lobby?.game?.day_number||1);
+  return (phase.includes('night')||phase.includes('nuit'))&&day===1;
 }
 
 async function refreshGame(){
@@ -957,12 +1043,15 @@ async function refreshGame(){
     p_room_code:currentRoom
   });
 
-  if(error)return alert(error.message);
+  if(error){
+    console.error('Erreur actualisation:',error.message);
+    return;
+  }
 
   const lobby=Array.isArray(data)?data[0]:data;
+  if(!lobby)return;
 
   gameMode=lobby?.game_mode||lobby?.game?.game_mode||gameMode;
-
   gamePlayers=lobby?.players||lobby?.game_players||[];
 
   renderCircle();
@@ -981,12 +1070,12 @@ async function refreshGame(){
   document.getElementById('dayStatus').textContent=day;
 
   const showRedWord=
-    isHost&&
-    gameMode==='moderator'&&
-    isFirstNight(lobby);
+    isHost&&gameMode==='moderator'&&isFirstNightLobby(lobby);
 
   document.getElementById('redWolfSettings')
     .classList.toggle('hidden',!showRedWord);
+
+  renderMyPowers();
 }
 
 function renderPlayersList(){
@@ -995,9 +1084,7 @@ function renderPlayersList(){
 
   gamePlayers.forEach(p=>{
     const line=document.createElement('div');
-
-    line.className='player-line'+
-      (p.is_alive===false?' dead':'');
+    line.className='player-line'+(p.is_alive===false?' dead':'');
 
     const name=document.createElement('span');
     name.textContent=p.username||p.display_name||'Joueur';
@@ -1012,7 +1099,6 @@ function renderPlayersList(){
 
 function renderCircle(){
   const circle=document.getElementById('playerCircle');
-
   circle.querySelectorAll('.player').forEach(x=>x.remove());
 
   const count=gamePlayers.length;
@@ -1020,15 +1106,11 @@ function renderCircle(){
 
   gamePlayers.forEach((p,i)=>{
     const angle=2*Math.PI*i/count-Math.PI/2;
-
     const x=50+41*Math.cos(angle);
     const y=50+41*Math.sin(angle);
 
     const el=document.createElement('div');
-
-    el.className='player'+
-      (p.is_alive===false?' dead':'');
-
+    el.className='player'+(p.is_alive===false?' dead':'');
     el.style.left=x+'%';
     el.style.top=y+'%';
 
@@ -1068,7 +1150,6 @@ async function gameAction(action){
   }
 
   const {error}=await db.rpc(action,args);
-
   if(error)return alert(error.message);
 
   alert('Action envoyée.');
@@ -1077,7 +1158,6 @@ async function gameAction(action){
 
 async function castVote(){
   const target=document.getElementById('voteTarget').value.trim();
-
   if(!target)return alert('Entrez un identifiant.');
 
   const {error}=await db.rpc('cast_elimination_vote',{
@@ -1086,37 +1166,89 @@ async function castVote(){
   });
 
   if(error)return alert(error.message);
-
   alert('Vote enregistré.');
 }
 
 async function leaveRoom(){
+  stopSync();
+
   if(currentRoom){
     const {error}=await db.rpc('leave_game',{
       p_room_code:currentRoom
     });
-
     if(error)alert(error.message);
   }
 
   currentRoom=null;
+  myRoleKey=null;
+  myRoleData=null;
   showScreen('homeScreen');
 }
 
 async function logout(){
+  stopSync();
   await db.auth.signOut();
 
   currentUser=null;
   currentRoom=null;
+  myRoleKey=null;
+  myRoleData=null;
 
   showScreen('authScreen');
+}
+
+// Synchronisation du lancement pour tous les joueurs dans le salon.
+function startLobbySync(){
+  if(lobbySyncTimer)clearInterval(lobbySyncTimer);
+
+  lobbySyncTimer=setInterval(async()=>{
+    if(!currentRoom)return;
+
+    const lobbyVisible=
+      !document.getElementById('lobbyScreen').classList.contains('hidden');
+
+    if(lobbyVisible){
+      await refreshLobby();
+    }
+  },2500);
+}
+
+// Synchronisation de l'état du jeu.
+function startGameSync(){
+  if(gameSyncTimer)clearInterval(gameSyncTimer);
+
+  gameSyncTimer=setInterval(async()=>{
+    if(!currentRoom)return;
+
+    const gameVisible=
+      !document.getElementById('gameScreen').classList.contains('hidden');
+
+    if(gameVisible){
+      await refreshGame();
+    }
+  },3000);
+}
+
+function stopSync(){
+  if(lobbySyncTimer){
+    clearInterval(lobbySyncTimer);
+    lobbySyncTimer=null;
+  }
+  if(gameSyncTimer){
+    clearInterval(gameSyncTimer);
+    gameSyncTimer=null;
+  }
 }
 
 db.auth.onAuthStateChange((_event,session)=>{
   currentUser=session?.user||null;
 
-  if(currentUser)setTimeout(()=>enterHome(),0);
-  else showScreen('authScreen');
+  if(currentUser){
+    setTimeout(()=>enterHome(),0);
+  }else{
+    stopSync();
+    showScreen('authScreen');
+  }
 });
 
 (async()=>{
@@ -1124,8 +1256,13 @@ db.auth.onAuthStateChange((_event,session)=>{
 
   currentUser=data.session?.user||null;
 
-  if(currentUser)await enterHome();
-  else showScreen('authScreen');
+  if(currentUser){
+    await enterHome();
+  }else{
+    showScreen('authScreen');
+  }
+
+  startLobbySync();
 })();
 </script>
 </body>
