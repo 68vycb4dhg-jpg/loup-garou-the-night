@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -352,9 +351,15 @@ footer {text-align:center;color:#71654e;font-size:10px;padding:20px}
     <div class="info">Code du salon : <strong id="roomCodeDisplay">----</strong></div>
     <div class="info" id="lobbyCount">Chargement...</div>
 
+    <!-- HÔTE AFFICHÉ SÉPARÉMENT -->
+    <div class="info" id="lobbyHost">
+      Chargement de l'hôte...
+    </div>
+
     <h3>Joueurs connectés</h3>
     <div id="lobbyPlayers" class="players-list"></div>
 
+    <!-- PARAMÈTRES RÉSERVÉS À L'HÔTE -->
     <div id="hostSettings" class="hidden">
       <h3>Paramètres du modérateur</h3>
       <label>Mot secret du Loup-garou rouge</label>
@@ -660,40 +665,73 @@ async function joinRoom() {
   await refreshLobby();
 }
 
+/* SALLE D'ATTENTE : HÔTE SÉPARÉ ET JOUEURS */
 async function refreshLobby() {
   if(!currentRoom) return;
-  const {data,error}=await db.rpc('get_game_lobby',{p_room_code:currentRoom});
+
+  const {data,error}=await db.rpc('get_game_lobby',{
+    p_room_code:currentRoom
+  });
+
   if(error) return alert(error.message);
 
   const lobby=Array.isArray(data)?data[0]:data;
+
   document.getElementById('roomCodeDisplay').textContent=currentRoom;
 
   const players=lobby?.players||lobby?.game_players||[];
-  gamePlayers=players;
-  document.getElementById('lobbyCount').textContent=
-    players.length+' joueur(s) connecté(s)';
 
+  // On conserve tous les joueurs dans gamePlayers.
+  // En automatique, l'hôte est bien inclus dans cette liste.
+  gamePlayers=players;
+
+  // Affichage séparé de l'hôte.
+  const host=lobby?.host||{};
+  const hostName=host.username||host.display_name||'Hôte';
+
+  const isGameMaster=
+    host.game_master===true ||
+    lobby?.game_mode==='moderator';
+
+  document.getElementById('lobbyHost').textContent=
+    (isGameMaster?'Maître du jeu : ':'Hôte et joueur : ')+hostName;
+
+  // Le compteur compte uniquement les joueurs de game_players.
+  document.getElementById('lobbyCount').textContent=
+    players.length+' joueur(s) dans la partie';
+
+  // On retire l'hôte de la liste visuelle pour éviter le doublon.
+  // Cela ne le retire PAS de gamePlayers ni de la distribution des rôles.
   const list=document.getElementById('lobbyPlayers');
   list.innerHTML='';
-  players.forEach(p=>{
-    const line=document.createElement('div');
-    line.className='player-line';
-    line.textContent=p.username||p.display_name||'Joueur';
-    list.appendChild(line);
-  });
 
+  players
+    .filter(p=>p.user_id!==host.user_id)
+    .forEach(p=>{
+      const line=document.createElement('div');
+      line.className='player-line';
+      line.textContent=p.username||p.display_name||'Joueur';
+      list.appendChild(line);
+    });
+
+  // Paramètres et bouton de lancement visibles uniquement pour l'hôte.
   isHost=lobby?.is_host===true;
-  document.getElementById('hostSettings').classList.toggle('hidden',!isHost);
+
+  document.getElementById('hostSettings')
+    .classList.toggle('hidden',!isHost);
+
   showScreen('lobbyScreen');
 }
 
 async function saveRedWord() {
   const word=document.getElementById('redWolfWord').value.trim();
   if(!word) return alert('Entrez un mot.');
+
   const {error}=await db.rpc('set_red_wolf_word',{
     p_room_code:currentRoom,
     p_word:word
   });
+
   if(error) return alert(error.message);
   alert('Mot enregistré.');
 }
@@ -704,9 +742,18 @@ async function saveRedWordFromGame() {
   await saveRedWord();
 }
 
+/* LANCEMENT DE LA PARTIE */
 async function startGame() {
-  const {error}=await db.rpc('start_game',{p_room_code:currentRoom});
+  if(!isHost) {
+    return alert('Seul l’hôte peut lancer la partie.');
+  }
+
+  const {error}=await db.rpc('start_game',{
+    p_room_code:currentRoom
+  });
+
   if(error) return alert(error.message);
+
   await loadGame();
 }
 
@@ -714,17 +761,23 @@ async function loadGame() {
   const {data:roleData,error:roleError}=await db.rpc('get_my_role',{
     p_room_code:currentRoom
   });
+
   if(!roleError) {
     document.getElementById('myRole').textContent=
       roleData?.role||roleData?.my_role||'Secret';
   }
+
   await refreshGame();
   showScreen('gameScreen');
 }
 
 async function refreshGame() {
   if(!currentRoom) return;
-  const {data,error}=await db.rpc('get_game_lobby',{p_room_code:currentRoom});
+
+  const {data,error}=await db.rpc('get_game_lobby',{
+    p_room_code:currentRoom
+  });
+
   if(error) return alert(error.message);
 
   const lobby=Array.isArray(data)?data[0]:data;
@@ -735,10 +788,13 @@ async function refreshGame() {
 
   document.getElementById('roomInfo').textContent='Salon : '+currentRoom;
   document.getElementById('playerInfo').textContent='Joueurs : '+gamePlayers.length;
+
   const alive=gamePlayers.filter(p=>p.is_alive!==false).length;
   document.getElementById('aliveStatus').textContent=alive;
+
   document.getElementById('phaseStatus').textContent=
     lobby?.phase||lobby?.game?.phase||'En cours';
+
   document.getElementById('dayStatus').textContent=
     lobby?.day_number||lobby?.game?.day_number||'1';
 }
@@ -746,13 +802,17 @@ async function refreshGame() {
 function renderPlayersList() {
   const list=document.getElementById('gamePlayersList');
   list.innerHTML='';
+
   gamePlayers.forEach(p=>{
     const line=document.createElement('div');
     line.className='player-line'+(p.is_alive===false?' dead':'');
+
     const name=document.createElement('span');
     name.textContent=p.username||p.display_name||'Joueur';
+
     const state=document.createElement('span');
     state.textContent=p.is_alive===false?'Éliminé':'En vie';
+
     line.append(name,state);
     list.appendChild(line);
   });
@@ -789,6 +849,7 @@ function renderCircle() {
 
 async function gameAction(action) {
   const target=document.getElementById('targetPlayer').value.trim();
+
   const targetActions=[
     'wolf_kill','white_wolf_kill','wolf_infect','seer_check',
     'witch_kill','garant_protect','pyro_oil',
@@ -796,12 +857,14 @@ async function gameAction(action) {
   ];
 
   const args={p_room_code:currentRoom};
+
   if(targetActions.includes(action)) {
     if(!target) return alert('Entrez l’identifiant du joueur ciblé.');
     args.p_target_player_id=target;
   }
 
   const {error}=await db.rpc(action,args);
+
   if(error) return alert(error.message);
 
   alert('Action envoyée.');
@@ -810,20 +873,28 @@ async function gameAction(action) {
 
 async function castVote() {
   const target=document.getElementById('voteTarget').value.trim();
+
   if(!target) return alert('Entrez un identifiant.');
+
   const {error}=await db.rpc('cast_elimination_vote',{
     p_room_code:currentRoom,
     p_target_player_id:target
   });
+
   if(error) return alert(error.message);
+
   alert('Vote enregistré.');
 }
 
 async function leaveRoom() {
   if(currentRoom) {
-    const {error}=await db.rpc('leave_game',{p_room_code:currentRoom});
+    const {error}=await db.rpc('leave_game',{
+      p_room_code:currentRoom
+    });
+
     if(error) alert(error.message);
   }
+
   currentRoom=null;
   showScreen('homeScreen');
 }
@@ -837,13 +908,16 @@ async function logout() {
 
 db.auth.onAuthStateChange((_event,session)=>{
   currentUser=session?.user||null;
+
   if(currentUser) setTimeout(()=>enterHome(),0);
   else showScreen('authScreen');
 });
 
 (async()=>{
   const {data}=await db.auth.getSession();
+
   currentUser=data.session?.user||null;
+
   if(currentUser) await enterHome();
   else showScreen('authScreen');
 })();
