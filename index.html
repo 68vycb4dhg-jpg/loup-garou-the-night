@@ -1,430 +1,218 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090b10">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
 <title>LOUP-GAROU — THE NIGHT</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#090b10;--gold:#c8a96b;--gold2:#f0d59b;--text:#f1eee7;--muted:#a7a7ad}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -15%,#30303b,#11151e 38%,var(--bg) 75%);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:url("https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1800&q=80");background-size:cover;background-position:center;mix-blend-mode:screen}
-header{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:18px 5%;border-bottom:1px solid #ffffff17;background:#080a0dcc}
-.brand{font-family:Cinzel,serif;color:var(--gold2);font-weight:800;letter-spacing:3px}
-button{border:1px solid var(--gold);background:linear-gradient(135deg,#c5a365,#8f6c3b);color:#100e0b;padding:12px 18px;border-radius:5px;font-weight:800;cursor:pointer;font-family:inherit}
-button.secondary{background:transparent;color:var(--gold2)}
-button:disabled{opacity:.5}
-main{position:relative;z-index:1;max-width:900px;margin:auto;padding:35px 18px;text-align:center}
-.hero h1{font:800 clamp(38px,8vw,70px)/1.1 Cinzel,serif;color:#f6e8c8}
-.hero p{color:#c1bec0;line-height:1.8}
-.account,.game-panel,.game-screen{margin:25px auto;max-width:600px;text-align:left;background:#10151fee;border:1px solid #8e754d66;border-radius:9px;padding:22px;box-shadow:0 18px 60px #0008}
-h2{font:600 22px Cinzel,serif;color:var(--gold2);text-align:center}
-.hint{text-align:center;color:var(--muted);font-size:13px}
-label{display:block;color:#d9c9a8;font-size:12px;margin:13px 0 7px}
-input,select{width:100%;padding:13px;background:#090d14;border:1px solid #46404a;border-radius:5px;color:white;font:inherit}
-.row{display:flex;gap:10px;margin-top:16px}
-.row>*{flex:1}
-.message{min-height:20px;color:#e6c987;font-size:13px;line-height:1.5}
-.profilebar{display:none;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;background:#121722;padding:13px;border-radius:6px;margin-top:15px}
-.profilebar strong{color:var(--gold2)}
-.game-panel{display:none}
-.mode-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mode-option{background:#0b1018;border:1px solid #46404a;color:white;padding:15px;border-radius:6px;text-align:left}
-.mode-option.selected{border-color:var(--gold)}
-.mode-option strong{display:block;color:var(--gold2);font-family:Cinzel,serif;margin-bottom:6px}
-.mode-option span{font-size:12px;color:var(--muted)}
-.room-code{font:700 27px Cinzel,serif;color:var(--gold2);letter-spacing:6px;text-align:center;padding:14px;background:#090d14;border:1px dashed #8e754d;border-radius:6px;margin:12px 0}
-.lobby{margin-top:22px;padding:18px;background:#0b1018;border:1px solid #8e754d66;border-radius:8px}
-.player-row{display:flex;justify-content:space-between;padding:11px;background:#151b26;border:1px solid #34303a;border-radius:5px;margin:8px 0;font-size:13px}
-.player-status{color:#9bd6a5}
-.secret-role{font:700 30px Cinzel,serif;color:var(--gold2);text-align:center;padding:25px 10px;margin:15px 0;background:#090d14;border:1px dashed #8e754d;border-radius:6px}
-.hidden{display:none!important}
-footer{position:relative;z-index:1;text-align:center;padding:25px;color:#777;font-size:11px}
-@media(max-width:600px){.row{flex-direction:column}.mode-options{grid-template-columns:1fr}.account,.game-panel,.game-screen{padding:17px}}
+:root{--bg:#080808;--panel:#121212;--panel2:#191715;--gold:#c9a45c;--gold2:#f0d28b;--text:#eee9df;--muted:#a69d8d;--red:#9e3434;--line:#493b25}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#211b13 0,#0b0b0b 48%,#050505 100%);color:var(--text);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+header{padding:22px 16px;text-align:center;border-bottom:1px solid var(--line);background:#080808d9}
+h1{margin:0;color:var(--gold2);letter-spacing:3px;font-size:clamp(23px,5vw,38px);text-shadow:0 0 18px #c9a45c55}
+.subtitle{color:var(--muted);letter-spacing:4px;font-size:11px;margin-top:8px}
+main{width:min(1050px,94%);margin:22px auto 60px}.panel{background:linear-gradient(145deg,#171512,#0e0e0e);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0008}
+h2,h3{color:var(--gold2);margin:0 0 14px}h2{font-size:22px}h3{font-size:17px}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:12px;background:#080808;color:var(--text);border:1px solid #5b4a2c;border-radius:7px;font:inherit}
+button{background:linear-gradient(#d4b36d,#9d783b);color:#100d08;border:1px solid #e0c17d;border-radius:7px;padding:11px 15px;font-weight:bold;font-family:inherit;cursor:pointer;margin:5px 4px 5px 0}
+button.secondary{background:#24201a;color:var(--gold2);border-color:var(--line)}button.danger{background:#6d2727;color:#fff;border-color:#9d4545}button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}.hidden{display:none!important}
+.notice{padding:10px 12px;border-left:3px solid var(--gold);background:#211b12;color:#e6d7b7;border-radius:4px;margin:10px 0;font-size:14px}
+.error{border-color:#a33;background:#291313;color:#ffcaca}.muted{color:var(--muted)}.gold{color:var(--gold2)}
+.player{display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid #30291e;gap:10px}.player:last-child{border:0}
+.tag{font-size:11px;padding:4px 7px;border:1px solid var(--line);border-radius:20px;color:var(--gold2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.timer{font-size:30px;color:var(--gold2);text-align:center;padding:12px}
+.small{font-size:12px;color:var(--muted)}.section{border-top:1px solid #342b1e;padding-top:14px;margin-top:14px}
+#toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#211b12;border:1px solid var(--gold);padding:12px 18px;border-radius:8px;z-index:10;max-width:90%;display:none}
+footer{text-align:center;color:#766d60;font-size:12px;padding:25px}
+@media(max-width:600px){main{width:94%;margin-top:12px}.panel{padding:14px}.row>*{min-width:100%}button{width:100%;margin:4px 0}.player button{width:auto}}
 </style>
 </head>
 <body>
-
-<header>
-<div class="brand">THE NIGHT</div>
-<button class="secondary" id="topLogin">Connexion</button>
-</header>
-
+<header><h1>LOUP-GAROU</h1><div class="subtitle">THE NIGHT · LE JEU</div></header>
 <main>
-<section class="hero">
-<div style="color:#c8a96b;letter-spacing:5px;font-size:11px">LA NUIT TOMBE — À QUI FAIRE CONFIANCE ?</div>
-<h1>LOUP-GAROU<br>THE NIGHT</h1>
-<p>Entrez dans un village plongé dans l'obscurité. Formez votre équipe et survivez jusqu'à l'aube.</p>
-</section>
+<div id="message" class="notice hidden"></div>
 
-<section class="account" id="account">
-<h2 id="formTitle">Créer un compte</h2>
-<p class="hint" id="formHint">Inscris-toi pour rejoindre une partie.</p>
-<form id="authForm">
-<div id="usernameWrap">
-<label>Nom de joueur</label>
-<input id="username" maxlength="24" placeholder="Ton pseudonyme">
-</div>
-<label>Adresse e-mail</label>
-<input id="email" type="email" required placeholder="exemple@email.com">
-<label>Mot de passe</label>
-<input id="password" type="password" minlength="6" required placeholder="6 caractères minimum">
+<section id="auth" class="panel">
+<h2>Entrer dans la nuit</h2>
 <div class="row">
-<button id="submitBtn" type="submit">Créer mon compte</button>
-<button class="secondary" id="switchMode" type="button">J'ai déjà un compte</button>
+<div><label>Nom d'utilisateur</label><input id="username" autocomplete="username" placeholder="Ton nom"></div>
+<div><label>Adresse e-mail</label><input id="email" type="email" autocomplete="email" placeholder="email@exemple.com"></div>
 </div>
-</form>
-<p class="message" id="message"></p>
-<div class="profilebar" id="profilebar">
-<span>Connecté : <strong id="profileName"></strong></span>
-<button class="secondary" id="logoutBtn">Déconnexion</button>
+<label>Mot de passe</label><input id="password" type="password" autocomplete="current-password" placeholder="Mot de passe">
+<div class="row"><button id="signupBtn">Créer un compte</button><button id="loginBtn" class="secondary">Se connecter</button></div>
+<p class="small">Utilise le même compte pour retrouver ton salon. Ne partage jamais ton mot de passe.</p>
+</section>
+
+<section id="home" class="hidden">
+<div class="panel">
+<div class="row" style="align-items:center"><div><h2>Bienvenue, <span id="meName" class="gold"></span></h2><div class="small" id="meEmail"></div></div><button id="logoutBtn" class="secondary">Déconnexion</button></div>
+</div>
+<div class="panel">
+<h2>Créer un salon</h2>
+<div class="row"><div><label>Mode de distribution des rôles</label><select id="gameMode"><option value="automatic">Automatique</option><option value="moderator">Maître du jeu</option></select></div><div><label>Nombre maximum de joueurs</label><select id="maxPlayers"><option>5</option><option>8</option><option>10</option><option>12</option><option>15</option><option>20</option><option>25</option><option>30</option></select></div></div>
+<button id="createBtn">Créer le salon</button>
+</div>
+<div class="panel">
+<h2>Rejoindre un salon</h2><label>Code du salon</label><input id="roomCode" placeholder="CODE" autocapitalize="characters"><button id="joinBtn">Rejoindre</button>
 </div>
 </section>
 
-<section class="game-panel" id="gamePanel">
-<h2>Les portes du village</h2>
-<p class="hint">Crée une salle ou rejoins une partie.</p>
-
-<label>Mode de jeu</label>
-<div class="mode-options">
-<button class="mode-option selected" data-mode="automatic" type="button"><strong>Mode automatique</strong><span>Le créateur joue comme participant.</span></button>
-<button class="mode-option" data-mode="moderator" type="button"><strong>Mode maître du jeu</strong><span>Le créateur dirige sans jouer.</span></button>
+<section id="lobby" class="hidden">
+<div class="panel">
+<div class="row" style="align-items:center"><div><h2>Salon <span id="roomLabel" class="gold"></span></h2><div id="lobbyMeta" class="small"></div></div><button id="refreshBtn" class="secondary">Actualiser</button></div>
+<h3>Joueurs présents</h3><div id="lobbyPlayers"></div>
+<div id="hostLobby" class="section hidden">
+<h3>Commandes du maître du jeu</h3>
+<div class="row"><div><label>Mode de distribution</label><select id="roleMode"><option value="automatic">Automatique</option><option value="manual">Manuelle</option></select></div><div><label>Mot secret du Loup rouge</label><input id="redWord" maxlength="100" placeholder="Mot à prononcer"></div></div>
+<button id="saveRoleMode" class="secondary">Enregistrer le mode</button><button id="saveRedWord" class="secondary">Enregistrer le mot secret</button>
+<div id="manualRoles" class="section hidden"><h3>Attribution manuelle des rôles</h3><div id="roleAssignments"></div></div>
 </div>
-
-<label>Nombre maximum de joueurs</label>
-<select id="maxPlayers">
-<option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option selected>10</option><option>12</option><option>15</option><option>20</option><option>25</option><option>30</option>
-</select>
-
-<div class="row"><button id="createRoomBtn">Créer une salle</button></div>
-
-<label>Rejoindre une salle</label>
-<input id="roomCodeInput" maxlength="6" placeholder="Code à 6 caractères">
-<div class="row"><button class="secondary" id="joinRoomBtn">Rejoindre la salle</button></div>
-
-<p class="message" id="gameMessage"></p>
-
-<div id="roomResult" class="hidden">
-<p class="hint" id="roomResultText"></p>
-<div class="room-code" id="roomCodeDisplay"></div>
+<button id="startBtn">Lancer la partie</button><button id="leaveBtn" class="danger">Quitter le salon</button>
 </div>
-
-<section id="lobby" class="lobby hidden">
-<h2>Salon d'attente</h2>
-<p class="hint" id="lobbyMeta">Chargement...</p>
-<div id="lobbyPlayers"></div>
-<p class="message" id="lobbyMessage"></p>
-<div class="row"><button id="startGameBtn" class="hidden">LANCER LA PARTIE</button></div>
-<div class="row">
-<button class="secondary" id="copyRoomCodeBtn">Copier le code</button>
-<button class="secondary" id="leaveRoomBtn">Quitter la salle</button>
-</div>
-<p class="hint">La salle reste enregistrée même si tu fermes le site.</p>
 </section>
 
-<section id="gameScreen" class="game-screen hidden">
-<h2>La partie a commencé</h2>
-<p class="hint" id="gamePhaseText">La nuit tombe...</p>
-<p class="hint">Ton rôle secret :</p>
-<div id="myRole" class="secret-role">Chargement...</div>
-<p class="message" id="gameScreenMessage"></p>
-</section>
+<section id="game" class="hidden">
+<div class="panel">
+<div class="row" style="align-items:center"><div><h2>Partie · <span id="gameRoom" class="gold"></span></h2><div id="phaseInfo" class="small"></div></div><button id="gameRefresh" class="secondary">Actualiser</button></div>
+<div class="notice" id="myRoleBox">Récupération de ton rôle…</div>
+<div id="playerList" class="section"></div>
+<div id="wolfAllies" class="section hidden"><h3>Ton camp</h3><div id="wolfList"></div></div>
+<div id="secretWord" class="notice hidden"></div>
+</div>
+
+<div class="panel" id="mayorPanel">
+<h2>Élection du maire</h2><div id="mayorStage" class="small"></div>
+<div id="candidateArea" class="section"><button id="candidateBtn">Me présenter / retirer ma candidature</button><button id="closeCandidatesBtn" class="secondary hostOnly">Clôturer les candidatures</button></div>
+<div id="speechArea" class="section hidden"><div id="speechPlayer"></div><div class="timer" id="speechTimer">40</div><button id="nextSpeechBtn" class="hostOnly">Passer au candidat suivant</button><button id="finishSpeechBtn">Terminer ma prise de parole</button><button id="prepareSpeechesBtn" class="hostOnly secondary">Préparer les discours</button></div>
+<div id="mayorVoteArea" class="section hidden"><h3>Vote du maire</h3><div id="mayorCandidates"></div><button id="finishMayorVoteBtn" class="hostOnly">Terminer le vote</button></div>
+</div>
+
+<div class="panel" id="dayPanel">
+<h2>Phase de jour</h2><div id="discussionStatus" class="notice">Discussion en attente.</div>
+<div id="discussionOrderArea" class="section hidden"><h3>Ordre de parole (maire)</h3><div id="orderInputs"></div><button id="saveOrderBtn">Enregistrer l'ordre</button></div>
+<div class="row"><button id="startSpeakerBtn" class="hostOnly">Démarrer le prochain joueur</button><button id="finishTurnBtn">J'ai terminé</button><button id="openVoteBtn" class="hostOnly secondary">Ouvrir le vote d'élimination</button></div>
+<div id="witchReviveArea" class="section hidden"><h3>Décision de la sorcière</h3><button id="reviveBtn">Utiliser la potion de résurrection</button><button id="skipReviveBtn" class="secondary">Ne pas ressusciter</button></div>
+</div>
+
+<div class="panel" id="nightPanel">
+<h2>Actions de la nuit</h2><div class="small">Les actions disponibles dépendent de ton rôle et de la phase actuelle.</div>
+<label>Choisir une cible</label><select id="targetSelect"><option value="">Choisir un joueur vivant</option></select>
+<div class="grid">
+<button data-action="wolf_kill">Attaque collective des loups</button>
+<button data-action="white_wolf_kill">Attaque secrète du Loup blanc</button>
+<button data-action="wolf_infect">Infecter un villageois</button>
+<button data-action="seer_check">Consulter la voyante</button>
+<button data-action="witch_kill">Potion de mort</button>
+<button data-action="garant_protect">Protection du Garant</button>
+<button data-action="pyro_oil">Huiler un joueur</button>
+<button data-action="raven_mark">Marquer un joueur (Corbeau)</button>
+<button data-action="black_wolf_mute">Réduire au silence</button>
+<button data-action="cheater_reveal">Révéler un rôle</button>
+<button data-action="hunter_shoot">Tir du Chasseur</button>
+</div>
+<div class="section"><button id="pyroIgniteBtn" class="danger">Déclencher l'incendie</button><button id="resolveNightBtn" class="hostOnly">Résoudre la nuit</button><button id="finalizeVictoryBtn" class="hostOnly secondary">Finaliser la victoire de nuit</button></div>
+</div>
+
+<div class="panel" id="votePanel">
+<h2>Vote d'élimination</h2><div id="votePlayers"></div><button id="closeVoteBtn" class="hostOnly secondary">Clôturer le vote</button><button id="resolveVoteBtn" class="hostOnly">Calculer le résultat</button><div id="voteResults"></div>
+</div>
+
+<div class="panel" id="mayorControlPanel">
+<h2>Commandes du maire</h2><label>Désigner un successeur</label><select id="successorSelect"></select><button id="chooseSuccessorBtn">Désigner le successeur</button>
+</div>
+
+<div class="panel" id="hostPanel">
+<h2>Maître du jeu</h2><div id="secretRoles"></div>
+<button id="checkVictoryBtn" class="secondary">Vérifier la victoire</button>
+</div>
+
+<div class="panel">
+<h2>Microphone</h2>
+<div class="notice">Interface préparée pour LiveKit. Le son ne sera actif qu'après configuration du serveur de jetons LiveKit.</div>
+<div class="row"><button id="micBtn" disabled>Microphone indisponible</button><button id="audioBtn" class="secondary" disabled>Audio indisponible</button></div>
+<p class="small">Ne place jamais une clé secrète LiveKit dans ce fichier HTML. Le serveur devra générer les jetons de connexion.</p>
+</div>
+<div class="panel"><button id="leaveGameBtn" class="danger">Quitter la partie</button></div>
 </section>
 </main>
+<div id="toast"></div><footer>LOUP-GAROU — THE NIGHT</footer>
 
-<footer>LOUP-GAROU — THE NIGHT · QUE LA NUIT COMMENCE</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL="https://gsvykscsrevpsqegchal.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY="sb_publishable_ILlwP2_Bbd7Hwxp8r_Wwjw_uEQj7zT6";
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-const $=id=>document.getElementById(id);
-
-let authMode="signup";
-let selectedGameMode="automatic";
-let activeRoomCode=null;
-let activeChannel=null;
-let pollTimer=null;
-let isRoomHost=false;
-let activeGameMode=null;
-let currentRole=null;
-let roleLoading=false;
-
-function msg(text,error=false,target=$("message")){
-target.textContent=text;
-target.style.color=error?"#ff9292":"#e6c987";
+(() => {
+const SUPABASE_URL = "https://gsvykscsrevpsqegchal.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ILlwP2_Bbd7Hwxp8r_Wwjw_uEQj7zT6";
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let user=null, profile=null, room=null, lobby=null, role=null, isHost=false, refreshTimer=null, speechTimer=null;
+const $ = id => document.getElementById(id);
+const show = (id,on=true)=>$(id).classList.toggle('hidden',!on);
+function toast(msg,error=false){const t=$('toast');t.textContent=msg;t.style.display='block';t.style.borderColor=error?'#b44':'var(--gold)';setTimeout(()=>t.style.display='none',4000)}
+function page(name){['auth','home','lobby','game'].forEach(x=>show(x,x===name))}
+function err(e){console.error(e);toast(e?.message||String(e)||'Une erreur est survenue.',true)}
+async function rpc(name,args={}){const {data,error}=await sb.rpc(name,args);if(error)throw error;if(data&&data.success===false)throw new Error(data.message||data.error||'Action refusée');return data}
+function roomArgs(){return {p_room_code:room}}
+function currentPlayerId(){return lobby?.players?.find(p=>p.username===profile?.username)?.player_id||null}
+function setHostUI(){document.querySelectorAll('.hostOnly').forEach(el=>el.classList.toggle('hidden',!isHost));show('hostLobby',isHost);show('hostPanel',isHost)}
+function safeText(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function getProfile(){const {data,error}=await sb.from('profiles').select('id,username').eq('id',user.id).maybeSingle();if(error)throw error;profile=data}
+async function initSession(){const {data}=await sb.auth.getSession();if(data.session){user=data.session.user;await afterLogin()}else page('auth')}
+async function afterLogin(){await getProfile();$('meName').textContent=profile?.username||user.email;$('meEmail').textContent=user.email||'';page('home');try{const active=await rpc('get_my_active_room');if(active?.room_code){room=active.room_code;await refreshLobby()}}catch(e){console.info('Pas de salon actif',e.message)}}
+$('signupBtn').onclick=async()=>{try{const email=$('email').value.trim(),password=$('password').value,username=$('username').value.trim();if(!username||!email||password.length<6)throw Error('Indique un nom, un e-mail et un mot de passe de 6 caractères minimum.');const {data,error}=await sb.auth.signUp({email,password,options:{data:{username}}});if(error)throw error;if(data.user){user=data.user;const {error:pe}=await sb.from('profiles').upsert({id:user.id,username});if(pe)throw pe;if(data.session)await afterLogin();else toast('Compte créé. Vérifie ton e-mail puis connecte-toi.')}}catch(e){err(e)}};
+$('loginBtn').onclick=async()=>{try{const {data,error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;user=data.user;await afterLogin()}catch(e){err(e)}};
+$('logoutBtn').onclick=async()=>{await sb.auth.signOut();user=null;profile=null;room=null;page('auth')};
+$('createBtn').onclick=async()=>{try{const d=await rpc('create_game',{p_game_mode:$('gameMode').value,p_max_players:Number($('maxPlayers').value)});room=d.room_code||d.game?.room_code;if(!room)throw Error('Le salon a été créé mais aucun code n’a été renvoyé.');await refreshLobby()}catch(e){err(e)}};
+$('joinBtn').onclick=async()=>{try{room=$('roomCode').value.trim().toUpperCase();if(!room)throw Error('Entre le code du salon.');await rpc('join_game',{p_room_code:room});await refreshLobby()}catch(e){err(e)}};
+async function refreshLobby(){if(!room)return;const d=await rpc('get_game_lobby',{p_room_code:room});lobby=d;isHost=!!(d.is_host||d.host_id===user?.id||d.host===true);$('roomLabel').textContent=room;$('lobbyMeta').textContent=`${d.status||''} · ${d.phase||''} · ${d.player_count??d.players?.length??0}/${d.max_players??'?'}`;$('lobbyPlayers').innerHTML=(d.players||[]).map(p=>`<div class="player"><span>${safeText(p.username)}</span><span class="tag">${p.is_alive===false?'Éliminé':p.is_candidate_mayor?'Candidat':''}</span></div>`).join('');setHostUI();if(d.status==='playing'){await refreshGame()}else page('lobby')}
+$('refreshBtn').onclick=()=>refreshLobby().catch(err);$('gameRefresh').onclick=()=>refreshGame().catch(err);
+$('leaveBtn').onclick=async()=>{try{await rpc('leave_game',{p_room_code:room});room=null;page('home')}catch(e){err(e)}};
+$('startBtn').onclick=async()=>{try{await rpc('start_game',{p_room_code:room});await refreshGame()}catch(e){err(e)}};
+$('saveRoleMode').onclick=async()=>{try{await rpc('set_role_distribution_mode',{p_room_code:room,p_distribution_mode:$('roleMode').value});toast('Mode enregistré.')}catch(e){err(e)}};
+$('saveRedWord').onclick=async()=>{try{await rpc('set_red_wolf_word',{p_room_code:room,p_word:$('redWord').value.trim()});toast('Mot secret enregistré.')}catch(e){err(e)}};
+async function refreshGame(){
+const d=await rpc('get_game_lobby',{p_room_code:room});lobby=d;isHost=!!(d.is_host||d.host_id===user?.id||d.host===true);page('game');$('gameRoom').textContent=room;$('phaseInfo').textContent=`${d.phase||'—'} · Jour ${d.day_number??1} · ${d.status||''}`;
+setHostUI();show('mayorPanel',d.phase==='mayor_election');show('dayPanel',d.phase==='day');show('nightPanel',d.phase==='night');show('votePanel',d.phase==='voting');
+$('playerList').innerHTML='<h3>Joueurs</h3>'+(d.players||[]).map(p=>`<div class="player"><span>${safeText(p.username)}</span><span class="tag">${p.is_alive===false?'Éliminé':'En vie'}</span></div>`).join('');
+const r=await rpc('get_my_role',{p_room_code:room});role=r.role;$('myRoleBox').textContent='Ton rôle : '+(role||'non attribué');
+$('targetSelect').innerHTML='<option value="">Choisir un joueur vivant</option>'+(d.players||[]).filter(p=>p.is_alive!==false).map(p=>`<option value="${p.player_id}">${safeText(p.username)}</option>`).join('');
+$('successorSelect').innerHTML='<option value="">Choisir un successeur</option>'+(d.players||[]).filter(p=>p.is_alive!==false).map(p=>`<option value="${p.player_id}">${safeText(p.username)}</option>`).join('');
+show('mayorControlPanel',d.mayor_player_id===currentPlayerId()||isHost);
+$('mayorStage').textContent=`Étape : ${d.mayor_election_stage||'—'} · Tour : ${d.mayor_election_round||1}`;
+show('candidateArea',d.mayor_election_stage==='candidates');show('speechArea',d.mayor_election_stage==='speeches');show('mayorVoteArea',d.mayor_election_stage==='voting');
+if(role&&['werewolf','black_werewolf','red_werewolf','white_werewolf','infecting_werewolf'].includes(role)){try{const allies=await sb.rpc('get_wolf_allies',{p_room_code:room});if(!allies.error){show('wolfAllies',true);$('wolfList').innerHTML=(allies.data||[]).map(a=>`<div class="player">${safeText(a.username)} <span class="tag">${safeText(a.role)}${a.is_infected?' · infecté':''}</span></div>`).join('')}}catch{}}
+if(role==='red_werewolf'){try{const w=await rpc('get_red_wolf_word',{p_room_code:room});$('secretWord').textContent='Ton mot secret : '+w.secret_word;show('secretWord',true)}catch{}}
+if(isHost&&d.game_mode==='moderator'){try{const a=await rpc('get_role_assignments',{p_room_code:room});$('roleAssignments').innerHTML=(a.players||[]).map(p=>`<div class="player"><span>${safeText(p.username)}</span><select data-player="${p.player_id}"><option value="">Rôle…</option>${['villager','werewolf','black_werewolf','red_werewolf','white_werewolf','infecting_werewolf','seer','witch','garant','hunter','pyromaniac','cheater','raven'].map(x=>`<option value="${x}" ${p.role===x?'selected':''}>${x}</option>`).join('')}</select><button class="assignBtn secondary" data-id="${p.player_id}">Attribuer</button></div>`).join('');show('manualRoles',true);document.querySelectorAll('.assignBtn').forEach(b=>b.onclick=async()=>{const sel=document.querySelector(`select[data-player="${b.dataset.id}"]`);try{await rpc('assign_player_role',{p_room_code:room,p_player_id:b.dataset.id,p_role:sel.value});toast('Rôle attribué.')}catch(e){err(e)}})}catch(e){console.warn(e)}}
+if(d.phase==='day'){try{const s=await rpc('get_discussion_status',{p_room_code:room});$('discussionStatus').textContent=s.current_speaker?`En parole : ${s.current_speaker.username} · ${s.remaining_seconds}s`:(s.discussion_finished?'Discussion terminée':'Prochain : '+(s.next_speaker?.username||'—'));}catch{}}
+if(d.phase==='voting'){try{const v=await rpc('get_voting_players',{p_room_code:room});$('votePlayers').innerHTML=(v.players||[]).map(p=>`<div class="player">${safeText(p.username)} <span class="tag">${p.can_be_voted?'Cible possible':'Non éligible'}</span></div>`).join('')}catch{}}
 }
-
-function setAuthMode(mode){
-authMode=mode;
-const signup=mode==="signup";
-$("usernameWrap").style.display=signup?"block":"none";
-$("username").required=signup;
-$("formTitle").textContent=signup?"Créer un compte":"Connexion";
-$("formHint").textContent=signup?"Inscris-toi pour rejoindre une partie.":"Connecte-toi pour retrouver ton compte.";
-$("submitBtn").textContent=signup?"Créer mon compte":"Se connecter";
-$("switchMode").textContent=signup?"J'ai déjà un compte":"Créer un compte";
-msg("");
-}
-$("switchMode").onclick=()=>setAuthMode(authMode==="signup"?"login":"signup");
-$("topLogin").onclick=()=>{setAuthMode("login");$("account").scrollIntoView({behavior:"smooth"});};
-
-async function ensureProfile(user,preferred){
-const {data,error}=await sb.from("profiles").select("id,username").eq("id",user.id).maybeSingle();
-if(error)throw error;
-if(data)return data.username;
-const username=(preferred||user.user_metadata?.username||user.email?.split("@")[0]||"Joueur").trim();
-const {error:insertError}=await sb.from("profiles").insert({id:user.id,username});
-if(insertError)throw insertError;
-return username;
-}
-
-function signedIn(user,name){
-$("profilebar").style.display="flex";
-$("profileName").textContent=name||user.email||"Joueur";
-$("authForm").classList.add("hidden");
-$("gamePanel").style.display="block";
-msg("Bienvenue ! Tu peux créer ou rejoindre une salle.",false,$("gameMessage"));
-}
-
-$("authForm").addEventListener("submit",async e=>{
-e.preventDefault();
-$("submitBtn").disabled=true;
-msg(authMode==="signup"?"Création du compte...":"Connexion...");
-try{
-const email=$("email").value.trim();
-const password=$("password").value;
-const username=$("username").value.trim();
-if(authMode==="signup"){
-if(username.length<3)throw Error("Le nom doit contenir au moins 3 caractères.");
-const {data,error}=await sb.auth.signUp({email,password,options:{data:{username}}});
-if(error)throw error;
-if(data.session&&data.user){
-signedIn(data.user,await ensureProfile(data.user,username));
-await restoreRoom();
-}else{
-msg("Compte créé. Vérifie tes e-mails, puis connecte-toi.");
-setAuthMode("login");
-}
-}else{
-const {data,error}=await sb.auth.signInWithPassword({email,password});
-if(error)throw error;
-signedIn(data.user,await ensureProfile(data.user));
-await restoreRoom();
-}
-}catch(err){msg(err.message||"Erreur de connexion.",true);}
-finally{$("submitBtn").disabled=false;}
-});
-
-document.querySelectorAll(".mode-option").forEach(b=>b.onclick=()=>{
-selectedGameMode=b.dataset.mode;
-document.querySelectorAll(".mode-option").forEach(x=>x.classList.toggle("selected",x===b));
-});
-
-function stopLobbyUpdates(){
-if(pollTimer){clearInterval(pollTimer);pollTimer=null;}
-if(activeChannel){sb.removeChannel(activeChannel);activeChannel=null;}
-}
-
-function roleLabel(role){
-return ({werewolf:"🐺 Loup-garou",villager:"🏡 Villageois",seer:"🔮 Voyante",witch:"🧙 Sorcière",hunter:"🏹 Chasseur",guard:"🛡️ Protecteur",little_girl:"👧 Petite fille"})[role]||role;
-}
-
-async function showStartedGame(lobby){
-$("lobby").classList.add("hidden");
-$("gameScreen").classList.remove("hidden");
-$("gamePhaseText").textContent="Phase : "+(lobby.phase||"night")+" · Jour "+(lobby.day_number||1);
-
-if(isRoomHost&&activeGameMode==="moderator"){
-$("myRole").textContent="Maître du jeu";
-msg("Tu diriges la partie.",false,$("gameScreenMessage"));
-return;
-}
-if(currentRole||roleLoading)return;
-roleLoading=true;
-$("myRole").textContent="Chargement...";
-try{
-const {data,error}=await sb.rpc("get_my_role",{p_room_code:activeRoomCode});
-if(error)throw error;
-const result=Array.isArray(data)?data[0]:data;
-if(!result?.success)throw Error(result?.message||"Rôle indisponible.");
-currentRole=result.role;
-$("myRole").textContent=roleLabel(currentRole);
-msg("Garde ton rôle secret !",false,$("gameScreenMessage"));
-}catch(err){
-$("myRole").textContent="Indisponible";
-msg(err.message||"Impossible de récupérer ton rôle.",true,$("gameScreenMessage"));
-}finally{roleLoading=false;}
-}
-
-async function loadLobby(){
-if(!activeRoomCode)return;
-try{
-const {data,error}=await sb.rpc("get_game_lobby",{p_room_code:activeRoomCode});
-if(error)throw error;
-const lobby=Array.isArray(data)?data[0]:data;
-if(!lobby?.success)throw Error("Réponse du salon invalide.");
-
-activeGameMode=lobby.game_mode;
-$("lobbyMeta").textContent=(lobby.game_mode==="moderator"?"Mode maître du jeu":"Mode automatique")+" · "+lobby.player_count+"/"+lobby.max_players+" joueurs";
-
-const list=$("lobbyPlayers");
-list.replaceChildren();
-(lobby.players||[]).forEach((p,i)=>{
-const row=document.createElement("div");
-row.className="player-row";
-const n=document.createElement("span");
-n.textContent=p.username||"Joueur "+(i+1);
-const st=document.createElement("span");
-st.className="player-status";
-st.textContent=p.is_alive===false?"Éliminé":"Dans la salle";
-row.append(n,st);
-list.append(row);
-});
-
-$("startGameBtn").classList.toggle("hidden",!isRoomHost||lobby.status!=="lobby");
-if(lobby.status==="playing"){
-await showStartedGame(lobby);
-}else{
-$("gameScreen").classList.add("hidden");
-$("lobby").classList.remove("hidden");
-msg("Liste des joueurs actualisée.",false,$("lobbyMessage"));
-}
-}catch(err){msg(err.message||"Impossible de charger le lobby.",true,$("lobbyMessage"));}
-}
-
-async function enterRoom(data,created,fallbackCode,hostFlag){
-activeRoomCode=data.room_code||fallbackCode;
-isRoomHost=!!hostFlag;
-activeGameMode=data.game_mode||null;
-currentRole=null;
-roleLoading=false;
-$("roomResult").classList.remove("hidden");
-$("lobby").classList.remove("hidden");
-$("gameScreen").classList.add("hidden");
-$("roomResultText").textContent=created?"Salle créée avec succès !":"Tu as rejoint la salle !";
-$("roomCodeDisplay").textContent=activeRoomCode;
-stopLobbyUpdates();
-await loadLobby();
-activeChannel=sb.channel("room-"+activeRoomCode)
-.on("postgres_changes",{event:"*",schema:"public",table:"game_players"},loadLobby)
-.on("postgres_changes",{event:"*",schema:"public",table:"games"},loadLobby)
-.subscribe();
-pollTimer=setInterval(loadLobby,5000);
-}
-
-$("createRoomBtn").onclick=async()=>{
-const b=$("createRoomBtn");
-b.disabled=true;
-msg("Création de la salle...",false,$("gameMessage"));
-try{
-const {data,error}=await sb.rpc("create_game",{p_game_mode:selectedGameMode,p_max_players:Number($("maxPlayers").value)});
-if(error)throw error;
-const result=Array.isArray(data)?data[0]:data;
-if(!result?.success)throw Error("La salle n'a pas pu être créée.");
-await enterRoom(result,true,result.room_code,true);
-}catch(err){msg(err.message||"Erreur de création.",true,$("gameMessage"));}
-finally{b.disabled=false;}
-};
-
-$("joinRoomBtn").onclick=async()=>{
-const b=$("joinRoomBtn");
-const code=$("roomCodeInput").value.trim().toUpperCase();
-if(code.length!==6){msg("Entre un code de 6 caractères.",true,$("gameMessage"));return;}
-b.disabled=true;
-msg("Connexion à la salle...",false,$("gameMessage"));
-try{
-const {data,error}=await sb.rpc("join_game",{p_room_code:code});
-if(error)throw error;
-const result=Array.isArray(data)?data[0]:data;
-if(!result?.success)throw Error("Impossible de rejoindre cette salle.");
-await enterRoom(result,false,code,false);
-}catch(err){msg(err.message||"Erreur pour rejoindre la salle.",true,$("gameMessage"));}
-finally{b.disabled=false;}
-};
-
-$("startGameBtn").onclick=async()=>{
-if(!activeRoomCode||!isRoomHost)return;
-const b=$("startGameBtn");
-b.disabled=true;
-msg("Lancement de la partie...",false,$("lobbyMessage"));
-try{
-const {data,error}=await sb.rpc("start_game",{p_room_code:activeRoomCode});
-if(error)throw error;
-const result=Array.isArray(data)?data[0]:data;
-if(!result?.success)throw Error(result?.message||"Impossible de lancer la partie.");
-currentRole=null;
-await loadLobby();
-}catch(err){msg(err.message||"Erreur au lancement.",true,$("lobbyMessage"));}
-finally{b.disabled=false;}
-};
-
-$("copyRoomCodeBtn").onclick=async()=>{
-if(!activeRoomCode)return;
-try{await navigator.clipboard.writeText(activeRoomCode);msg("Code copié !",false,$("lobbyMessage"));}
-catch(e){msg("Code à partager : "+activeRoomCode,false,$("lobbyMessage"));}
-};
-
-$("leaveRoomBtn").onclick=async()=>{
-if(!activeRoomCode)return;
-const b=$("leaveRoomBtn");
-b.disabled=true;
-try{
-const {data,error}=await sb.rpc("leave_game",{p_room_code:activeRoomCode});
-if(error)throw error;
-if(!data?.success)throw Error("La sortie n'a pas été confirmée.");
-stopLobbyUpdates();
-activeRoomCode=null;
-isRoomHost=false;
-currentRole=null;
-$("lobby").classList.add("hidden");
-$("gameScreen").classList.add("hidden");
-$("roomResult").classList.add("hidden");
-msg("Tu as quitté la salle.",false,$("gameMessage"));
-}catch(err){msg(err.message||"Impossible de quitter la salle.",true,$("lobbyMessage"));}
-finally{b.disabled=false;}
-};
-
-$("logoutBtn").onclick=async()=>{
-stopLobbyUpdates();
-const {error}=await sb.auth.signOut();
-if(error){msg(error.message,true);return;}
-activeRoomCode=null;
-isRoomHost=false;
-currentRole=null;
-$("profilebar").style.display="none";
-$("gamePanel").style.display="none";
-$("lobby").classList.add("hidden");
-$("gameScreen").classList.add("hidden");
-$("authForm").classList.remove("hidden");
-setAuthMode("login");
-msg("Tu es déconnecté.");
-};
-
-async function restoreRoom(){
-const {data,error}=await sb.rpc("get_my_active_room");
-if(error)throw error;
-const room=Array.isArray(data)?data[0]:data;
-if(room?.success&&room.room_code){
-await enterRoom(room,false,room.room_code,room.is_host);
-msg("Salle retrouvée. Tu peux reprendre la partie.",false,$("gameMessage"));
-}
-}
-
-async function restore(){
-const {data:{session}}=await sb.auth.getSession();
-if(!session?.user)return;
-try{
-signedIn(session.user,await ensureProfile(session.user));
-await restoreRoom();
-}catch(err){msg("Erreur de restauration : "+err.message,true,$("gameMessage"));}
-}
-
-restore();
+$('leaveGameBtn').onclick=async()=>{try{await rpc('leave_game',{p_room_code:room});room=null;page('home')}catch(e){err(e)}};
+$('candidateBtn').onclick=async()=>{try{const p=lobby.players?.find(x=>x.username===profile.username);await rpc('set_mayor_candidate',{p_room_code:room,p_is_candidate:!p?.is_candidate_mayor});await refreshGame()}catch(e){err(e)}};
+$('closeCandidatesBtn').onclick=async()=>{try{await rpc('close_mayor_candidates',roomArgs());await refreshGame()}catch(e){err(e)}};
+$('prepareSpeechesBtn').onclick=async()=>{try{await rpc('prepare_mayor_speeches',roomArgs());await refreshGame()}catch(e){err(e)}};
+$('nextSpeechBtn').onclick=async()=>{try{await rpc('advance_mayor_speech',roomArgs());await refreshGame()}catch(e){err(e)}};
+$('finishSpeechBtn').onclick=async()=>{try{await rpc('finish_my_speaking_turn',roomArgs());await refreshGame()}catch(e){err(e)}};
+$('finishMayorVoteBtn').onclick=async()=>{try{await rpc('finish_mayor_election',roomArgs());await refreshGame()}catch(e){err(e)}};
+$('startSpeakerBtn').onclick=async()=>{try{await rpc('start_next_speaker',roomArgs());await refreshGame()}catch(e){err(e)}};
+$('finishTurnBtn').onclick=async()=>{try{await rpc('finish_my_speaking_turn',roomArgs());await refreshGame()}catch(e){err(e)}};
+$('openVoteBtn').onclick=async()=>{try{await rpc('open_elimination_vote',roomArgs());await refreshGame()}catch(e){err(e)}};
+$('closeVoteBtn').onclick=async()=>{try{await rpc('close_elimination_vote',roomArgs());await refreshGame()}catch(e){err(e)}};
+$('resolveVoteBtn').onclick=async()=>{try{const d=await rpc('resolve_elimination_vote',roomArgs());$('voteResults').textContent=JSON.stringify(d);await refreshGame()}catch(e){err(e)}};
+$('resolveNightBtn').onclick=async()=>{try{const d=await rpc('resolve_night',roomArgs());toast(`Nuit résolue · ${d.eliminated_count??0} élimination(s)`);await refreshGame()}catch(e){err(e)}};
+$('finalizeVictoryBtn').onclick=async()=>{try{const d=await rpc('finalize_night_victory',roomArgs());toast(JSON.stringify(d));await refreshGame()}catch(e){err(e)}};
+$('reviveBtn').onclick=async()=>{try{await rpc('witch_revive_all',roomArgs());await refreshGame()}catch(e){err(e)}};
+$('skipReviveBtn').onclick=async()=>{try{await rpc('witch_skip_revive',roomArgs());await refreshGame()}catch(e){err(e)}};
+$('pyroIgniteBtn').onclick=async()=>{try{await rpc('pyro_ignite',roomArgs());await refreshGame()}catch(e){err(e)}};
+document.querySelectorAll('[data-action]').forEach(b=>b.onclick=async()=>{try{const target=$('targetSelect').value;if(!target)throw Error('Choisis une cible.');const map={wolf_kill:'wolf_kill',white_wolf_kill:'white_wolf_kill',wolf_infect:'wolf_infect',seer_check:'seer_check',witch_kill:'witch_kill',garant_protect:'garant_protect',pyro_oil:'pyro_oil',raven_mark:'raven_mark',black_wolf_mute:'black_wolf_mute',cheater_reveal:'cheater_reveal',hunter_shoot:'hunter_shoot'};const data=await rpc(map[b.dataset.action],{p_room_code:room,p_target_player_id:target});if(b.dataset.action==='seer_check'&&data?.revealed_role)toast('Rôle découvert : '+data.revealed_role);else toast('Action envoyée.');await refreshGame()}catch(e){err(e)}});
+$('chooseSuccessorBtn').onclick=async()=>{try{const id=$('successorSelect').value;if(!id)throw Error('Choisis un successeur.');await rpc('choose_mayor_successor',{p_room_code:room,p_successor_id:id});toast('Successeur désigné.')}catch(e){err(e)}};
+$('checkVictoryBtn').onclick=async()=>{try{const d=await rpc('check_game_victory',roomArgs());toast(JSON.stringify(d))}catch(e){err(e)}};
+$('saveOrderBtn').onclick=async()=>{try{const ids=[...document.querySelectorAll('[data-order-player]')].sort((a,b)=>Number(a.value)-Number(b.value)).map(x=>x.dataset.orderPlayer);await rpc('set_discussion_order',{p_room_code:room,p_player_ids:ids});toast('Ordre de parole enregistré.')}catch(e){err(e)}};
+async function boot(){try{await initSession()}catch(e){err(e)}}
+sb.auth.onAuthStateChange((_event,session)=>{if(session&&!user){user=session.user;afterLogin().catch(err)}else if(!session){user=null;page('auth')}});
+boot();
+setInterval(()=>{if(room&&(document.visibilityState==='visible')){if(!$('game').classList.contains('hidden'))refreshGame().catch(()=>{});else if(!$('lobby').classList.contains('hidden'))refreshLobby().catch(()=>{})}},7000);
+})();
 </script>
 </body>
 </html>
