@@ -512,25 +512,55 @@ footer {
     <div id="tab-players" class="tab-content">
       <h3>Liste des joueurs</h3>
       <div id="gamePlayersList" class="players-list"></div>
+      <div class="action-card">
+        <h3>Succession du maire</h3>
+        <label>ID du successeur choisi par le maire</label>
+        <input id="successorTarget" list="playerTargetOptions" placeholder="ID d’un joueur vivant">
+        <button onclick="chooseMayorSuccessor()">Enregistrer mon successeur</button>
+      </div>
     </div>
 
     <div id="tab-powers" class="tab-content">
       <h3>Mes pouvoirs</h3>
+      <label>Identifiant du joueur ciblé</label>
+      <input id="targetPlayer" list="playerTargetOptions" placeholder="ID du joueur ciblé">
+      <datalist id="playerTargetOptions"></datalist>
       <div id="powersStatus" class="notice">Chargement de vos pouvoirs...</div>
       <div id="myPowers" class="section-grid"></div>
     </div>
 
     <div id="tab-votes" class="tab-content">
       <h3>Votes et discussions</h3>
+
+      <div id="mayorElectionPanel" class="action-card hidden">
+        <h3>Élection du maire</h3>
+        <div id="mayorCandidateActions" class="actions hidden">
+          <button onclick="setMayorCandidate(true)">Me présenter</button>
+          <button class="secondary" onclick="setMayorCandidate(false)">Retirer ma candidature</button>
+        </div>
+        <div id="mayorSpeechActions" class="actions hidden">
+          <p>Chaque candidat dispose de 40 secondes pour parler.</p>
+          <button onclick="finishMayorSpeech()">Terminer mon discours</button>
+        </div>
+        <div id="mayorVoteActions" class="actions hidden">
+          <label>ID du candidat choisi</label>
+          <input id="mayorTarget" list="playerTargetOptions" placeholder="ID du candidat">
+          <button onclick="castMayorVote()">Voter pour le maire</button>
+        </div>
+      </div>
+
       <label>Identifiant du joueur ciblé</label>
-      <input id="voteTarget" placeholder="ID du joueur à éliminer">
+      <input id="voteTarget" list="playerTargetOptions" placeholder="ID du joueur à éliminer">
       <div class="actions">
         <button onclick="castVote()">Voter</button>
         <button class="secondary" onclick="gameAction('open_elimination_vote')">Ouvrir le vote</button>
         <button class="secondary" onclick="gameAction('close_elimination_vote')">Fermer le vote</button>
       </div>
       <h3>Ordre de parole</h3>
+      <label>Ordre des joueurs (IDs séparés par des virgules, réservé au maire)</label>
+      <textarea id="discussionOrderInput" rows="3" placeholder="ID joueur 1, ID joueur 2, ID joueur 3"></textarea>
       <div class="actions">
+        <button class="secondary" onclick="saveDiscussionOrder()">Enregistrer l’ordre</button>
         <button onclick="gameAction('start_next_speaker')">Prochain joueur</button>
         <button class="secondary" onclick="gameAction('finish_my_speaking_turn')">Terminer mon discours</button>
       </div>
@@ -554,9 +584,15 @@ footer {
         <div class="actions"><button onclick="saveRedWordFromGame()">Enregistrer le mot</button></div>
       </div>
 
+      <div id="mayorHostActions" class="actions hidden">
+        <button id="closeMayorCandidatesButton" onclick="closeMayorCandidates()">Clôturer les candidatures</button>
+        <button id="finishMayorElectionButton" class="secondary" onclick="finishMayorElection()">Clôturer le vote du maire</button>
+      </div>
+
       <div class="actions">
-        <button onclick="gameAction('resolve_night')">Résoudre la nuit</button>
-        <button class="secondary" onclick="gameAction('resolve_elimination_vote')">Résoudre le vote</button>
+        <button onclick="gameAction('start_discussion')">Commencer la discussion</button>
+        <button class="secondary" onclick="gameAction('resolve_night')">Résoudre la nuit (secours)</button>
+        <button class="secondary" onclick="gameAction('close_elimination_vote')">Clôturer le vote</button>
       </div>
     </div>
   </div>
@@ -583,6 +619,11 @@ let myRoleData=null;
 let isLoadingGame=false;
 let lobbySyncTimer=null;
 let gameSyncTimer=null;
+let nightControllerTimer=null;
+let nightControllerBusy=false;
+let activeNightTurn=null;
+let pendingHunterShot=false;
+let mayorElectionStage=null;
 
 function showScreen(id){
   ['authScreen','homeScreen','lobbyScreen','gameScreen'].forEach(x=>
@@ -707,6 +748,8 @@ async function refreshLobby(){
   if(!lobby)return;
 
   gameMode=lobby?.game_mode||lobby?.game?.game_mode||gameMode;
+  const lobbyHostFlag=lobby?.is_host??lobby?.game?.is_host;
+  if(typeof lobbyHostFlag==='boolean')isHost=lobbyHostFlag;
 
   // Si la partie a commencé, chaque joueur rejoint automatiquement le jeu.
   if(getLobbyStatus(lobby)==='playing'){
@@ -737,8 +780,6 @@ async function refreshLobby(){
     line.textContent=p.username||p.display_name||'Joueur';
     list.appendChild(line);
   });
-
-  isHost=lobby?.is_host===true;
 
   document.getElementById('hostSettings')
     .classList.toggle('hidden',!isHost);
@@ -806,50 +847,52 @@ const roleNames={
 // Les noms RPC ci-dessous reprennent les actions déjà présentes dans l'interface.
 const rolePowerMap={
   werewolf:[
-    {title:'Attaque collective',description:'Participer à l’attaque commune des loups.',action:'wolf_kill',target:true}
+    {title:'Attaque collective',description:'Participer à l’attaque commune des loups.',action:'wolf_kill',target:true,turnAction:'wolf_kill'},
+    {title:'Passer mon tour',description:'Ne pas effectuer d’action individuelle.',action:'pass_night_turn',turnAction:'pass'}
   ],
   wolf:[
-    {title:'Attaque collective',description:'Participer à l’attaque commune des loups.',action:'wolf_kill',target:true}
+    {title:'Attaque collective',description:'Participer à l’attaque commune des loups.',action:'wolf_kill',target:true,turnAction:'wolf_kill'},
+    {title:'Passer mon tour',description:'Ne pas effectuer d’action individuelle.',action:'pass_night_turn',turnAction:'pass'}
   ],
   black_werewolf:[
-    {title:'Attaque collective',description:'Participer à l’attaque commune des loups.',action:'wolf_kill',target:true},
-    {title:'Mutisme',description:'Empêcher un joueur de parler pendant une journée.',action:'black_wolf_mute',target:true}
+    {title:'Attaque collective',description:'Participer à l’attaque commune des loups.',action:'wolf_kill',target:true,turnAction:'wolf_kill'},
+    {title:'Mutisme',description:'Empêcher un joueur de parler pendant une journée.',action:'black_wolf_mute',target:true,turnAction:'black_wolf_mute'}
   ],
   red_werewolf:[
-    {title:'Attaque collective',description:'Participer à l’attaque commune des loups.',action:'wolf_kill',target:true},
-    {title:'Mot secret',description:'Consulter votre information secrète liée au mot rouge.',info:true}
+    {title:'Attaque collective',description:'Participer à l’attaque commune des loups.',action:'wolf_kill',target:true,turnAction:'wolf_kill'},
+    {title:'Mot secret',description:'Consulter votre information secrète pendant votre tour.',info:true,infoAction:'red_word',turnAction:'get_red_wolf_word'}
   ],
   white_werewolf:[
-    {title:'Attaque collective',description:'Participer à l’attaque commune des loups.',action:'wolf_kill',target:true},
-    {title:'Éliminer un loup',description:'Pouvoir personnel disponible à partir de la deuxième nuit.',action:'white_wolf_kill',target:true,secondNight:true}
+    {title:'Attaque collective',description:'Participer à l’attaque commune des loups.',action:'wolf_kill',target:true,turnAction:'wolf_kill'},
+    {title:'Éliminer un loup',description:'Pouvoir personnel disponible à partir de la deuxième nuit.',action:'white_wolf_kill',target:true,secondNight:true,turnAction:'white_wolf_kill'}
   ],
   infecting_werewolf:[
-    {title:'Attaque collective',description:'Participer à l’attaque commune des loups.',action:'wolf_kill',target:true},
-    {title:'Infecter',description:'Infecter un villageois une fois par partie.',action:'wolf_infect',target:true}
+    {title:'Attaque collective',description:'Participer à l’attaque commune des loups.',action:'wolf_kill',target:true,turnAction:'wolf_kill'},
+    {title:'Infecter',description:'Infecter un villageois une fois par partie.',action:'wolf_infect',target:true,turnAction:'wolf_infect'}
   ],
   seer:[
-    {title:'Découvrir un rôle',description:'Découvrir le rôle d’un joueur.',action:'seer_check',target:true}
+    {title:'Découvrir un rôle',description:'Découvrir le rôle d’un joueur.',action:'seer_check',target:true,turnAction:'seer_check'}
   ],
   witch:[
-    {title:'Potion de mort',description:'Utiliser votre potion pendant la nuit.',action:'witch_kill',target:true},
+    {title:'Potion de mort',description:'Utiliser votre potion pendant la nuit.',action:'witch_kill',target:true,turnAction:'witch_kill'},
     {title:'Résurrection',description:'Décider de ressusciter les victimes admissibles.',action:'witch_revive_all',dayOnly:true},
     {title:'Passer la résurrection',description:'Renoncer à la résurrection.',action:'witch_skip_revive',dayOnly:true}
   ],
   garant:[
-    {title:'Protéger',description:'Protéger un joueur pendant la nuit.',action:'garant_protect',target:true}
+    {title:'Protéger',description:'Protéger un joueur pendant la nuit.',action:'garant_protect',target:true,turnAction:'garant_protect'}
   ],
   hunter:[
-    {title:'Tir du chasseur',description:'Votre tir est disponible uniquement après une élimination par vote. La validation est effectuée par le serveur.',info:true}
+    {title:'Tir du Chasseur',description:'Disponible uniquement après votre élimination par vote.',action:'hunter_shoot',target:true,requiresHunterShot:true}
   ],
   pyromaniac:[
-    {title:'Huiler',description:'Huiler un joueur pendant la nuit.',action:'pyro_oil',target:true},
-    {title:'Déclencher l’incendie',description:'Éliminer simultanément les joueurs huilés.',action:'pyro_ignite'}
+    {title:'Huiler',description:'Huiler un joueur pendant votre tour nocturne.',action:'pyro_oil',target:true,turnAction:'pyro_oil'},
+    {title:'Déclencher l’incendie',description:'Éliminer simultanément les joueurs huilés pendant votre tour.',action:'pyro_ignite',turnAction:'pyro_oil'}
   ],
   raven:[
-    {title:'Pouvoir du Corbeau',description:'Marquer un joueur.',action:'raven_mark',target:true}
+    {title:'Pouvoir du Corbeau',description:'Marquer un joueur.',action:'raven_mark',target:true,turnAction:'raven_mark'}
   ],
   cheater:[
-    {title:'Pouvoir du Tricheur',description:'Utiliser votre capacité spéciale.',action:'cheater_reveal'}
+    {title:'Pouvoir du Tricheur',description:'Révéler publiquement le rôle d’un joueur.',action:'cheater_reveal',target:true,turnAction:'cheater_reveal'}
   ],
   villager:[]
 };
@@ -909,7 +952,20 @@ function renderMyPowers(){
     return;
   }
 
-  const powers=rolePowerMap[myRoleKey]||[];
+  const myPlayer=getMyPlayer();
+  const powers=[...(rolePowerMap[myRoleKey]||[])];
+
+  // Un villageois infecté conserve son rôle et rejoint aussi l'attaque collective.
+  if(myPlayer?.is_infected===true &&
+     !['werewolf','wolf','black_werewolf','red_werewolf','white_werewolf','infecting_werewolf'].includes(myRoleKey)){
+    powers.unshift({
+      title:'Attaque collective des loups',
+      description:'Vous conservez votre rôle, mais participez aussi à l’attaque collective.',
+      action:'wolf_kill',
+      target:true,
+      turnAction:'wolf_kill'
+    });
+  }
 
   if(!powers.length){
     status.textContent='Vous êtes villageois. Vous ne possédez aucun pouvoir spécial.';
@@ -921,22 +977,11 @@ function renderMyPowers(){
   powers.forEach(power=>{
     if(power.secondNight&&!isSecondNightOrLater())return;
     if(power.dayOnly&&!isDayPhase())return;
+    if(power.requiresHunterShot&&!pendingHunterShot)return;
 
-    // Le mot rouge est une information secrète, pas une action inventée.
-    if(power.info){
-      const card=document.createElement('div');
-      card.className='action-card';
-
-      const title=document.createElement('h3');
-      title.textContent=power.title;
-
-      const description=document.createElement('p');
-      description.textContent=power.description;
-
-      card.append(title,description);
-      container.appendChild(card);
-      visibleCount++;
-      return;
+    if(power.turnAction){
+      if(!activeNightTurn?.active ||
+         activeNightTurn.action!==power.turnAction)return;
     }
 
     const card=document.createElement('div');
@@ -948,19 +993,30 @@ function renderMyPowers(){
     const description=document.createElement('p');
     description.textContent=power.description;
 
-    const button=document.createElement('button');
-    button.textContent=power.title;
-    button.onclick=()=>executePower(power);
+    card.append(title,description);
 
-    card.append(title,description,button);
+    if(power.infoAction==='red_word'){
+      const button=document.createElement('button');
+      button.textContent='Afficher le mot secret';
+      button.onclick=showRedWolfWord;
+      card.appendChild(button);
+    }else if(power.action){
+      const button=document.createElement('button');
+      button.textContent=power.title;
+      button.onclick=()=>executePower(power);
+      card.appendChild(button);
+    }
+
     container.appendChild(card);
     visibleCount++;
   });
 
   if(!visibleCount){
-    status.textContent='Aucun pouvoir disponible pendant cette phase.';
+    status.textContent=isNightPhase()
+      ?'En attente de votre tour ou de la prochaine phase.'
+      :'Aucun pouvoir disponible pendant cette phase.';
   }else{
-    status.textContent='Seuls les pouvoirs de votre rôle sont affichés.';
+    status.textContent='Seuls vos pouvoirs autorisés pendant le tour actif sont affichés.';
   }
 }
 
@@ -974,7 +1030,7 @@ async function executePower(power){
   }
 
   if(power.target){
-    const target=document.getElementById('targetPlayer').value.trim();
+    const target=document.getElementById('targetPlayer')?.value.trim();
     if(!target)return alert('Entrez l’identifiant du joueur ciblé.');
 
     return sendRoleAction(power.action,{
@@ -992,8 +1048,38 @@ async function sendRoleAction(action,args){
   const {error,data}=await db.rpc(action,args);
 
   if(error)return alert(error.message);
+  if(data?.success===false)return alert(data.error||data.message||'Action refusée.');
 
-  alert('Action envoyée.');
+  alert(data?.message||'Action envoyée.');
+
+  // L'attaque collective reste ouverte pour tous les loups.
+  // Le Pyromane garde son tour après avoir huilé afin de pouvoir déclencher le feu.
+  if(isNightPhase() &&
+     !['wolf_kill','pyro_oil','pass_night_turn'].includes(action)){
+    const {error:finishError}=await db.rpc('finish_night_turn',{
+      p_room_code:currentRoom
+    });
+    if(finishError)console.warn('Fin du tour non confirmée:',finishError.message);
+  }
+
+  await refreshGame();
+}
+
+async function showRedWolfWord(){
+  const {data,error}=await db.rpc('get_red_wolf_word',{
+    p_room_code:currentRoom
+  });
+
+  if(error)return alert(error.message);
+  if(data?.success===false)return alert(data.error||'Mot secret indisponible.');
+
+  alert('Mot secret : '+(data?.secret_word||'indisponible'));
+
+  const {error:finishError}=await db.rpc('finish_night_turn',{
+    p_room_code:currentRoom
+  });
+  if(finishError)console.warn('Fin du tour non confirmée:',finishError.message);
+
   await refreshGame();
 }
 
@@ -1053,6 +1139,12 @@ async function refreshGame(){
 
   gameMode=lobby?.game_mode||lobby?.game?.game_mode||gameMode;
   gamePlayers=lobby?.players||lobby?.game_players||[];
+  const gameHostFlag=lobby?.is_host??lobby?.game?.is_host;
+  if(typeof gameHostFlag==='boolean')isHost=gameHostFlag;
+  pendingHunterShot=(
+    lobby?.pending_hunter_shot===true ||
+    lobby?.game?.pending_hunter_shot===true
+  );
 
   renderCircle();
   renderPlayersList();
@@ -1065,9 +1157,35 @@ async function refreshGame(){
 
   const phase=lobby?.phase||lobby?.game?.phase||'En cours';
   const day=lobby?.day_number||lobby?.game?.day_number||'1';
+  mayorElectionStage=lobby?.mayor_election_stage||lobby?.game?.mayor_election_stage||null;
+
+  document.getElementById('mayorElectionPanel')
+    .classList.toggle('hidden',!String(phase).toLowerCase().includes('mayor'));
+  document.getElementById('mayorCandidateActions')
+    .classList.toggle('hidden',mayorElectionStage!=='candidates');
+  document.getElementById('mayorSpeechActions')
+    .classList.toggle('hidden',mayorElectionStage!=='speeches');
+  document.getElementById('mayorVoteActions')
+    .classList.toggle('hidden',mayorElectionStage!=='voting');
+  document.getElementById('mayorHostActions')
+    .classList.toggle('hidden',!isHost||!String(phase).toLowerCase().includes('mayor'));
+  document.getElementById('closeMayorCandidatesButton')
+    .classList.toggle('hidden',mayorElectionStage!=='candidates');
+  document.getElementById('finishMayorElectionButton')
+    .classList.toggle('hidden',mayorElectionStage!=='voting');
 
   document.getElementById('phaseStatus').textContent=phase;
   document.getElementById('dayStatus').textContent=day;
+
+  if(String(phase).toLowerCase().includes('night') ||
+     String(phase).toLowerCase().includes('nuit')){
+    const {data:turnData,error:turnError}=await db.rpc('get_active_night_turn',{
+      p_room_code:currentRoom
+    });
+    activeNightTurn=!turnError&&turnData?.active===true?turnData:null;
+  }else{
+    activeNightTurn=null;
+  }
 
   const showRedWord=
     isHost&&gameMode==='moderator'&&isFirstNightLobby(lobby);
@@ -1082,6 +1200,19 @@ function renderPlayersList(){
   const list=document.getElementById('gamePlayersList');
   list.innerHTML='';
 
+  const targetOptions=document.getElementById('playerTargetOptions');
+  if(targetOptions){
+    targetOptions.innerHTML='';
+    gamePlayers.forEach(p=>{
+      const playerId=p.id||p.player_id||p.game_player_id;
+      if(!playerId)return;
+      const option=document.createElement('option');
+      option.value=playerId;
+      option.label=p.username||p.display_name||'Joueur';
+      targetOptions.appendChild(option);
+    });
+  }
+
   gamePlayers.forEach(p=>{
     const line=document.createElement('div');
     line.className='player-line'+(p.is_alive===false?' dead':'');
@@ -1092,7 +1223,11 @@ function renderPlayersList(){
     const state=document.createElement('span');
     state.textContent=p.is_alive===false?'Éliminé':'En vie';
 
-    line.append(name,state);
+    const playerId=p.id||p.player_id||p.game_player_id;
+    const idLabel=document.createElement('small');
+    idLabel.textContent=playerId?'ID : '+playerId:'';
+
+    line.append(name,state,idLabel);
     list.appendChild(line);
   });
 }
@@ -1127,7 +1262,7 @@ function renderCircle(){
 }
 
 async function gameAction(action){
-  const target=document.getElementById('targetPlayer').value.trim();
+  const target=document.getElementById('targetPlayer')?.value.trim()||'';
 
   const targetActions=[
     'wolf_kill',
@@ -1139,7 +1274,8 @@ async function gameAction(action){
     'pyro_oil',
     'black_wolf_mute',
     'cheater_reveal',
-    'raven_mark'
+    'raven_mark',
+    'hunter_shoot'
   ];
 
   const args={p_room_code:currentRoom};
@@ -1149,11 +1285,146 @@ async function gameAction(action){
     args.p_target_player_id=target;
   }
 
-  const {error}=await db.rpc(action,args);
+  const {error,data}=await db.rpc(action,args);
+  if(error)return alert(error.message);
+  if(data?.success===false)return alert(data.error||data.message||'Action refusée.');
+
+  alert(data?.message||'Action effectuée.');
+  await refreshGame();
+}
+
+async function setMayorCandidate(isCandidate){
+  const {error,data}=await db.rpc('set_mayor_candidate',{
+    p_room_code:currentRoom,
+    p_is_candidate:isCandidate
+  });
+  if(error)return alert(error.message);
+  if(data?.success===false)return alert(data.error||data.message||'Action refusée.');
+  alert(isCandidate?'Candidature enregistrée.':'Candidature retirée.');
+  await refreshGame();
+}
+
+async function closeMayorCandidates(){
+  if(!isHost)return alert('Action réservée au maître du jeu.');
+
+  const {error}=await db.rpc('close_mayor_candidates',{
+    p_room_code:currentRoom
+  });
   if(error)return alert(error.message);
 
-  alert('Action envoyée.');
+  const {error:prepareError}=await db.rpc('prepare_mayor_speeches',{
+    p_room_code:currentRoom
+  });
+  if(prepareError)return alert(prepareError.message);
+
+  const {error:advanceError}=await db.rpc('advance_mayor_speech',{
+    p_room_code:currentRoom
+  });
+  if(advanceError)return alert(advanceError.message);
+
   await refreshGame();
+}
+
+async function castMayorVote(){
+  const target=document.getElementById('mayorTarget').value.trim();
+  if(!target)return alert('Entrez l’identifiant du candidat.');
+
+  const {error,data}=await db.rpc('cast_mayor_vote',{
+    p_room_code:currentRoom,
+    p_target_player_id:target
+  });
+  if(error)return alert(error.message);
+  if(data?.success===false)return alert(data.error||data.message||'Vote refusé.');
+
+  alert('Vote pour le maire enregistré.');
+}
+
+async function finishMayorElection(){
+  if(!isHost)return alert('Action réservée au maître du jeu.');
+
+  const {error,data}=await db.rpc('finish_mayor_election',{
+    p_room_code:currentRoom
+  });
+  if(error)return alert(error.message);
+  if(data?.success===false)return alert(data.error||data.message||'Vote impossible.');
+
+  if(data?.tie===true){
+    const {error:prepareError}=await db.rpc('prepare_mayor_speeches',{
+      p_room_code:currentRoom
+    });
+    if(prepareError)return alert(prepareError.message);
+
+    const {error:advanceError}=await db.rpc('advance_mayor_speech',{
+      p_room_code:currentRoom
+    });
+    if(advanceError)return alert(advanceError.message);
+
+    alert('Égalité : les candidats concernés vont refaire leur discours.');
+  }else{
+    alert(data?.message||'Le maire a été élu.');
+  }
+
+  await refreshGame();
+}
+
+async function finishMayorSpeech(){
+  const {error,data}=await db.rpc('finish_mayor_speech',{
+    p_room_code:currentRoom
+  });
+  if(error)return alert(error.message);
+  if(data?.success===false)return alert(data.error||data.message||'Impossible de terminer le discours.');
+  alert('Discours terminé.');
+  await refreshGame();
+}
+
+async function chooseMayorSuccessor(){
+  const target=document.getElementById('successorTarget').value.trim();
+  if(!target)return alert('Entrez l’identifiant du successeur.');
+
+  const {error,data}=await db.rpc('choose_mayor_successor',{
+    p_room_code:currentRoom,
+    p_successor_id:target
+  });
+  if(error)return alert(error.message);
+  if(data?.success===false)return alert(data.error||data.message||'Successeur invalide.');
+  alert(data?.message||'Successeur enregistré.');
+}
+
+async function saveDiscussionOrder(){
+  const raw=document.getElementById('discussionOrderInput').value;
+  const ids=raw.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean);
+  if(!ids.length)return alert('Entrez les identifiants dans l’ordre souhaité.');
+
+  const {error,data}=await db.rpc('set_discussion_order',{
+    p_room_code:currentRoom,
+    p_player_ids:ids
+  });
+  if(error)return alert(error.message);
+  if(data?.success===false)return alert(data.error||data.message||'Ordre refusé.');
+  alert('Ordre de parole enregistré.');
+}
+
+async function controlMayorSpeech(){
+  if(!isHost||!currentRoom||!String(document.getElementById('phaseStatus').textContent).toLowerCase().includes('mayor')||mayorElectionStage!=='speeches')return;
+
+  const {data:status,error:statusError}=await db.rpc('get_mayor_speech_status',{
+    p_room_code:currentRoom
+  });
+  if(statusError||!status)return;
+  if(status.stage!=='speeches'){
+    await refreshGame();
+    return;
+  }
+
+  const current=status.current_speaker;
+  const endsAt=Date.parse(current?.ends_at||'');
+
+  if(!current || (Number.isFinite(endsAt)&&endsAt<=Date.now())){
+    const {error}=await db.rpc('advance_mayor_speech',{
+      p_room_code:currentRoom
+    });
+    if(!error)await refreshGame();
+  }
 }
 
 async function castVote(){
@@ -1214,8 +1485,61 @@ function startLobbySync(){
 }
 
 // Synchronisation de l'état du jeu.
+async function controlNightProgress(){
+  if(!isHost||!currentRoom||nightControllerBusy||!isNightPhase())return;
+
+  nightControllerBusy=true;
+  try{
+    const {data:status,error:statusError}=await db.rpc('get_night_turn_status',{
+      p_room_code:currentRoom
+    });
+
+    if(statusError||!status)return;
+
+    const active=status.active_turn;
+
+    if(active){
+      const endsAt=Date.parse(active.ends_at||'');
+      if(Number.isFinite(endsAt)&&endsAt<=Date.now()){
+        const {data:advance,error:advanceError}=await db.rpc('advance_night_turn',{
+          p_room_code:currentRoom
+        });
+
+        if(!advanceError&&advance?.finished){
+          const {error:resolveError}=await db.rpc('resolve_night',{
+            p_room_code:currentRoom
+          });
+          if(resolveError)console.warn('Résolution de nuit:',resolveError.message);
+          await refreshGame();
+        }
+      }
+    }else if(status.all_finished){
+      const {error:resolveError}=await db.rpc('resolve_night',{
+        p_room_code:currentRoom
+      });
+      if(!resolveError)await refreshGame();
+      else console.warn('Résolution de nuit:',resolveError.message);
+    }else{
+      const {data:advance,error:advanceError}=await db.rpc('advance_night_turn',{
+        p_room_code:currentRoom
+      });
+
+      if(!advanceError&&advance?.finished){
+        const {error:resolveError}=await db.rpc('resolve_night',{
+          p_room_code:currentRoom
+        });
+        if(resolveError)console.warn('Résolution de nuit:',resolveError.message);
+        await refreshGame();
+      }
+    }
+  }finally{
+    nightControllerBusy=false;
+  }
+}
+
 function startGameSync(){
   if(gameSyncTimer)clearInterval(gameSyncTimer);
+  if(nightControllerTimer)clearInterval(nightControllerTimer);
 
   gameSyncTimer=setInterval(async()=>{
     if(!currentRoom)return;
@@ -1227,6 +1551,18 @@ function startGameSync(){
       await refreshGame();
     }
   },3000);
+
+  nightControllerTimer=setInterval(async()=>{
+    if(!currentRoom)return;
+
+    const gameVisible=
+      !document.getElementById('gameScreen').classList.contains('hidden');
+
+    if(gameVisible){
+      await controlNightProgress();
+      await controlMayorSpeech();
+    }
+  },1000);
 }
 
 function stopSync(){
@@ -1237,6 +1573,10 @@ function stopSync(){
   if(gameSyncTimer){
     clearInterval(gameSyncTimer);
     gameSyncTimer=null;
+  }
+  if(nightControllerTimer){
+    clearInterval(nightControllerTimer);
+    nightControllerTimer=null;
   }
 }
 
