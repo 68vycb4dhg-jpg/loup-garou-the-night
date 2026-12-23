@@ -320,6 +320,21 @@ footer {
   .avatar {width:30px;height:30px}
   .tabs button {padding:8px 10px;font-size:10px}
 }
+
+/* Interactions dynamiques et sélection du premier orateur */
+.player{cursor:pointer;transition:transform .22s ease,filter .22s ease;}
+.player:hover{transform:translate(-50%,-50%) scale(1.12);filter:drop-shadow(0 0 12px #d6ad55);}
+.player.speaking-first .avatar{box-shadow:0 0 0 3px #f1d18b,0 0 24px #d6ad55;animation:pulseGold 1.2s infinite;}
+.player.selected-speaker{z-index:5;}
+.speech-popover{position:absolute;z-index:30;min-width:220px;padding:12px;background:#17130c;border:1px solid var(--gold);border-radius:12px;box-shadow:0 12px 35px #000e;transform:translate(-50%,8px);animation:popIn .18s ease-out;}
+.speech-popover strong{display:block;color:var(--gold-light);font:600 12px Cinzel,serif;margin-bottom:9px;}
+.speech-popover button{display:block;width:100%;margin:6px 0;text-align:left;}
+.speech-popover button.secondary{border-color:#8b713e;}
+#discussionSetupNotice{border:1px solid #80612c;padding:10px;border-radius:9px;background:#17130c;color:#f1d18b;font-size:12px;margin:10px 0;}
+.player-circle .center{pointer-events:none;}
+@keyframes pulseGold{50%{box-shadow:0 0 0 6px #d6ad5540,0 0 28px #d6ad55;}}
+@keyframes popIn{from{opacity:0;transform:translate(-50%,0) scale(.92)}to{opacity:1;transform:translate(-50%,8px) scale(1)}}
+
 </style>
 </head>
 
@@ -498,7 +513,7 @@ footer {
       <button onclick="openTab('powers',this)">Pouvoirs</button>
       <button onclick="openTab('votes',this)">Votes</button>
       <button onclick="openTab('micro',this)">Micro</button>
-      <button onclick="openTab('moderator',this)">Modérateur</button>
+      <button id="moderatorTabButton" class="hidden" onclick="openTab('moderator',this)">Modérateur</button>
     </div>
 
     <div id="tab-overview" class="tab-content active">
@@ -512,7 +527,7 @@ footer {
     <div id="tab-players" class="tab-content">
       <h3>Liste des joueurs</h3>
       <div id="gamePlayersList" class="players-list"></div>
-      <div class="action-card">
+      <div id="mayorSuccessorCard" class="action-card hidden">
         <h3>Succession du maire</h3>
         <label>ID du successeur choisi par le maire</label>
         <input id="successorTarget" list="playerTargetOptions" placeholder="ID d’un joueur vivant">
@@ -553,15 +568,17 @@ footer {
       <input id="voteTarget" list="playerTargetOptions" placeholder="ID du joueur à éliminer">
       <div class="actions">
         <button onclick="castVote()">Voter</button>
-        <button class="secondary" onclick="gameAction('open_elimination_vote')">Ouvrir le vote</button>
-        <button class="secondary" onclick="gameAction('close_elimination_vote')">Fermer le vote</button>
+        <button id="openVoteModeratorButton" class="secondary hidden" onclick="gameAction('open_elimination_vote')">Ouvrir le vote</button>
+        <button id="closeVoteModeratorButton" class="secondary hidden" onclick="gameAction('close_elimination_vote')">Fermer le vote</button>
       </div>
       <h3>Ordre de parole</h3>
-      <label>Ordre des joueurs (IDs séparés par des virgules, réservé au maire)</label>
-      <textarea id="discussionOrderInput" rows="3" placeholder="ID joueur 1, ID joueur 2, ID joueur 3"></textarea>
+      <div id="mayorDiscussionSetup" class="action-card hidden">
+        <h3>Définir l’ordre de parole</h3>
+        <div id="discussionSetupNotice">Clique sur l’avatar du premier joueur, puis choisis le sens de rotation.</div>
+        <div class="actions"><button class="secondary" onclick="cancelSpeakerSelection()">Annuler la sélection</button></div>
+      </div>
       <div class="actions">
-        <button class="secondary" onclick="saveDiscussionOrder()">Enregistrer l’ordre</button>
-        <button onclick="gameAction('start_next_speaker')">Prochain joueur</button>
+        <button class="secondary" onclick="gameAction('start_next_speaker')">Prochain joueur</button>
         <button class="secondary" onclick="gameAction('finish_my_speaking_turn')">Terminer mon discours</button>
       </div>
     </div>
@@ -624,6 +641,10 @@ let nightControllerBusy=false;
 let activeNightTurn=null;
 let pendingHunterShot=false;
 let mayorElectionStage=null;
+let currentMayorId=null;
+let isCurrentMayor=false;
+let selectedFirstSpeakerId=null;
+let discussionDirection=null;
 
 function showScreen(id){
   ['authScreen','homeScreen','lobbyScreen','gameScreen'].forEach(x=>
@@ -637,6 +658,7 @@ function message(text){
 }
 
 function openTab(name,button){
+  if(name==='moderator'&&!isHost)return;
   document.querySelectorAll('.tab-content').forEach(x=>x.classList.remove('active'));
   document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
   document.getElementById('tab-'+name).classList.add('active');
@@ -1141,6 +1163,14 @@ async function refreshGame(){
   gamePlayers=lobby?.players||lobby?.game_players||[];
   const gameHostFlag=lobby?.is_host??lobby?.game?.is_host;
   if(typeof gameHostFlag==='boolean')isHost=gameHostFlag;
+  currentMayorId=lobby?.mayor_id||lobby?.game?.mayor_id||lobby?.current_mayor_id||null;
+  isCurrentMayor=!!currentUser&&gamePlayers.some(p=>(p.user_id||p.profile_id)===currentUser.id&&(p.id||p.player_id||p.game_player_id)===currentMayorId);
+  document.getElementById('moderatorTabButton').classList.toggle('hidden',!isHost);
+  document.getElementById('openVoteModeratorButton').classList.toggle('hidden',!isHost);
+  document.getElementById('closeVoteModeratorButton').classList.toggle('hidden',!isHost);
+  document.getElementById('mayorSuccessorCard').classList.toggle('hidden',!isCurrentMayor);
+  document.getElementById('mayorDiscussionSetup').classList.toggle('hidden',!isCurrentMayor);
+  document.getElementById('tab-moderator').classList.toggle('hidden',!isHost);
   pendingHunterShot=(
     lobby?.pending_hunter_shot===true ||
     lobby?.game?.pending_hunter_shot===true
@@ -1232,6 +1262,44 @@ function renderPlayersList(){
   });
 }
 
+function cancelSpeakerSelection(){
+  selectedFirstSpeakerId=null;discussionDirection=null;
+  document.querySelectorAll('.speech-popover').forEach(x=>x.remove());
+  renderCircle();
+}
+function showSpeakerDirectionBubble(anchor,playerId,playerName){
+  if(!isCurrentMayor)return;
+  document.querySelectorAll('.speech-popover').forEach(x=>x.remove());
+  selectedFirstSpeakerId=playerId;renderCircle();
+  const freshAnchor=[...document.querySelectorAll('#playerCircle .player')].find(el=>el.dataset.playerId===String(playerId));
+  if(!freshAnchor)return;
+  const bubble=document.createElement('div');bubble.className='speech-popover';
+  bubble.innerHTML='<strong>Premier à parler : '+escapeHtml(playerName)+'</strong>';
+  const clockwise=document.createElement('button');clockwise.textContent='↻  Sens des aiguilles d’une montre';
+  clockwise.onclick=()=>saveCircularDiscussionOrder(playerId,1);
+  const counter=document.createElement('button');counter.className='secondary';counter.textContent='↺  Sens inverse des aiguilles';
+  counter.onclick=()=>saveCircularDiscussionOrder(playerId,-1);
+  bubble.append(clockwise,counter);freshAnchor.appendChild(bubble);
+}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function saveCircularDiscussionOrder(firstId,direction){
+  const alive=gamePlayers.filter(p=>p.is_alive!==false);
+  const firstIndex=alive.findIndex(p=>(p.id||p.player_id||p.game_player_id)===firstId);
+  if(firstIndex<0)return alert('Ce joueur n’est plus en vie.');
+  const ordered=[];
+  for(let n=0;n<alive.length;n++){
+    const index=(firstIndex+direction*n+alive.length*2)%alive.length;
+    const p=alive[index];ordered.push(p.id||p.player_id||p.game_player_id);
+  }
+  const {error,data}=await db.rpc('set_discussion_order',{p_room_code:currentRoom,p_player_ids:ordered});
+  if(error)return alert(error.message);
+  if(data?.success===false)return alert(data.error||data.message||'Ordre refusé.');
+  discussionDirection=direction;
+  document.querySelectorAll('.speech-popover').forEach(x=>x.remove());
+  document.getElementById('discussionSetupNotice').textContent='Ordre enregistré : '+(direction===1?'sens horaire':'sens antihoraire')+'. Premier joueur : '+(alive[firstIndex].username||alive[firstIndex].display_name||'Joueur')+'.';
+  renderCircle();alert('Ordre de parole enregistré pour tous les joueurs.');
+}
+
 function renderCircle(){
   const circle=document.getElementById('playerCircle');
   circle.querySelectorAll('.player').forEach(x=>x.remove());
@@ -1246,6 +1314,10 @@ function renderCircle(){
 
     const el=document.createElement('div');
     el.className='player'+(p.is_alive===false?' dead':'');
+    const playerId=p.id||p.player_id||p.game_player_id;
+    el.dataset.playerId=String(playerId||'');
+    if(playerId===selectedFirstSpeakerId)el.classList.add('speaking-first');
+    if(isCurrentMayor&&p.is_alive!==false)el.addEventListener('click',()=>showSpeakerDirectionBubble(el,playerId,p.username||p.display_name||'Joueur'));
     el.style.left=x+'%';
     el.style.top=y+'%';
 
