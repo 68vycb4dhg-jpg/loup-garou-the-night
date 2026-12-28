@@ -481,6 +481,110 @@ footer {
   padding:20px;
 }
 
+
+/* TRANSITIONS DES ÉCRANS */
+.screen-enter {
+  animation:screenEntrance .75s cubic-bezier(.16,1,.3,1) both;
+}
+
+@keyframes screenEntrance {
+  0% {
+    opacity:0;
+    transform:translateY(25px) scale(.98);
+    filter:brightness(.65);
+  }
+  65% {
+    opacity:1;
+    transform:translateY(-3px) scale(1.005);
+    filter:brightness(1.08);
+  }
+  100% {
+    opacity:1;
+    transform:translateY(0) scale(1);
+    filter:brightness(1);
+  }
+}
+
+/* Apparition des onglets */
+.tab-content.active {
+  animation:tabEntrance .45s cubic-bezier(.16,1,.3,1) both;
+}
+
+@keyframes tabEntrance {
+  from {
+    opacity:0;
+    transform:translateY(15px);
+    filter:blur(3px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+    filter:blur(0);
+  }
+}
+
+/* Reflet animé au survol des boutons */
+button:not(:disabled) {
+  position:relative;
+  overflow:hidden;
+}
+
+button:not(:disabled)::after {
+  content:"";
+  position:absolute;
+  top:0;
+  left:-120%;
+  width:70%;
+  height:100%;
+  background:linear-gradient(110deg,transparent,#ffffff55,transparent);
+  transform:skewX(-20deg);
+  transition:left .55s ease;
+  pointer-events:none;
+}
+
+button:not(:disabled):hover::after {
+  left:150%;
+}
+
+/* Animation du changement de phase */
+.phase-changing {
+  animation:phaseFlash .65s ease;
+}
+
+@keyframes phaseFlash {
+  0% {
+    opacity:.3;
+    transform:scale(.92);
+    text-shadow:0 0 0 transparent;
+  }
+  55% {
+    opacity:1;
+    transform:scale(1.12);
+    text-shadow:0 0 18px #d6ad55;
+  }
+  100% {
+    opacity:1;
+    transform:scale(1);
+    text-shadow:none;
+  }
+}
+
+/* Apparition du cercle des joueurs */
+.player-circle.circle-enter {
+  animation:circleEntrance 1.1s ease both;
+}
+
+@keyframes circleEntrance {
+  from {
+    opacity:0;
+    transform:scale(.85) rotate(-8deg);
+  }
+  to {
+    opacity:1;
+    transform:scale(1) rotate(0);
+  }
+}
+
 /* ANIMATIONS */
 
 @keyframes headerReveal {
@@ -875,18 +979,27 @@ let selectedFirstSpeakerId=null;
 let discussionDirection=null;
 
 function showScreen(id){
-  ['authScreen','homeScreen','lobbyScreen','gameScreen'].forEach(x=>{
+  const screenIds=['authScreen','homeScreen','lobbyScreen','gameScreen'];
+  const screen=document.getElementById(id);
+  if(!screen)return;
+
+  const alreadyVisible=!screen.classList.contains('hidden');
+
+  screenIds.forEach(x=>{
     const element=document.getElementById(x);
-    element.classList.add('hidden');
-    element.classList.remove('screen-enter');
+    if(element!==screen){
+      element.classList.add('hidden');
+      element.classList.remove('screen-enter');
+    }
   });
 
-  const screen=document.getElementById(id);
   screen.classList.remove('hidden');
 
-  // Redémarre l'animation à chaque changement d'écran.
-  void screen.offsetWidth;
-  screen.classList.add('screen-enter');
+  // Ne relance l'animation que lors d'un véritable changement d'écran.
+  if(!alreadyVisible){
+    void screen.offsetWidth;
+    screen.classList.add('screen-enter');
+  }
 }
 
 function message(text){
@@ -899,8 +1012,14 @@ function openTab(name,button){
   document.querySelectorAll('.tab-content').forEach(x=>x.classList.remove('active'));
   document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
 
-  document.getElementById('tab-'+name).classList.add('active');
+  const tab=document.getElementById('tab-'+name);
+  if(!tab||!button)return;
+
+  tab.classList.add('active');
   button.classList.add('active');
+
+  // Force le redémarrage de l'animation à chaque ouverture d'onglet.
+  void tab.offsetWidth;
 }
 
 function toggleAuth(){
@@ -1442,8 +1561,17 @@ async function refreshGame(){
   document.getElementById('finishMayorElectionButton')
     .classList.toggle('hidden',mayorElectionStage!=='voting');
 
-  document.getElementById('phaseStatus').textContent=phase;
+  const phaseElement=document.getElementById('phaseStatus');
+  const previousPhase=phaseElement.textContent;
+
+  phaseElement.textContent=phase;
   document.getElementById('dayStatus').textContent=day;
+
+  if(String(previousPhase)!==String(phase)){
+    phaseElement.classList.remove('phase-changing');
+    void phaseElement.offsetWidth;
+    phaseElement.classList.add('phase-changing');
+  }
 
   if(String(phase).toLowerCase().includes('night')||
      String(phase).toLowerCase().includes('nuit')){
@@ -1588,6 +1716,13 @@ function renderCircle(){
   circle.querySelectorAll('.player').forEach(x=>x.remove());
 
   const count=gamePlayers.length;
+  const rosterKey=gamePlayers.map(p=>p.id||p.player_id||p.game_player_id||p.username||'').join('|');
+  if(circle.dataset.rosterKey!==rosterKey){
+    circle.dataset.rosterKey=rosterKey;
+    circle.classList.remove('circle-enter');
+    void circle.offsetWidth;
+    circle.classList.add('circle-enter');
+  }
   if(!count)return;
 
   gamePlayers.forEach((p,i)=>{
