@@ -797,8 +797,15 @@ button:not(:disabled):hover::after {
     <div id="hostSettings" class="hidden">
       <h3>Paramètres du modérateur</h3>
       <div class="notice">Le mot secret du Loup-garou rouge sera configuré pendant la première nuit.</div>
+      <div id="manualRolePanel" class="action-card hidden">
+        <h3>Attribution manuelle des rôles</h3>
+        <p>Attribue un rôle à chaque joueur. Le lancement sera activé uniquement lorsque tous les joueurs auront un rôle.</p>
+        <div id="manualRoleStatus" class="notice">Chargement des attributions…</div>
+        <div id="manualRoleAssignments"></div>
+        <button class="secondary" onclick="loadManualRoleAssignments()">Actualiser les rôles</button>
+      </div>
       <div class="actions">
-        <button class="secondary" onclick="startGame()">Lancer la partie</button>
+        <button id="startGameButton" class="secondary" onclick="startGame()">Lancer la partie</button>
       </div>
     </div>
 
@@ -965,6 +972,7 @@ let isRegister=false;
 let isHost=false;
 let gamePlayers=[];
 let gameMode="automatic";
+let manualRoleDrafts={};
 let myRoleKey=null;
 let myRoleData=null;
 let isLoadingGame=false;
@@ -1171,7 +1179,121 @@ async function refreshLobby(){
 
   document.getElementById('hostSettings').classList.toggle('hidden',!isHost);
 
+  const manualMode = gameMode === 'moderator' ||
+    lobby?.role_distribution_mode === 'manual' ||
+    lobby?.game?.role_distribution_mode === 'manual';
+  document.getElementById('manualRolePanel').classList.toggle('hidden',!isHost||!manualMode);
+  if(isHost && manualMode) await loadManualRoleAssignments();
+  else document.getElementById('startGameButton').disabled = false;
+
   showScreen('lobbyScreen');
+}
+
+const manualRoleOptions = [
+  ['werewolf','Loup-garou'],
+  ['black_werewolf','Loup-garou noir'],
+  ['red_werewolf','Loup-garou rouge'],
+  ['white_werewolf','Loup-garou blanc'],
+  ['infecting_werewolf','Loup infecteur'],
+  ['seer','Voyante'],
+  ['witch','Sorcière'],
+  ['garant','Garant'],
+  ['hunter','Chasseur'],
+  ['raven','Corbeau'],
+  ['pyromaniac','Pyromane'],
+  ['cheater','Tricheur'],
+  ['villager','Villageois']
+];
+
+async function loadManualRoleAssignments(){
+  if(!currentRoom || !isHost) return;
+
+  const status = document.getElementById('manualRoleStatus');
+  const container = document.getElementById('manualRoleAssignments');
+  const startButton = document.getElementById('startGameButton');
+  status.textContent = 'Chargement des attributions…';
+
+  const {data,error} = await db.rpc('get_role_assignments',{
+    p_room_code: currentRoom
+  });
+
+  if(error){
+    status.textContent = 'Impossible de charger les rôles : ' + error.message;
+    startButton.disabled = true;
+    return;
+  }
+
+  const players = Array.isArray(data?.players) ? data.players : [];
+  container.innerHTML = '';
+
+  if(!players.length){
+    status.textContent = 'Aucun joueur trouvé dans cette salle.';
+    startButton.disabled = true;
+    return;
+  }
+
+  let assigned = 0;
+  players.forEach(player=>{
+    const row = document.createElement('div');
+    row.className = 'player-line';
+
+    const name = document.createElement('strong');
+    name.textContent = player.username || 'Joueur';
+    name.style.display = 'block';
+    name.style.marginBottom = '8px';
+
+    const select = document.createElement('select');
+    select.setAttribute('aria-label','Rôle de '+(player.username||'joueur'));
+
+    const empty = document.createElement('option');
+    empty.value = '';
+    empty.textContent = 'Choisir un rôle';
+    select.appendChild(empty);
+
+    manualRoleOptions.forEach(([value,label])=>{
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = label;
+      select.appendChild(option);
+    });
+
+    const savedRole = player.role || '';
+    select.value = Object.prototype.hasOwnProperty.call(manualRoleDrafts,player.player_id)
+      ? manualRoleDrafts[player.player_id] : savedRole;
+    if(savedRole) assigned++;
+    select.addEventListener('change',()=>{
+      manualRoleDrafts[player.player_id]=select.value;
+    });
+
+    const save = document.createElement('button');
+    save.type = 'button';
+    save.className = 'secondary';
+    save.textContent = 'Enregistrer';
+    save.style.marginTop = '8px';
+    save.onclick = async()=>{
+      if(!select.value) return alert('Choisis un rôle pour '+(player.username||'ce joueur')+'.');
+      save.disabled = true;
+      const {error:saveError} = await db.rpc('assign_player_role',{
+        p_room_code: currentRoom,
+        p_player_id: player.player_id,
+        p_role: select.value
+      });
+      save.disabled = false;
+      if(saveError) return alert('Erreur d’attribution : '+saveError.message);
+      delete manualRoleDrafts[player.player_id];
+      await loadManualRoleAssignments();
+    };
+
+    row.appendChild(name);
+    row.appendChild(select);
+    row.appendChild(save);
+    container.appendChild(row);
+  });
+
+  const missing = players.length - assigned;
+  status.textContent = assigned+' / '+players.length+' joueur(s) ont un rôle attribué.'+
+    (missing ? ' Il en reste '+missing+'.' : ' Tous les rôles sont attribués.');
+  startButton.disabled = missing > 0;
 }
 
 async function saveRedWordFromGame(){
@@ -1194,12 +1316,26 @@ async function saveRedWordFromGame(){
 async function startGame(){
   if(!isHost)return alert('Seul l’hôte peut lancer la partie.');
 
+  if(gameMode === 'moderator'){
+    const {data:assignments,error:assignmentError}=await db.rpc('get_role_assignments',{
+      p_room_code:currentRoom
+    });
+    if(assignmentError)return alert('Vérification des rôles impossible : '+assignmentError.message);
+
+    const assignedPlayers=Array.isArray(assignments?.players)?assignments.players:[];
+    const missing=assignedPlayers.filter(player=>!player.role);
+    if(!assignedPlayers.length)return alert('Aucun joueur trouvé dans cette salle.');
+    if(missing.length){
+      await loadManualRoleAssignments();
+      return alert('Attribue un rôle à chaque joueur avant de lancer la partie.');
+    }
+  }
+
   const {error}=await db.rpc('start_game',{
     p_room_code:currentRoom
   });
 
   if(error)return alert(error.message);
-
   await loadGame();
 }
 
