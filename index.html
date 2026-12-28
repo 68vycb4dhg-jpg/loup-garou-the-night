@@ -890,17 +890,19 @@ button:not(:disabled):hover::after {
         <div id="mayorVoteActions" class="actions hidden">
           <label>ID du candidat choisi</label>
           <input id="mayorTarget" list="playerTargetOptions" placeholder="ID du candidat">
-          <button onclick="castMayorVote()">Voter pour le maire</button>
+          <button id="castMayorVoteButton" onclick="castMayorVote()">Voter pour le maire</button>
         </div>
       </div>
 
       <label>Identifiant du joueur ciblé</label>
       <input id="voteTarget" list="playerTargetOptions" placeholder="ID du joueur à éliminer">
       <div class="actions">
-        <button onclick="castVote()">Voter</button>
+        <button id="castEliminationVoteButton" onclick="castVote()">Voter</button>
         <button id="openVoteModeratorButton" class="secondary hidden" onclick="gameAction('open_elimination_vote')">Ouvrir le vote</button>
         <button id="closeVoteModeratorButton" class="secondary hidden" onclick="gameAction('close_elimination_vote')">Fermer le vote</button>
       </div>
+      <div id="eliminationTimerPanel" class="notice" aria-live="polite">En attente de la phase de vote.</div>
+      <div id="mayorTimerPanel" class="notice hidden" aria-live="polite">Élection du maire.</div>
 
       <h3>Ordre de parole</h3>
       <div id="mayorDiscussionSetup" class="action-card hidden">
@@ -973,6 +975,10 @@ let nightControllerBusy=false;
 let activeNightTurn=null;
 let pendingHunterShot=false;
 let mayorElectionStage=null;
+let currentGameData=null;
+let eliminationControllerBusy=false;
+let mayorControllerBusy=false;
+let lastEliminationCloseAttempt=0;
 let currentMayorId=null;
 let isCurrentMayor=false;
 let selectedFirstSpeakerId=null;
@@ -1128,6 +1134,7 @@ async function refreshLobby(){
 
   const lobby=Array.isArray(data)?data[0]:data;
   if(!lobby)return;
+  currentGameData=lobby?.game||lobby;
 
   gameMode=lobby?.game_mode||lobby?.game?.game_mode||gameMode;
 
@@ -1551,6 +1558,8 @@ async function refreshGame(){
 
   document.getElementById('mayorVoteActions')
     .classList.toggle('hidden',mayorElectionStage!=='voting');
+  const mayorVoteButton=document.getElementById('castMayorVoteButton');
+  if(mayorVoteButton&&mayorElectionStage!=='voting')mayorVoteButton.disabled=true;
 
   document.getElementById('mayorHostActions')
     .classList.toggle('hidden',!isHost||!String(phase).toLowerCase().includes('mayor'));
@@ -1560,6 +1569,12 @@ async function refreshGame(){
 
   document.getElementById('finishMayorElectionButton')
     .classList.toggle('hidden',mayorElectionStage!=='voting');
+
+  const isMayorPhase=String(phase).toLowerCase().includes('mayor');
+  document.getElementById('mayorTimerPanel').classList.toggle('hidden',!isMayorPhase);
+  document.getElementById('eliminationTimerPanel').classList.toggle(
+    'hidden',!(String(phase).toLowerCase()==='voting'||String(phase).toLowerCase().includes('vote'))
+  );
 
   const phaseElement=document.getElementById('phaseStatus');
   const previousPhase=phaseElement.textContent;
@@ -1807,19 +1822,6 @@ async function closeMayorCandidates(){
   });
 
   if(error)return alert(error.message);
-
-  const {error:prepareError}=await db.rpc('prepare_mayor_speeches',{
-    p_room_code:currentRoom
-  });
-
-  if(prepareError)return alert(prepareError.message);
-
-  const {error:advanceError}=await db.rpc('advance_mayor_speech',{
-    p_room_code:currentRoom
-  });
-
-  if(advanceError)return alert(advanceError.message);
-
   await refreshGame();
 }
 
@@ -1838,35 +1840,25 @@ async function castMayorVote(){
   alert('Vote pour le maire enregistré.');
 }
 
-async function finishMayorElection(){
-  if(!isHost)return alert('Action réservée au maître du jeu.');
+async function finishMayorElection(silent=false){
+  if(!isHost)return;
 
   const {error,data}=await db.rpc('finish_mayor_election',{
     p_room_code:currentRoom
   });
 
-  if(error)return alert(error.message);
-  if(data?.success===false)return alert(data.error||data.message||'Vote impossible.');
-
-  if(data?.tie===true){
-    const {error:prepareError}=await db.rpc('prepare_mayor_speeches',{
-      p_room_code:currentRoom
-    });
-
-    if(prepareError)return alert(prepareError.message);
-
-    const {error:advanceError}=await db.rpc('advance_mayor_speech',{
-      p_room_code:currentRoom
-    });
-
-    if(advanceError)return alert(advanceError.message);
-
-    alert('Égalité : les candidats concernés vont refaire leur discours.');
-  }else{
-    alert(data?.message||'Le maire a été élu.');
+  if(error){
+    if(!silent)alert(error.message);
+    return false;
+  }
+  if(data?.success===false){
+    if(!silent)alert(data.error||data.message||'Vote impossible.');
+    return false;
   }
 
+  if(!silent)alert(data?.message||'Élection du maire terminée.');
   await refreshGame();
+  return true;
 }
 
 async function finishMayorSpeech(){
@@ -1945,14 +1937,186 @@ async function castVote(){
   const target=document.getElementById('voteTarget').value.trim();
   if(!target)return alert('Entrez un identifiant.');
 
-  const {error}=await db.rpc('cast_elimination_vote',{
-    p_room_code:currentRoom,
-    p_target_player_id:target
-  });
+  const button=document.getElementById('castEliminationVoteButton');
+  button.disabled=true;
+  try{
+    const {error,data}=await db.rpc('cast_elimination_vote',{
+      p_room_code:currentRoom,
+      p_target_player_id:target
+    });
 
-  if(error)return alert(error.message);
+    if(error)return alert(error.message);
+    if(data?.success===false)return alert(data.error||data.message||'Vote refusé.');
 
-  alert('Vote enregistré.');
+    document.getElementById('voteTarget').value='';
+    document.getElementById('eliminationTimerPanel').textContent='Vote enregistré. Le joueur suivant va voter.';
+    await refreshGame();
+  }finally{
+    button.disabled=false;
+  }
+}
+
+function gameStorageGet(key){
+  try{return localStorage.getItem(key);}catch(_){return null;}
+}
+function gameStorageSet(key,value){
+  try{localStorage.setItem(key,value);}catch(_){}
+}
+
+function gamePhaseIsVoting(){
+  return String(currentGameData?.phase||'').toLowerCase()==='voting';
+}
+
+function eliminationTurnKey(day,round){
+  return 'lgtn-elimination-turns:'+currentRoom+':'+day+':'+round;
+}
+
+async function controlEliminationProgress(){
+  if(!currentRoom||!gamePhaseIsVoting()||eliminationControllerBusy)return;
+  eliminationControllerBusy=true;
+  try{
+    const game=currentGameData||{};
+    const day=Number(game.day_number||1);
+    const round=Number(game.elimination_vote_round||1);
+    const tieStage=game.elimination_tie_stage||null;
+    const panel=document.getElementById('eliminationTimerPanel');
+
+    if(round===2&&tieStage==='speeches'){
+      const {data:status,error}=await db.rpc('get_elimination_speech_status',{p_room_code:currentRoom});
+      if(error){panel.textContent='Discours : '+error.message;return;}
+      if(status?.speaker_id){
+        panel.textContent='Discours '+(status.position||'')+' — '+(status.speaker_name||'Joueur')+
+          ' : '+Number(status.remaining_seconds||0)+' seconde(s) restante(s).';
+        if(isHost&&Number(status.remaining_seconds)<=0){
+          const {data:advance,error:advanceError}=await db.rpc('advance_elimination_speech',{p_room_code:currentRoom});
+          if(advanceError){console.warn('Discours:',advanceError.message);return;}
+          if(advance?.status==='second_vote'){
+            const {error:startError}=await db.rpc('start_elimination_vote_turns',{p_room_code:currentRoom});
+            if(startError)console.warn('Démarrage deuxième vote:',startError.message);
+            else gameStorageSet(eliminationTurnKey(day,2),'started');
+          }
+          await refreshGame();
+        }
+      }else{
+        panel.textContent='Fin des discours. Préparation du deuxième vote…';
+      }
+      return;
+    }
+
+    const secondVoteReady=round===2&&tieStage==='second_vote';
+    const firstVoteReady=round===1;
+    if(!firstVoteReady&&!secondVoteReady)return;
+
+    const key=eliminationTurnKey(day,round);
+    if(isHost&&!gameStorageGet(key)){
+      const {error:startError}=await db.rpc('start_elimination_vote_turns',{p_room_code:currentRoom});
+      if(startError){panel.textContent='Impossible de démarrer les tours : '+startError.message;return;}
+      gameStorageSet(key,'started');
+      await refreshGame();
+      return;
+    }
+
+    const {data:status,error}=await db.rpc('get_elimination_vote_turn_status',{p_room_code:currentRoom});
+    if(error){panel.textContent='Vote : '+error.message;return;}
+
+    const eliminationVoteButton=document.getElementById('castEliminationVoteButton');
+    if(eliminationVoteButton)eliminationVoteButton.disabled=!status?.is_my_turn;
+    if(status?.voter_id){
+      panel.textContent=(round===2?'Deuxième vote — ':'Vote d’élimination — ')+
+        'À '+(status.voter_name||'un joueur')+' de voter ('+
+        Number(status.remaining_seconds||0)+' s).';
+    }else if(status?.all_turns_finished){
+      panel.textContent='Tous les tours de vote sont terminés. Clôture en cours…';
+    }else{
+      panel.textContent='En attente du démarrage des tours de vote.';
+    }
+
+    if(isHost&&status?.all_turns_finished){
+      const closeKey='lgtn-elimination-closed:'+currentRoom+':'+day+':'+round;
+      const now=Date.now();
+      if(!gameStorageGet(closeKey)&&now-lastEliminationCloseAttempt>2500){
+        lastEliminationCloseAttempt=now;
+        const {error:closeError}=await db.rpc('close_elimination_vote',{p_room_code:currentRoom});
+        if(closeError){
+          console.warn('Clôture du vote:',closeError.message);
+          panel.textContent='Clôture du vote : '+closeError.message;
+        }else{
+          gameStorageSet(closeKey,'closed');
+          await refreshGame();
+        }
+      }
+    }
+  }finally{
+    eliminationControllerBusy=false;
+  }
+}
+
+async function controlMayorProgress(){
+  if(!currentRoom||!String(currentGameData?.phase||'').toLowerCase().includes('mayor')||mayorControllerBusy)return;
+  mayorControllerBusy=true;
+  try{
+    const game=currentGameData||{};
+    const panel=document.getElementById('mayorTimerPanel');
+
+    if(mayorElectionStage==='candidates'){
+      const started=game.mayor_candidates_started_at;
+      if(started){
+        const elapsed=Math.max(0,Math.floor((Date.now()-Date.parse(started))/1000));
+        const remaining=Math.max(0,60-elapsed);
+        panel.textContent='Candidatures : '+remaining+' seconde(s) restante(s).';
+        if(isHost&&remaining===0){
+          const key='lgtn-mayor-candidates-closed:'+currentRoom;
+          if(!gameStorageGet(key)){
+            const {error}=await db.rpc('close_mayor_candidates',{p_room_code:currentRoom});
+            if(!error){gameStorageSet(key,'closed');await refreshGame();}
+            else console.warn('Clôture candidatures:',error.message);
+          }
+        }
+      }else{
+        panel.textContent='Phase des candidatures : 60 secondes.';
+      }
+      return;
+    }
+
+    if(mayorElectionStage==='speeches'){
+      const {data:status,error}=await db.rpc('get_mayor_speech_status',{p_room_code:currentRoom});
+      if(error||!status)return;
+      const speaker=status.current_speaker;
+      if(speaker){
+        const left=Math.max(0,Math.ceil((Date.parse(speaker.ends_at||'')-Date.now())/1000));
+        panel.textContent='Discours du candidat '+(speaker.username||speaker.name||'')+' : '+left+' seconde(s).';
+        if(isHost&&left===0){
+          const {error:advanceError}=await db.rpc('advance_mayor_speech',{p_room_code:currentRoom});
+          if(!advanceError)await refreshGame();
+        }
+      }else{
+        panel.textContent='Préparation du vote du maire…';
+      }
+      return;
+    }
+
+    if(mayorElectionStage==='voting'){
+      const {data:status,error}=await db.rpc('get_mayor_vote_status',{p_room_code:currentRoom});
+      if(error){panel.textContent='Vote du maire : '+error.message;return;}
+      if(status?.all_turns_finished){
+        panel.textContent='Tous les votes du maire sont terminés. Résultat en cours…';
+        if(isHost){
+          const key='lgtn-mayor-election-finished:'+currentRoom+':'+(game.mayor_election_round||1);
+          if(!gameStorageGet(key)){
+            const done=await finishMayorElection(true);
+            if(done)gameStorageSet(key,'finished');
+          }
+        }
+      }else{
+        panel.textContent='Vote du maire — À '+(status.active_voter_name||status.voter_name||'un joueur')+
+          ' de voter : '+Number(status.remaining_seconds||0)+' seconde(s).';
+      }
+      const mayorVoteButton=document.getElementById('castMayorVoteButton');
+      if(mayorVoteButton)mayorVoteButton.disabled=!status?.is_my_turn;
+    }
+  }finally{
+    mayorControllerBusy=false;
+  }
 }
 
 async function leaveRoom(){
@@ -2075,7 +2239,8 @@ function startGameSync(){
 
     if(gameVisible){
       await controlNightProgress();
-      await controlMayorSpeech();
+      await controlMayorProgress();
+      await controlEliminationProgress();
     }
   },1000);
 }
@@ -2095,6 +2260,8 @@ function stopSync(){
     clearInterval(nightControllerTimer);
     nightControllerTimer=null;
   }
+  eliminationControllerBusy=false;
+  mayorControllerBusy=false;
 }
 
 db.auth.onAuthStateChange((_event,session)=>{
