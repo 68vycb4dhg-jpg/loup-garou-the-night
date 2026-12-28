@@ -978,6 +978,7 @@ let mayorElectionStage=null;
 let currentGameData=null;
 let eliminationControllerBusy=false;
 let mayorControllerBusy=false;
+let lastMayorCandidatesCloseAttempt=0;
 let lastEliminationCloseAttempt=0;
 let currentMayorId=null;
 let isCurrentMayor=false;
@@ -1508,8 +1509,9 @@ async function refreshGame(){
   const lobby=Array.isArray(data)?data[0]:data;
   if(!lobby)return;
 
-  // Toujours synchroniser les données du jeu utilisées par les contrôleurs.
-  currentGameData=lobby?.game||lobby;
+  // Fusionner les deux formats possibles de get_game_lobby : certains champs
+  // sont à la racine, tandis que les autres sont dans lobby.game.
+  currentGameData={...lobby,...(lobby?.game&&typeof lobby.game==='object'?lobby.game:{})};
 
   gameMode=lobby?.game_mode||lobby?.game?.game_mode||gameMode;
   gamePlayers=lobby?.players||lobby?.game_players||[];
@@ -1548,7 +1550,7 @@ async function refreshGame(){
   const phase=lobby?.phase||lobby?.game?.phase||'En cours';
   const day=lobby?.day_number||lobby?.game?.day_number||'1';
 
-  mayorElectionStage=lobby?.mayor_election_stage||lobby?.game?.mayor_election_stage||null;
+  mayorElectionStage=currentGameData?.mayor_election_stage||null;
 
   document.getElementById('mayorElectionPanel')
     .classList.toggle('hidden',!String(phase).toLowerCase().includes('mayor'));
@@ -2063,20 +2065,24 @@ async function controlMayorProgress(){
 
     if(mayorElectionStage==='candidates'){
       const started=game.mayor_candidates_started_at;
-      if(started){
-        const elapsed=Math.max(0,Math.floor((Date.now()-Date.parse(started))/1000));
+      const startedMs=started?Date.parse(started):NaN;
+      if(Number.isFinite(startedMs)){
+        const elapsed=Math.max(0,Math.floor((Date.now()-startedMs)/1000));
         const remaining=Math.max(0,60-elapsed);
         panel.textContent='Candidatures : '+remaining+' seconde(s) restante(s).';
-        if(isHost&&remaining===0){
-          const key='lgtn-mayor-candidates-closed:'+currentRoom;
-          if(!gameStorageGet(key)){
-            const {error}=await db.rpc('close_mayor_candidates',{p_room_code:currentRoom});
-            if(!error){gameStorageSet(key,'closed');await refreshGame();}
-            else console.warn('Clôture candidatures:',error.message);
-          }
+        const now=Date.now();
+        if(isHost&&remaining===0&&now-lastMayorCandidatesCloseAttempt>=3000){
+          lastMayorCandidatesCloseAttempt=now;
+          const {error}=await db.rpc('close_mayor_candidates',{p_room_code:currentRoom});
+          if(!error){await refreshGame();}
+          else console.warn('Clôture candidatures :',error.message);
         }
       }else{
-        panel.textContent='Phase des candidatures : 60 secondes.';
+        panel.textContent='Synchronisation du délai des candidatures…';
+        if(isHost&&Date.now()-lastMayorCandidatesCloseAttempt>=5000){
+          lastMayorCandidatesCloseAttempt=Date.now();
+          await refreshGame();
+        }
       }
       return;
     }
