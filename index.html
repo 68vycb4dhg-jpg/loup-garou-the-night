@@ -1508,6 +1508,9 @@ async function refreshGame(){
   const lobby=Array.isArray(data)?data[0]:data;
   if(!lobby)return;
 
+  // Toujours synchroniser les données du jeu utilisées par les contrôleurs.
+  currentGameData=lobby?.game||lobby;
+
   gameMode=lobby?.game_mode||lobby?.game?.game_mode||gameMode;
   gamePlayers=lobby?.players||lobby?.game_players||[];
 
