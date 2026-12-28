@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LOUP-GAROU — THE NIGHT</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
@@ -14,7 +14,9 @@
   --gold-light:#f1d18b;
   --muted:#b6aa96;
 }
-* { box-sizing:border-box }
+
+* {box-sizing:border-box}
+
 body {
   margin:0;
   min-height:100vh;
@@ -25,7 +27,9 @@ body {
   color:#eee8dc;
   font-family:Inter,sans-serif;
 }
+
 button,input,select {font:inherit}
+
 button {
   border:1px solid var(--gold);
   border-radius:8px;
@@ -35,18 +39,33 @@ button {
   font-size:11px;
   font-weight:700;
   cursor:pointer;
+  transition:transform .2s ease,box-shadow .25s ease,filter .2s ease;
 }
+
+button:not(:disabled):hover {
+  transform:translateY(-2px);
+  box-shadow:0 5px 18px #d6ad5540;
+  filter:brightness(1.12);
+}
+
+button:not(:disabled):active {
+  transform:scale(.96);
+}
+
 button.secondary {
   background:#171512;
   color:var(--gold-light);
   border-color:#66502c;
 }
+
 button.danger {
   background:#401c1c;
   color:#f2caca;
   border-color:#8b4545;
 }
-button:disabled {opacity:.4}
+
+button:disabled {opacity:.4;cursor:not-allowed}
+
 input,select {
   width:100%;
   padding:11px;
@@ -56,16 +75,27 @@ input,select {
   background:#090909;
   color:white;
   font-size:13px;
+  transition:border-color .25s ease,box-shadow .25s ease;
 }
+
+input:focus,select:focus {
+  outline:none;
+  border-color:var(--gold-light);
+  box-shadow:0 0 0 3px #d6ad5525;
+}
+
 label {
   display:block;
   color:var(--gold-light);
   font-size:11px;
 }
+
 header {
   text-align:center;
   padding:23px 10px 15px;
+  animation:headerReveal .8s ease both;
 }
+
 .logo {
   font-family:Cinzel,serif;
   color:var(--gold-light);
@@ -73,14 +103,18 @@ header {
   letter-spacing:3px;
   text-shadow:0 0 20px #d6ad5544;
 }
+
 .subtitle {
   font-size:10px;
   letter-spacing:5px;
   color:var(--muted);
   margin-top:7px;
 }
+
 main {width:min(96%,1000px);margin:auto;padding:8px 0 35px}
+
 .hidden {display:none!important}
+
 .panel {
   background:linear-gradient(145deg,#191713ed,#0b0b0bf2);
   border:1px solid #66502c;
@@ -88,11 +122,15 @@ main {width:min(96%,1000px);margin:auto;padding:8px 0 35px}
   padding:19px;
   margin-bottom:15px;
   box-shadow:0 8px 28px #0009;
+  animation:panelReveal .6s cubic-bezier(.2,.7,.2,1) both;
 }
+
 h2,h3 {font-family:Cinzel,serif;color:var(--gold-light)}
 h2 {font-size:19px;text-align:center;margin:0 0 18px}
 h3 {font-size:14px;margin:12px 0}
+
 p {font-size:12px;line-height:1.7;color:#c4bba9}
+
 .info {
   padding:11px;
   border:1px solid #594727;
@@ -102,6 +140,7 @@ p {font-size:12px;line-height:1.7;color:#c4bba9}
   font-size:12px;
   text-align:center;
 }
+
 .actions {
   display:flex;
   flex-wrap:wrap;
@@ -109,8 +148,11 @@ p {font-size:12px;line-height:1.7;color:#c4bba9}
   gap:12px;
   margin-top:13px;
 }
+
 .actions button {min-width:105px}
+
 .players-list {display:grid;gap:8px;margin-top:12px}
+
 .player-line {
   display:flex;
   justify-content:space-between;
@@ -121,7 +163,14 @@ p {font-size:12px;line-height:1.7;color:#c4bba9}
   padding:10px;
   border-radius:8px;
   font-size:12px;
+  transition:transform .25s ease,border-color .25s ease;
 }
+
+.player-line:hover {
+  transform:translateX(3px);
+  border-color:var(--gold);
+}
+
 .role-box {
   text-align:center;
   padding:13px;
@@ -129,12 +178,15 @@ p {font-size:12px;line-height:1.7;color:#c4bba9}
   border:1px solid var(--gold);
   border-radius:10px;
   margin:12px 0;
+  animation:roleGlow 3s ease-in-out infinite alternate;
 }
+
 .role-box strong {
   font-family:Cinzel;
   color:var(--gold-light);
   font-size:17px;
 }
+
 .topbar {
   display:flex;
   justify-content:space-between;
@@ -143,12 +195,14 @@ p {font-size:12px;line-height:1.7;color:#c4bba9}
   flex-wrap:wrap;
   margin-bottom:12px;
 }
+
 .tabs {
   display:flex;
   gap:7px;
   overflow-x:auto;
   padding:5px 1px 12px;
 }
+
 .tabs button {
   white-space:nowrap;
   min-width:auto;
@@ -156,12 +210,19 @@ p {font-size:12px;line-height:1.7;color:#c4bba9}
   color:var(--gold-light);
   border-color:#554326;
 }
+
 .tabs button.active {
   background:linear-gradient(135deg,#d6ad55,#98702e);
   color:#100d07;
+  box-shadow:0 0 16px #d6ad5540;
 }
+
 .tab-content {display:none}
-.tab-content.active {display:block}
+
+.tab-content.active {
+  display:block;
+  animation:tabReveal .35s ease both;
+}
 
 .game-background {
   position:relative;
@@ -174,7 +235,9 @@ p {font-size:12px;line-height:1.7;color:#c4bba9}
     url("8709C9F6-F90E-46DE-8164-BB171FFE4562.png") center/cover no-repeat,
     radial-gradient(circle,#3b2b17,#080808 75%);
   min-height:500px;
+  animation:gameReveal .8s ease both;
 }
+
 .game-background:before {
   content:"";
   position:absolute;
@@ -182,31 +245,43 @@ p {font-size:12px;line-height:1.7;color:#c4bba9}
   background:linear-gradient(180deg,#0004,#0009);
   pointer-events:none;
 }
+
 .game-content {position:relative;z-index:1}
+
 .status-grid {
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:8px;
   margin-bottom:14px;
 }
+
 .status-card {
   padding:10px 5px;
   text-align:center;
   border:1px solid #765c31;
   border-radius:9px;
   background:#090909c9;
+  transition:transform .25s ease,border-color .25s ease;
 }
+
+.status-card:hover {
+  transform:translateY(-3px);
+  border-color:var(--gold-light);
+}
+
 .status-card small {
   display:block;
   color:#c4bba9;
   font-size:9px;
 }
+
 .status-card strong {
   display:block;
   color:var(--gold-light);
   font-size:12px;
   margin-top:5px;
 }
+
 .player-circle {
   position:relative;
   width:min(100%,390px);
@@ -217,6 +292,7 @@ p {font-size:12px;line-height:1.7;color:#c4bba9}
   background:radial-gradient(circle,#16110bd9 0%,#080808aa 48%,#08080855 72%);
   box-shadow:0 0 35px #000b,inset 0 0 30px #d6ad5522;
 }
+
 .center {
   position:absolute;
   left:50%;
@@ -225,13 +301,16 @@ p {font-size:12px;line-height:1.7;color:#c4bba9}
   text-align:center;
   color:var(--gold-light);
   font:14px Cinzel;
+  pointer-events:none;
 }
+
 .center small {
   display:block;
   font:9px Inter;
   color:#c7b38e;
   margin-top:6px;
 }
+
 .player {
   position:absolute;
   transform:translate(-50%,-50%);
@@ -239,7 +318,17 @@ p {font-size:12px;line-height:1.7;color:#c4bba9}
   text-align:center;
   font-size:9px;
   color:white;
+  cursor:pointer;
+  transition:transform .22s ease,filter .22s ease;
+  animation:avatarAppear .5s cubic-bezier(.2,.8,.2,1) both;
+  animation-delay:calc(var(--player-index,0) * 45ms);
 }
+
+.player:hover {
+  transform:translate(-50%,-50%) scale(1.12);
+  filter:drop-shadow(0 0 12px #d6ad55);
+}
+
 .avatar {
   width:35px;
   height:35px;
@@ -250,21 +339,46 @@ p {font-size:12px;line-height:1.7;color:#c4bba9}
   place-items:center;
   margin:0 auto 4px;
   color:var(--gold-light);
+  transition:box-shadow .25s ease;
 }
+
 .dead {opacity:.35;filter:grayscale(1)}
+
+.player.speaking-first .avatar {
+  box-shadow:0 0 0 3px #f1d18b,0 0 24px #d6ad55;
+  animation:pulseGold 1.2s infinite;
+}
+
+.player.active-turn .avatar {
+  animation:activeTurnPulse 1.4s ease-in-out infinite;
+}
+
+.player.selected-speaker {z-index:5}
+
 .section-grid {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:11px;
 }
+
 .action-card {
   border:1px solid #554326;
   border-radius:10px;
   padding:12px;
   background:#0b0b0be8;
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+  animation:cardReveal .4s ease both;
 }
+
+.action-card:hover {
+  transform:translateY(-3px);
+  border-color:var(--gold);
+  box-shadow:0 6px 18px #0008;
+}
+
 .action-card p {font-size:10px;margin:5px 0 10px}
 .action-card button {width:100%}
+
 .notice {
   padding:12px;
   border-left:3px solid var(--gold);
@@ -273,19 +387,26 @@ p {font-size:12px;line-height:1.7;color:#c4bba9}
   font-size:11px;
   line-height:1.6;
   margin:10px 0;
+  animation:noticeReveal .4s ease both;
 }
+
 .guide-intro {
   text-align:center;
   color:var(--muted);
   margin-bottom:16px;
 }
+
 .guide-section {
   border:1px solid #554326;
   border-radius:9px;
   background:#0b0b0be8;
   margin:9px 0;
   overflow:hidden;
+  transition:border-color .25s ease;
 }
+
+.guide-section[open] {border-color:var(--gold)}
+
 .guide-section summary {
   cursor:pointer;
   padding:13px;
@@ -294,10 +415,18 @@ p {font-size:12px;line-height:1.7;color:#c4bba9}
   font-size:12px;
   font-weight:700;
 }
+
 .guide-section summary::marker {color:var(--gold)}
+
 .guide-content {padding:0 13px 12px}
 .guide-content p {margin:7px 0}
+
+.guide-section[open] .guide-content {
+  animation:guideReveal .3s ease both;
+}
+
 .guide-role {color:var(--gold-light);font-weight:700}
+
 #redWolfSettings {
   border:1px solid var(--gold);
   border-radius:10px;
@@ -305,12 +434,114 @@ p {font-size:12px;line-height:1.7;color:#c4bba9}
   padding:13px;
   margin-top:14px;
 }
+
+#discussionSetupNotice {
+  border:1px solid #80612c;
+  padding:10px;
+  border-radius:9px;
+  background:#17130c;
+  color:#f1d18b;
+  font-size:12px;
+  margin:10px 0;
+}
+
+.speech-popover {
+  position:absolute;
+  z-index:30;
+  min-width:220px;
+  padding:12px;
+  background:#17130c;
+  border:1px solid var(--gold);
+  border-radius:12px;
+  box-shadow:0 12px 35px #000e;
+  transform:translate(-50%,8px);
+  animation:popIn .18s ease-out;
+}
+
+.speech-popover strong {
+  display:block;
+  color:var(--gold-light);
+  font:600 12px Cinzel,serif;
+  margin-bottom:9px;
+}
+
+.speech-popover button {
+  display:block;
+  width:100%;
+  margin:6px 0;
+  text-align:left;
+}
+
+.speech-popover button.secondary {border-color:#8b713e}
+
 footer {
   text-align:center;
   color:#71654e;
   font-size:10px;
   padding:20px;
 }
+
+/* ANIMATIONS */
+
+@keyframes headerReveal {
+  from {opacity:0;transform:translateY(-12px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+@keyframes panelReveal {
+  from {opacity:0;transform:translateY(18px) scale(.985)}
+  to {opacity:1;transform:translateY(0) scale(1)}
+}
+
+@keyframes tabReveal {
+  from {opacity:0;transform:translateY(9px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+@keyframes gameReveal {
+  from {opacity:.65;filter:brightness(.65)}
+  to {opacity:1;filter:brightness(1)}
+}
+
+@keyframes avatarAppear {
+  from {opacity:0;transform:translate(-50%,-42%) scale(.65)}
+  to {opacity:1;transform:translate(-50%,-50%) scale(1)}
+}
+
+@keyframes roleGlow {
+  from {box-shadow:0 0 8px #d6ad5510}
+  to {box-shadow:0 0 24px #d6ad5545}
+}
+
+@keyframes pulseGold {
+  50% {box-shadow:0 0 0 6px #d6ad5540,0 0 28px #d6ad55}
+}
+
+@keyframes activeTurnPulse {
+  0%,100% {box-shadow:0 0 0 0 #d6ad5500}
+  50% {box-shadow:0 0 0 7px #d6ad5540,0 0 25px #d6ad55}
+}
+
+@keyframes cardReveal {
+  from {opacity:0;transform:translateY(8px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+@keyframes noticeReveal {
+  from {opacity:0;transform:translateX(-8px)}
+  to {opacity:1;transform:translateX(0)}
+}
+
+@keyframes guideReveal {
+  from {opacity:0;transform:translateY(-5px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+@keyframes popIn {
+  from {opacity:0;transform:translate(-50%,0) scale(.92)}
+  to {opacity:1;transform:translate(-50%,8px) scale(1)}
+}
+
 @media(max-width:600px) {
   main {width:94%}
   .panel {padding:15px 12px}
@@ -321,20 +552,15 @@ footer {
   .tabs button {padding:8px 10px;font-size:10px}
 }
 
-/* Interactions dynamiques et sélection du premier orateur */
-.player{cursor:pointer;transition:transform .22s ease,filter .22s ease;}
-.player:hover{transform:translate(-50%,-50%) scale(1.12);filter:drop-shadow(0 0 12px #d6ad55);}
-.player.speaking-first .avatar{box-shadow:0 0 0 3px #f1d18b,0 0 24px #d6ad55;animation:pulseGold 1.2s infinite;}
-.player.selected-speaker{z-index:5;}
-.speech-popover{position:absolute;z-index:30;min-width:220px;padding:12px;background:#17130c;border:1px solid var(--gold);border-radius:12px;box-shadow:0 12px 35px #000e;transform:translate(-50%,8px);animation:popIn .18s ease-out;}
-.speech-popover strong{display:block;color:var(--gold-light);font:600 12px Cinzel,serif;margin-bottom:9px;}
-.speech-popover button{display:block;width:100%;margin:6px 0;text-align:left;}
-.speech-popover button.secondary{border-color:#8b713e;}
-#discussionSetupNotice{border:1px solid #80612c;padding:10px;border-radius:9px;background:#17130c;color:#f1d18b;font-size:12px;margin:10px 0;}
-.player-circle .center{pointer-events:none;}
-@keyframes pulseGold{50%{box-shadow:0 0 0 6px #d6ad5540,0 0 28px #d6ad55;}}
-@keyframes popIn{from{opacity:0;transform:translate(-50%,0) scale(.92)}to{opacity:1;transform:translate(-50%,8px) scale(1)}}
-
+/* Accessibilité */
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+}
 </style>
 </head>
 
@@ -571,12 +797,14 @@ footer {
         <button id="openVoteModeratorButton" class="secondary hidden" onclick="gameAction('open_elimination_vote')">Ouvrir le vote</button>
         <button id="closeVoteModeratorButton" class="secondary hidden" onclick="gameAction('close_elimination_vote')">Fermer le vote</button>
       </div>
+
       <h3>Ordre de parole</h3>
       <div id="mayorDiscussionSetup" class="action-card hidden">
         <h3>Définir l’ordre de parole</h3>
         <div id="discussionSetupNotice">Clique sur l’avatar du premier joueur, puis choisis le sens de rotation.</div>
         <div class="actions"><button class="secondary" onclick="cancelSpeakerSelection()">Annuler la sélection</button></div>
       </div>
+
       <div class="actions">
         <button class="secondary" onclick="gameAction('start_next_speaker')">Prochain joueur</button>
         <button class="secondary" onclick="gameAction('finish_my_speaking_turn')">Terminer mon discours</button>
@@ -647,10 +875,18 @@ let selectedFirstSpeakerId=null;
 let discussionDirection=null;
 
 function showScreen(id){
-  ['authScreen','homeScreen','lobbyScreen','gameScreen'].forEach(x=>
-    document.getElementById(x).classList.add('hidden')
-  );
-  document.getElementById(id).classList.remove('hidden');
+  ['authScreen','homeScreen','lobbyScreen','gameScreen'].forEach(x=>{
+    const element=document.getElementById(x);
+    element.classList.add('hidden');
+    element.classList.remove('screen-enter');
+  });
+
+  const screen=document.getElementById(id);
+  screen.classList.remove('hidden');
+
+  // Redémarre l'animation à chaque changement d'écran.
+  void screen.offsetWidth;
+  screen.classList.add('screen-enter');
 }
 
 function message(text){
@@ -659,8 +895,10 @@ function message(text){
 
 function openTab(name,button){
   if(name==='moderator'&&!isHost)return;
+
   document.querySelectorAll('.tab-content').forEach(x=>x.classList.remove('active'));
   document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
+
   document.getElementById('tab-'+name).classList.add('active');
   button.classList.add('active');
 }
@@ -702,8 +940,10 @@ async function authenticate(){
 
 async function enterHome(){
   if(!currentUser)return;
+
   document.getElementById('welcomeName').textContent=
     currentUser.user_metadata?.username||currentUser.email;
+
   showScreen('homeScreen');
   await restoreRoom();
 }
@@ -713,6 +953,7 @@ async function restoreRoom(){
   if(error||!data)return;
 
   const room=Array.isArray(data)?data[0]:data;
+
   if(room?.room_code){
     currentRoom=room.room_code;
     await refreshLobby();
@@ -770,10 +1011,10 @@ async function refreshLobby(){
   if(!lobby)return;
 
   gameMode=lobby?.game_mode||lobby?.game?.game_mode||gameMode;
+
   const lobbyHostFlag=lobby?.is_host??lobby?.game?.is_host;
   if(typeof lobbyHostFlag==='boolean')isHost=lobbyHostFlag;
 
-  // Si la partie a commencé, chaque joueur rejoint automatiquement le jeu.
   if(getLobbyStatus(lobby)==='playing'){
     if(!isLoadingGame)await loadGame();
     return;
@@ -787,24 +1028,21 @@ async function refreshLobby(){
   const host=lobby?.host||{};
   const hostName=host.username||host.display_name||'Hôte';
 
-  document.getElementById('lobbyHost').textContent=
-    'Hôte : '+hostName;
-
-  document.getElementById('lobbyCount').textContent=
-    players.length+' joueur(s) dans la partie';
+  document.getElementById('lobbyHost').textContent='Hôte : '+hostName;
+  document.getElementById('lobbyCount').textContent=players.length+' joueur(s) dans la partie';
 
   const list=document.getElementById('lobbyPlayers');
   list.innerHTML='';
 
-  players.forEach(p=>{
+  players.forEach((p,i)=>{
     const line=document.createElement('div');
     line.className='player-line';
+    line.style.animationDelay=(i*45)+'ms';
     line.textContent=p.username||p.display_name||'Joueur';
     list.appendChild(line);
   });
 
-  document.getElementById('hostSettings')
-    .classList.toggle('hidden',!isHost);
+  document.getElementById('hostSettings').classList.toggle('hidden',!isHost);
 
   showScreen('lobbyScreen');
 }
@@ -835,7 +1073,6 @@ async function startGame(){
 
   if(error)return alert(error.message);
 
-  // L'hôte rejoint également l'écran de jeu.
   await loadGame();
 }
 
@@ -865,8 +1102,6 @@ const roleNames={
   villager:'Villageois'
 };
 
-// Les cartes affichées sont exclusivement celles du rôle personnel.
-// Les noms RPC ci-dessous reprennent les actions déjà présentes dans l'interface.
 const rolePowerMap={
   werewolf:[
     {title:'Attaque collective',description:'Participer à l’attaque commune des loups.',action:'wolf_kill',target:true,turnAction:'wolf_kill'},
@@ -920,9 +1155,7 @@ const rolePowerMap={
 };
 
 function getCurrentPhase(){
-  return String(
-    document.getElementById('phaseStatus').textContent||''
-  ).toLowerCase();
+  return String(document.getElementById('phaseStatus').textContent||'').toLowerCase();
 }
 
 function isNightPhase(){
@@ -932,8 +1165,7 @@ function isNightPhase(){
 
 function isDayPhase(){
   const phase=getCurrentPhase();
-  return phase.includes('day')||phase.includes('jour')||
-    phase.includes('vote')||phase.includes('maire');
+  return phase.includes('day')||phase.includes('jour')||phase.includes('vote')||phase.includes('maire');
 }
 
 function isFirstNight(){
@@ -947,15 +1179,12 @@ function isSecondNightOrLater(){
 }
 
 function getMyPlayer(){
-  return gamePlayers.find(p=>
-    p.user_id===currentUser?.id ||
-    p.player_id===currentUser?.id
-  );
+  return gamePlayers.find(p=>p.user_id===currentUser?.id||p.player_id===currentUser?.id);
 }
 
 function isMyPlayerAlive(){
   const player=getMyPlayer();
-  return !!player && player.is_alive!==false;
+  return !!player&&player.is_alive!==false;
 }
 
 function renderMyPowers(){
@@ -977,9 +1206,8 @@ function renderMyPowers(){
   const myPlayer=getMyPlayer();
   const powers=[...(rolePowerMap[myRoleKey]||[])];
 
-  // Un villageois infecté conserve son rôle et rejoint aussi l'attaque collective.
-  if(myPlayer?.is_infected===true &&
-     !['werewolf','wolf','black_werewolf','red_werewolf','white_werewolf','infecting_werewolf'].includes(myRoleKey)){
+  if(myPlayer?.is_infected===true&&
+    !['werewolf','wolf','black_werewolf','red_werewolf','white_werewolf','infecting_werewolf'].includes(myRoleKey)){
     powers.unshift({
       title:'Attaque collective des loups',
       description:'Vous conservez votre rôle, mais participez aussi à l’attaque collective.',
@@ -996,18 +1224,18 @@ function renderMyPowers(){
 
   let visibleCount=0;
 
-  powers.forEach(power=>{
+  powers.forEach((power,i)=>{
     if(power.secondNight&&!isSecondNightOrLater())return;
     if(power.dayOnly&&!isDayPhase())return;
     if(power.requiresHunterShot&&!pendingHunterShot)return;
 
     if(power.turnAction){
-      if(!activeNightTurn?.active ||
-         activeNightTurn.action!==power.turnAction)return;
+      if(!activeNightTurn?.active||activeNightTurn.action!==power.turnAction)return;
     }
 
     const card=document.createElement('div');
     card.className='action-card';
+    card.style.animationDelay=(i*70)+'ms';
 
     const title=document.createElement('h3');
     title.textContent=power.title;
@@ -1061,9 +1289,7 @@ async function executePower(power){
     });
   }
 
-  return sendRoleAction(power.action,{
-    p_room_code:currentRoom
-  });
+  return sendRoleAction(power.action,{p_room_code:currentRoom});
 }
 
 async function sendRoleAction(action,args){
@@ -1074,10 +1300,7 @@ async function sendRoleAction(action,args){
 
   alert(data?.message||'Action envoyée.');
 
-  // L'attaque collective reste ouverte pour tous les loups.
-  // Le Pyromane garde son tour après avoir huilé afin de pouvoir déclencher le feu.
-  if(isNightPhase() &&
-     !['wolf_kill','pyro_oil','pass_night_turn'].includes(action)){
+  if(isNightPhase()&&!['wolf_kill','pyro_oil','pass_night_turn'].includes(action)){
     const {error:finishError}=await db.rpc('finish_night_turn',{
       p_room_code:currentRoom
     });
@@ -1161,18 +1384,26 @@ async function refreshGame(){
 
   gameMode=lobby?.game_mode||lobby?.game?.game_mode||gameMode;
   gamePlayers=lobby?.players||lobby?.game_players||[];
+
   const gameHostFlag=lobby?.is_host??lobby?.game?.is_host;
   if(typeof gameHostFlag==='boolean')isHost=gameHostFlag;
+
   currentMayorId=lobby?.mayor_id||lobby?.game?.mayor_id||lobby?.current_mayor_id||null;
-  isCurrentMayor=!!currentUser&&gamePlayers.some(p=>(p.user_id||p.profile_id)===currentUser.id&&(p.id||p.player_id||p.game_player_id)===currentMayorId);
+
+  isCurrentMayor=!!currentUser&&gamePlayers.some(p=>
+    (p.user_id||p.profile_id)===currentUser.id&&
+    (p.id||p.player_id||p.game_player_id)===currentMayorId
+  );
+
   document.getElementById('moderatorTabButton').classList.toggle('hidden',!isHost);
   document.getElementById('openVoteModeratorButton').classList.toggle('hidden',!isHost);
   document.getElementById('closeVoteModeratorButton').classList.toggle('hidden',!isHost);
   document.getElementById('mayorSuccessorCard').classList.toggle('hidden',!isCurrentMayor);
   document.getElementById('mayorDiscussionSetup').classList.toggle('hidden',!isCurrentMayor);
   document.getElementById('tab-moderator').classList.toggle('hidden',!isHost);
+
   pendingHunterShot=(
-    lobby?.pending_hunter_shot===true ||
+    lobby?.pending_hunter_shot===true||
     lobby?.game?.pending_hunter_shot===true
   );
 
@@ -1187,27 +1418,34 @@ async function refreshGame(){
 
   const phase=lobby?.phase||lobby?.game?.phase||'En cours';
   const day=lobby?.day_number||lobby?.game?.day_number||'1';
+
   mayorElectionStage=lobby?.mayor_election_stage||lobby?.game?.mayor_election_stage||null;
 
   document.getElementById('mayorElectionPanel')
     .classList.toggle('hidden',!String(phase).toLowerCase().includes('mayor'));
+
   document.getElementById('mayorCandidateActions')
     .classList.toggle('hidden',mayorElectionStage!=='candidates');
+
   document.getElementById('mayorSpeechActions')
     .classList.toggle('hidden',mayorElectionStage!=='speeches');
+
   document.getElementById('mayorVoteActions')
     .classList.toggle('hidden',mayorElectionStage!=='voting');
+
   document.getElementById('mayorHostActions')
     .classList.toggle('hidden',!isHost||!String(phase).toLowerCase().includes('mayor'));
+
   document.getElementById('closeMayorCandidatesButton')
     .classList.toggle('hidden',mayorElectionStage!=='candidates');
+
   document.getElementById('finishMayorElectionButton')
     .classList.toggle('hidden',mayorElectionStage!=='voting');
 
   document.getElementById('phaseStatus').textContent=phase;
   document.getElementById('dayStatus').textContent=day;
 
-  if(String(phase).toLowerCase().includes('night') ||
+  if(String(phase).toLowerCase().includes('night')||
      String(phase).toLowerCase().includes('nuit')){
     const {data:turnData,error:turnError}=await db.rpc('get_active_night_turn',{
       p_room_code:currentRoom
@@ -1217,11 +1455,9 @@ async function refreshGame(){
     activeNightTurn=null;
   }
 
-  const showRedWord=
-    isHost&&gameMode==='moderator'&&isFirstNightLobby(lobby);
+  const showRedWord=isHost&&gameMode==='moderator'&&isFirstNightLobby(lobby);
 
-  document.getElementById('redWolfSettings')
-    .classList.toggle('hidden',!showRedWord);
+  document.getElementById('redWolfSettings').classList.toggle('hidden',!showRedWord);
 
   renderMyPowers();
 }
@@ -1231,11 +1467,14 @@ function renderPlayersList(){
   list.innerHTML='';
 
   const targetOptions=document.getElementById('playerTargetOptions');
+
   if(targetOptions){
     targetOptions.innerHTML='';
+
     gamePlayers.forEach(p=>{
       const playerId=p.id||p.player_id||p.game_player_id;
       if(!playerId)return;
+
       const option=document.createElement('option');
       option.value=playerId;
       option.label=p.username||p.display_name||'Joueur';
@@ -1243,9 +1482,10 @@ function renderPlayersList(){
     });
   }
 
-  gamePlayers.forEach(p=>{
+  gamePlayers.forEach((p,i)=>{
     const line=document.createElement('div');
     line.className='player-line'+(p.is_alive===false?' dead':'');
+    line.style.animationDelay=(i*45)+'ms';
 
     const name=document.createElement('span');
     name.textContent=p.username||p.display_name||'Joueur';
@@ -1254,6 +1494,7 @@ function renderPlayersList(){
     state.textContent=p.is_alive===false?'Éliminé':'En vie';
 
     const playerId=p.id||p.player_id||p.game_player_id;
+
     const idLabel=document.createElement('small');
     idLabel.textContent=playerId?'ID : '+playerId:'';
 
@@ -1263,41 +1504,83 @@ function renderPlayersList(){
 }
 
 function cancelSpeakerSelection(){
-  selectedFirstSpeakerId=null;discussionDirection=null;
+  selectedFirstSpeakerId=null;
+  discussionDirection=null;
   document.querySelectorAll('.speech-popover').forEach(x=>x.remove());
   renderCircle();
 }
+
 function showSpeakerDirectionBubble(anchor,playerId,playerName){
   if(!isCurrentMayor)return;
+
   document.querySelectorAll('.speech-popover').forEach(x=>x.remove());
-  selectedFirstSpeakerId=playerId;renderCircle();
-  const freshAnchor=[...document.querySelectorAll('#playerCircle .player')].find(el=>el.dataset.playerId===String(playerId));
+  selectedFirstSpeakerId=playerId;
+  renderCircle();
+
+  const freshAnchor=[...document.querySelectorAll('#playerCircle .player')]
+    .find(el=>el.dataset.playerId===String(playerId));
+
   if(!freshAnchor)return;
-  const bubble=document.createElement('div');bubble.className='speech-popover';
-  bubble.innerHTML='<strong>Premier à parler : '+escapeHtml(playerName)+'</strong>';
-  const clockwise=document.createElement('button');clockwise.textContent='↻  Sens des aiguilles d’une montre';
+
+  const bubble=document.createElement('div');
+  bubble.className='speech-popover';
+
+  const title=document.createElement('strong');
+  title.textContent='Premier à parler : '+playerName;
+  bubble.appendChild(title);
+
+  const clockwise=document.createElement('button');
+  clockwise.textContent='↻  Sens des aiguilles d’une montre';
   clockwise.onclick=()=>saveCircularDiscussionOrder(playerId,1);
-  const counter=document.createElement('button');counter.className='secondary';counter.textContent='↺  Sens inverse des aiguilles';
+
+  const counter=document.createElement('button');
+  counter.className='secondary';
+  counter.textContent='↺  Sens inverse des aiguilles';
   counter.onclick=()=>saveCircularDiscussionOrder(playerId,-1);
-  bubble.append(clockwise,counter);freshAnchor.appendChild(bubble);
+
+  bubble.append(clockwise,counter);
+  freshAnchor.appendChild(bubble);
 }
-function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function escapeHtml(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
 async function saveCircularDiscussionOrder(firstId,direction){
   const alive=gamePlayers.filter(p=>p.is_alive!==false);
-  const firstIndex=alive.findIndex(p=>(p.id||p.player_id||p.game_player_id)===firstId);
+  const firstIndex=alive.findIndex(p=>
+    (p.id||p.player_id||p.game_player_id)===firstId
+  );
+
   if(firstIndex<0)return alert('Ce joueur n’est plus en vie.');
+
   const ordered=[];
+
   for(let n=0;n<alive.length;n++){
     const index=(firstIndex+direction*n+alive.length*2)%alive.length;
-    const p=alive[index];ordered.push(p.id||p.player_id||p.game_player_id);
+    const p=alive[index];
+    ordered.push(p.id||p.player_id||p.game_player_id);
   }
-  const {error,data}=await db.rpc('set_discussion_order',{p_room_code:currentRoom,p_player_ids:ordered});
+
+  const {error,data}=await db.rpc('set_discussion_order',{
+    p_room_code:currentRoom,
+    p_player_ids:ordered
+  });
+
   if(error)return alert(error.message);
   if(data?.success===false)return alert(data.error||data.message||'Ordre refusé.');
+
   discussionDirection=direction;
   document.querySelectorAll('.speech-popover').forEach(x=>x.remove());
-  document.getElementById('discussionSetupNotice').textContent='Ordre enregistré : '+(direction===1?'sens horaire':'sens antihoraire')+'. Premier joueur : '+(alive[firstIndex].username||alive[firstIndex].display_name||'Joueur')+'.';
-  renderCircle();alert('Ordre de parole enregistré pour tous les joueurs.');
+
+  document.getElementById('discussionSetupNotice').textContent=
+    'Ordre enregistré : '+(direction===1?'sens horaire':'sens antihoraire')+
+    '. Premier joueur : '+(alive[firstIndex].username||alive[firstIndex].display_name||'Joueur')+'.';
+
+  renderCircle();
+  alert('Ordre de parole enregistré pour tous les joueurs.');
 }
 
 function renderCircle(){
@@ -1314,10 +1597,20 @@ function renderCircle(){
 
     const el=document.createElement('div');
     el.className='player'+(p.is_alive===false?' dead':'');
+
+    el.style.setProperty('--player-index',i);
+
     const playerId=p.id||p.player_id||p.game_player_id;
     el.dataset.playerId=String(playerId||'');
+
     if(playerId===selectedFirstSpeakerId)el.classList.add('speaking-first');
-    if(isCurrentMayor&&p.is_alive!==false)el.addEventListener('click',()=>showSpeakerDirectionBubble(el,playerId,p.username||p.display_name||'Joueur'));
+
+    if(isCurrentMayor&&p.is_alive!==false){
+      el.addEventListener('click',()=>showSpeakerDirectionBubble(
+        el,playerId,p.username||p.display_name||'Joueur'
+      ));
+    }
+
     el.style.left=x+'%';
     el.style.top=y+'%';
 
@@ -1337,17 +1630,9 @@ async function gameAction(action){
   const target=document.getElementById('targetPlayer')?.value.trim()||'';
 
   const targetActions=[
-    'wolf_kill',
-    'white_wolf_kill',
-    'wolf_infect',
-    'seer_check',
-    'witch_kill',
-    'garant_protect',
-    'pyro_oil',
-    'black_wolf_mute',
-    'cheater_reveal',
-    'raven_mark',
-    'hunter_shoot'
+    'wolf_kill','white_wolf_kill','wolf_infect','seer_check',
+    'witch_kill','garant_protect','pyro_oil','black_wolf_mute',
+    'cheater_reveal','raven_mark','hunter_shoot'
   ];
 
   const args={p_room_code:currentRoom};
@@ -1358,6 +1643,7 @@ async function gameAction(action){
   }
 
   const {error,data}=await db.rpc(action,args);
+
   if(error)return alert(error.message);
   if(data?.success===false)return alert(data.error||data.message||'Action refusée.');
 
@@ -1370,8 +1656,10 @@ async function setMayorCandidate(isCandidate){
     p_room_code:currentRoom,
     p_is_candidate:isCandidate
   });
+
   if(error)return alert(error.message);
   if(data?.success===false)return alert(data.error||data.message||'Action refusée.');
+
   alert(isCandidate?'Candidature enregistrée.':'Candidature retirée.');
   await refreshGame();
 }
@@ -1382,16 +1670,19 @@ async function closeMayorCandidates(){
   const {error}=await db.rpc('close_mayor_candidates',{
     p_room_code:currentRoom
   });
+
   if(error)return alert(error.message);
 
   const {error:prepareError}=await db.rpc('prepare_mayor_speeches',{
     p_room_code:currentRoom
   });
+
   if(prepareError)return alert(prepareError.message);
 
   const {error:advanceError}=await db.rpc('advance_mayor_speech',{
     p_room_code:currentRoom
   });
+
   if(advanceError)return alert(advanceError.message);
 
   await refreshGame();
@@ -1405,6 +1696,7 @@ async function castMayorVote(){
     p_room_code:currentRoom,
     p_target_player_id:target
   });
+
   if(error)return alert(error.message);
   if(data?.success===false)return alert(data.error||data.message||'Vote refusé.');
 
@@ -1417,6 +1709,7 @@ async function finishMayorElection(){
   const {error,data}=await db.rpc('finish_mayor_election',{
     p_room_code:currentRoom
   });
+
   if(error)return alert(error.message);
   if(data?.success===false)return alert(data.error||data.message||'Vote impossible.');
 
@@ -1424,11 +1717,13 @@ async function finishMayorElection(){
     const {error:prepareError}=await db.rpc('prepare_mayor_speeches',{
       p_room_code:currentRoom
     });
+
     if(prepareError)return alert(prepareError.message);
 
     const {error:advanceError}=await db.rpc('advance_mayor_speech',{
       p_room_code:currentRoom
     });
+
     if(advanceError)return alert(advanceError.message);
 
     alert('Égalité : les candidats concernés vont refaire leur discours.');
@@ -1443,8 +1738,10 @@ async function finishMayorSpeech(){
   const {error,data}=await db.rpc('finish_mayor_speech',{
     p_room_code:currentRoom
   });
+
   if(error)return alert(error.message);
   if(data?.success===false)return alert(data.error||data.message||'Impossible de terminer le discours.');
+
   alert('Discours terminé.');
   await refreshGame();
 }
@@ -1457,32 +1754,41 @@ async function chooseMayorSuccessor(){
     p_room_code:currentRoom,
     p_successor_id:target
   });
+
   if(error)return alert(error.message);
   if(data?.success===false)return alert(data.error||data.message||'Successeur invalide.');
+
   alert(data?.message||'Successeur enregistré.');
 }
 
 async function saveDiscussionOrder(){
   const raw=document.getElementById('discussionOrderInput').value;
   const ids=raw.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean);
+
   if(!ids.length)return alert('Entrez les identifiants dans l’ordre souhaité.');
 
   const {error,data}=await db.rpc('set_discussion_order',{
     p_room_code:currentRoom,
     p_player_ids:ids
   });
+
   if(error)return alert(error.message);
   if(data?.success===false)return alert(data.error||data.message||'Ordre refusé.');
+
   alert('Ordre de parole enregistré.');
 }
 
 async function controlMayorSpeech(){
-  if(!isHost||!currentRoom||!String(document.getElementById('phaseStatus').textContent).toLowerCase().includes('mayor')||mayorElectionStage!=='speeches')return;
+  if(!isHost||!currentRoom||
+    !String(document.getElementById('phaseStatus').textContent).toLowerCase().includes('mayor')||
+    mayorElectionStage!=='speeches')return;
 
   const {data:status,error:statusError}=await db.rpc('get_mayor_speech_status',{
     p_room_code:currentRoom
   });
+
   if(statusError||!status)return;
+
   if(status.stage!=='speeches'){
     await refreshGame();
     return;
@@ -1491,10 +1797,11 @@ async function controlMayorSpeech(){
   const current=status.current_speaker;
   const endsAt=Date.parse(current?.ends_at||'');
 
-  if(!current || (Number.isFinite(endsAt)&&endsAt<=Date.now())){
+  if(!current||(Number.isFinite(endsAt)&&endsAt<=Date.now())){
     const {error}=await db.rpc('advance_mayor_speech',{
       p_room_code:currentRoom
     });
+
     if(!error)await refreshGame();
   }
 }
@@ -1509,6 +1816,7 @@ async function castVote(){
   });
 
   if(error)return alert(error.message);
+
   alert('Vote enregistré.');
 }
 
@@ -1519,6 +1827,7 @@ async function leaveRoom(){
     const {error}=await db.rpc('leave_game',{
       p_room_code:currentRoom
     });
+
     if(error)alert(error.message);
   }
 
@@ -1540,7 +1849,6 @@ async function logout(){
   showScreen('authScreen');
 }
 
-// Synchronisation du lancement pour tous les joueurs dans le salon.
 function startLobbySync(){
   if(lobbySyncTimer)clearInterval(lobbySyncTimer);
 
@@ -1550,17 +1858,15 @@ function startLobbySync(){
     const lobbyVisible=
       !document.getElementById('lobbyScreen').classList.contains('hidden');
 
-    if(lobbyVisible){
-      await refreshLobby();
-    }
+    if(lobbyVisible)await refreshLobby();
   },2500);
 }
 
-// Synchronisation de l'état du jeu.
 async function controlNightProgress(){
   if(!isHost||!currentRoom||nightControllerBusy||!isNightPhase())return;
 
   nightControllerBusy=true;
+
   try{
     const {data:status,error:statusError}=await db.rpc('get_night_turn_status',{
       p_room_code:currentRoom
@@ -1572,6 +1878,7 @@ async function controlNightProgress(){
 
     if(active){
       const endsAt=Date.parse(active.ends_at||'');
+
       if(Number.isFinite(endsAt)&&endsAt<=Date.now()){
         const {data:advance,error:advanceError}=await db.rpc('advance_night_turn',{
           p_room_code:currentRoom
@@ -1581,6 +1888,7 @@ async function controlNightProgress(){
           const {error:resolveError}=await db.rpc('resolve_night',{
             p_room_code:currentRoom
           });
+
           if(resolveError)console.warn('Résolution de nuit:',resolveError.message);
           await refreshGame();
         }
@@ -1589,6 +1897,7 @@ async function controlNightProgress(){
       const {error:resolveError}=await db.rpc('resolve_night',{
         p_room_code:currentRoom
       });
+
       if(!resolveError)await refreshGame();
       else console.warn('Résolution de nuit:',resolveError.message);
     }else{
@@ -1600,6 +1909,7 @@ async function controlNightProgress(){
         const {error:resolveError}=await db.rpc('resolve_night',{
           p_room_code:currentRoom
         });
+
         if(resolveError)console.warn('Résolution de nuit:',resolveError.message);
         await refreshGame();
       }
@@ -1619,9 +1929,7 @@ function startGameSync(){
     const gameVisible=
       !document.getElementById('gameScreen').classList.contains('hidden');
 
-    if(gameVisible){
-      await refreshGame();
-    }
+    if(gameVisible)await refreshGame();
   },3000);
 
   nightControllerTimer=setInterval(async()=>{
@@ -1642,10 +1950,12 @@ function stopSync(){
     clearInterval(lobbySyncTimer);
     lobbySyncTimer=null;
   }
+
   if(gameSyncTimer){
     clearInterval(gameSyncTimer);
     gameSyncTimer=null;
   }
+
   if(nightControllerTimer){
     clearInterval(nightControllerTimer);
     nightControllerTimer=null;
